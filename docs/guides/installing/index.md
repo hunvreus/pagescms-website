@@ -6,8 +6,10 @@ description: Run Pages CMS locally with PostgreSQL, environment variables, and a
 ## Step 1: Start PostgreSQL
 
 ```bash
-docker run --name pagescms-db -e POSTGRES_USER=pagescms -e POSTGRES_PASSWORD=pagescms -e POSTGRES_DB=pagescms -p 5432:5432 -d postgres:16
+npm run db:up
 ```
+
+This runs Postgres with Docker Compose: data is persisted in a named volume, and the command returns once the database is ready. Stop it later with `npm run db:down`.
 
 ## Step 2: Install dependencies
 
@@ -18,10 +20,11 @@ npm install
 ## Step 3: Create `.env.local`
 
 ```bash
-DATABASE_URL=postgresql://pagescms:pagescms@localhost:5432/pagescms
 BETTER_AUTH_SECRET=your-random-secret
 CRYPTO_KEY=your-random-secret
 ```
+
+`DATABASE_URL` defaults to the local Docker database (see `.env.development`); set it in `.env.local` only if your database differs.
 
 You can generate secrets with:
 

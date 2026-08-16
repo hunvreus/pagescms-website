@@ -5,6 +5,22 @@ description: Migrations, operational scripts, and database maintenance for Pages
 
 Pages CMS stores app state in PostgreSQL: auth data, collaborators, parsed config, and cache metadata. Content itself stays in GitHub.
 
+## Local database
+
+Start the local development database (Docker Compose, data persisted in a named volume):
+
+```bash
+npm run db:up
+```
+
+Stop it with `npm run db:down`. Connection defaults live in `.env.development`; override them in `.env.local` if your database differs.
+
+You can browse the database with [Drizzle Studio](https://orm.drizzle.team/drizzle-studio/overview):
+
+```bash
+npm run db:studio
+```
+
 ## Migrations
 
 Generate a migration when the schema changes:

@@ -57,6 +57,7 @@ openssl rand -base64 32
 
 - If you use the GitHub App helper, it writes the GitHub App variables for you.
 - `GITHUB_APP_NAME` must be the app slug, not the display name.
+- `DATABASE_URL` is required in production. In development, it defaults to the local Docker database through the committed `.env.development` (override it in `.env.local` if your database differs).
 - `BASE_URL` is required in production. In development, it defaults to `http://localhost:3000`.
 - `BASE_URL`, callback URL, setup URL, and webhook URL must all point to the same app instance.
 - Use one canonical production URL only. Do not mix a custom domain and a `*.netlify.app` URL for the same install.
