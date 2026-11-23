@@ -1,0 +1,28 @@
+Pages CMS homepage demo
+
+Music
+"Modern Chillout (Future Calm)" by penguinmusic (Oleksandr Stepanov), from Pixabay.
+https://pixabay.com/music/upbeat-penguinmusic-modern-chillout-future-calm-12641/
+Pixabay Content License:
+https://pixabay.com/service/license-summary/
+Excerpted, tempo-adjusted, filtered, arranged and looped.
+
+Sound effects
+Transition snap: user-provided rodrieffects-snap-sound-effect-226112.mp3.
+Trimmed, normalized and faded.
+File-open click: "Computer mouse single click" by Darklanlan, CC0.
+https://commons.wikimedia.org/wiki/File:Computer_mouse_single_click.ogg
+
+Space imagery (cropped and resized)
+Carina Nebula / Cosmic Cliffs: NASA, ESA, CSA, STScI.
+Artemis I launch: NASA/Brandon Hancock.
+Daedalus crater, Apollo 11: NASA.
+Sunflower Galaxy: NASA/ESA Hubble.
+Saturn eclipse: NASA/JPL-Caltech/Space Science Institute.
+Orbital sunrise, Expedition 40: NASA.
+https://images.nasa.gov/
+
+Deep Field is a fictional publication used to demonstrate Pages CMS.
+
+Homepage cover background: Lawrence Kayku / Unsplash
+https://unsplash.com/photos/frWOcVisp8U

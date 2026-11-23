@@ -1,0 +1,62 @@
+[
+  {
+    "title": "GitLab & Forgejo",
+    "text": "Connect repositories hosted on GitLab or Forgejo. Give your team the same content editing experience while keeping your preferred Git platform.",
+    "soon": true
+  },
+  {
+    "title": "Scheduled publishing",
+    "text": "Prepare posts and updates ahead of time, then choose when they go live. Keep your publishing calendar moving without being online for every release.",
+    "soon": true
+  },
+  {
+    "title": "Reviews & approvals",
+    "text": "Send content through a review step before publishing. Let editors prepare changes and give reviewers a clear place to approve them.",
+    "soon": true
+  },
+  {
+    "title": "Inline comments",
+    "text": "Leave feedback alongside the content you’re editing. Keep questions, suggestions, and discussions attached to the changes your team is working on.",
+    "soon": true
+  },
+  {
+    "title": "Live previews",
+    "text": "See how content changes will look on your site while you edit. Check the page in context before publishing your update.",
+    "soon": true
+  },
+  {
+    "title": "Content analytics",
+    "text": "See how your published content performs. Bring useful traffic and engagement information into your editing workflow to help guide your next update.",
+    "soon": true
+  },
+  {
+    "title": "GitHub Enterprise",
+    "text": "Connect repositories on your organization’s GitHub Enterprise instance. Keep content editing alongside your existing code, infrastructure, and access policies.",
+    "soon": true
+  },
+  {
+    "title": "Team management",
+    "text": "Organize people into teams and manage shared access. Make it easier to bring colleagues into projects and keep membership up to date.",
+    "soon": true
+  },
+  {
+    "title": "Build & deploy integrations",
+    "text": "Connect Cloudflare, Netlify, Next.js, and other build systems. Bring build status and deployment feedback into your content editing workflow.",
+    "soon": true
+  },
+  {
+    "title": "Image optimization",
+    "text": "Optimize images for delivery and use storage-provider transformations where available. Keep media workflows convenient without adding unnecessary weight to your site.",
+    "soon": true
+  },
+  {
+    "title": "Shared drafts",
+    "text": "Save drafts on the server and pick up work from another device. Keep unfinished edits available beyond a single browser’s local storage.",
+    "soon": true
+  },
+  {
+    "title": "Team notifications",
+    "text": "Subscribe to relevant project activity and receive updates. Keep your team informed about changes without having to watch the activity feed.",
+    "soon": true
+  }
+]

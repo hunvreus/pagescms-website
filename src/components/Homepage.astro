@@ -1,0 +1,56 @@
+---
+import { appUrl } from '../lib/app-url.js';
+import { hugeicon } from '../lib/hugeicons.js';
+const ArrowRight = hugeicon('arrow-right');
+import MarketingMetadata from './MarketingMetadata.astro';
+import { organization, website, softwareApplication } from '../lib/structured-data.js';
+import SiteHeader from './SiteHeader.astro';
+import AcmeAppDemo from './AcmeAppDemo.astro';
+interface Props { fullApp?: boolean }
+const { fullApp = false } = Astro.props;
+import CommunityLogos from './CommunityLogos.astro';
+import RepositoryFeature from './RepositoryFeature.astro';
+import SocialProof from './SocialProof.astro';
+import ClosingCTA from './ClosingCTA.astro';
+import SiteFooter from './SiteFooter.astro';
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <MarketingMetadata
+      title="Pages CMS | Open-source, Git-based CMS for GitHub"
+      description="Edit the Markdown, YAML and JSON already in your GitHub repository. No database, no content API, no migration: every save is a commit. Free and open source."
+      noindex={fullApp}
+      structuredData={[organization(), website(), softwareApplication()]}
+    />
+    <script is:inline>
+      try {
+        const theme = localStorage.getItem('themeMode');
+        document.documentElement.classList.toggle('dark', theme ? theme === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches);
+      } catch {}
+    </script>
+  </head>
+  <body class="relative isolate min-h-screen bg-background text-foreground font-sans antialiased">
+    <SiteHeader />
+    <main class="mx-auto w-[calc(100%-2.5rem)] max-w-6xl md:w-[calc(100%-6rem)]">
+      <section class="pb-12 pt-10 text-center md:pt-24">
+        <div class="min-w-0">
+        <h1 class="mx-auto max-w-3xl text-4xl font-medium leading-[1.1] tracking-tight sm:text-5xl">Your repository is already a CMS.</h1>
+        <p class="mx-auto mt-6 max-w-xl text-base leading-relaxed text-muted-foreground">Give your team an editor for the content and media you already have. No database, no content API, no migration. Every save is a commit.</p>
+        <div class="mt-6 flex flex-wrap justify-center gap-2">
+          <a href={appUrl} class="btn" data-size="lg">Sign up for free<Fragment set:html={ArrowRight} /></a>
+          <a href="/docs/" class="btn" data-size="lg" data-variant="outline">Read the docs</a>
+        </div>
+        </div>
+        <AcmeAppDemo />
+      </section>
+      <CommunityLogos />
+      <RepositoryFeature />
+      <SocialProof />
+      <ClosingCTA />
+    </main>
+    <SiteFooter />
+  </body>
+</html>

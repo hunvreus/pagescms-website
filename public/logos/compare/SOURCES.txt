@@ -1,0 +1,6 @@
+Tina, Sanity, WordPress: SVGL (https://github.com/pheralb/svgl), MIT.
+Contentful: Simple Icons (https://simpleicons.org), CC0; product mark belongs to Contentful.
+Decap: https://decapcms.org/img/favicon/favicon-32x32.png
+Sveltia: https://sveltiacms.app/images/logo/sveltia-logo.svg
+Product marks identify the products compared and do not imply endorsement.
+SVGL license: https://github.com/pheralb/svgl/blob/main/LICENSE

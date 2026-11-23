@@ -1,0 +1,214 @@
+@import "@fontsource-variable/inter";
+@import "@fontsource-variable/jetbrains-mono";
+
+/* Website typography and app radius scale. */
+@theme inline {
+  --font-sans: "Inter Variable", sans-serif;
+  --font-heading: var(--font-sans);
+  --font-mono: "JetBrains Mono Variable", ui-monospace, monospace;
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+  --radius-3xl: calc(var(--radius) * 2.2);
+  --radius-4xl: calc(var(--radius) * 2.6);
+}
+
+@theme {
+  --animate-testimonials: testimonials-scroll 128s linear infinite;
+
+  @keyframes testimonials-scroll {
+    from { transform: translate3d(0, 0, 0); }
+    to { transform: translate3d(-50%, 0, 0); }
+  }
+}
+
+:root {
+  color-scheme: light;
+  --background: oklch(1 0 0);
+  --foreground: oklch(0.145 0 0);
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.145 0 0);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.145 0 0);
+  --primary: oklch(0.205 0 0);
+  --primary-foreground: oklch(0.985 0 0);
+  --secondary: oklch(0.97 0 0);
+  --secondary-foreground: oklch(0.205 0 0);
+  --muted: oklch(0.97 0 0);
+  --muted-foreground: oklch(0.556 0 0);
+  --accent: oklch(0.97 0 0);
+  --accent-foreground: oklch(0.205 0 0);
+  --destructive: oklch(0.577 0.245 27.325);
+  --border: oklch(0.922 0 0);
+  --input: oklch(0.922 0 0);
+  --ring: oklch(0.6 0.13 163);
+  --chart-1: oklch(0.85 0.13 165);
+  --chart-2: oklch(0.77 0.15 163);
+  --chart-3: oklch(0.7 0.15 162);
+  --chart-4: oklch(0.6 0.13 163);
+  --chart-5: oklch(0.51 0.1 166);
+  --radius: 0.625rem;
+  --sidebar: oklch(0.965 0 0);
+  --sidebar-foreground: oklch(0.145 0 0);
+  --sidebar-primary: var(--primary);
+  --sidebar-primary-foreground: var(--primary-foreground);
+  --sidebar-accent: oklch(0.922 0 0);
+  --sidebar-accent-foreground: oklch(0.205 0 0);
+  --sidebar-border: oklch(0.922 0 0);
+  --sidebar-ring: var(--ring);
+  --scrollbar-track: transparent;
+  --scrollbar-thumb: var(--border);
+  --scrollbar-width: 0.625rem;
+  --scrollbar-sm-width: 0.375rem;
+  --scrollbar-radius: 9999px;
+}
+
+.dark {
+  color-scheme: dark;
+  --background: oklch(0.209 0 0);
+  --foreground: oklch(0.95 0 0);
+  --card: oklch(0.255 0 0);
+  --card-foreground: var(--foreground);
+  --popover: oklch(0.285 0 0);
+  --popover-foreground: var(--foreground);
+  --primary: oklch(0.985 0 0);
+  --primary-foreground: oklch(0.205 0 0);
+  --secondary: oklch(0.309 0 0);
+  --secondary-foreground: var(--foreground);
+  --muted: oklch(0.285 0 0);
+  --muted-foreground: oklch(0.68 0 0);
+  --accent: oklch(0.321 0 0);
+  --accent-foreground: var(--foreground);
+  --destructive: oklch(0.704 0.191 22.216);
+  --border: oklch(1 0 0 / 10%);
+  --input: oklch(1 0 0 / 15%);
+  --ring: oklch(0.7 0.15 162);
+  --chart-1: oklch(0.85 0.13 165);
+  --chart-2: oklch(0.77 0.15 163);
+  --chart-3: oklch(0.7 0.15 162);
+  --chart-4: oklch(0.6 0.13 163);
+  --chart-5: oklch(0.51 0.1 166);
+  --sidebar: oklch(0.243 0 0);
+  --sidebar-foreground: var(--foreground);
+  --sidebar-primary: var(--primary);
+  --sidebar-primary-foreground: var(--primary-foreground);
+  --sidebar-accent: oklch(0.321 0 0);
+  --sidebar-accent-foreground: var(--foreground);
+  --sidebar-border: oklch(1 0 0 / 10%);
+  --sidebar-ring: var(--ring);
+}
+
+
+.docs-toc:not(:has(li)) {
+  display: none;
+}
+
+/* Match the app's SidebarContent, SidebarMenu and SidebarMenuSub overrides.
+   RDS owns this markup, so apply the same spacing at the theme boundary. */
+@layer components {
+  .sidebar > nav > section {
+    @apply gap-0;
+  }
+
+  .sidebar > nav > section > [role=group] > ul,
+  .sidebar > nav ul ul {
+    @apply gap-px;
+  }
+
+  .sidebar > nav ul ul > li > a:not([data-size]),
+  .sidebar > nav ul ul > li > details > summary:not([data-size]) {
+    @apply min-h-7 -translate-x-px px-2 py-1;
+  }
+}
+
+@layer base {
+  body {
+    @apply antialiased;
+  }
+}
+
+/* Match the app's single-edge focus treatment, replacing Nova's halo. */
+@layer components {
+  :is(button, a[href], input, textarea, select, summary, [role="button"], [role="checkbox"], [role="radio"], [role="switch"], [role="slider"]):focus-visible:not([role="menuitem"], [role="menuitemcheckbox"], [role="menuitemradio"], [role="option"], .command-input, .input-group > :is(input, textarea, select, [data-control]), .command > header input) {
+    box-shadow: none !important;
+    border-color: var(--ring) !important;
+    outline: 1px solid var(--ring) !important;
+    outline-offset: -1px !important;
+  }
+  /* Group controls own their focus edge; inner inputs stay borderless. */
+  .input-group:focus-within {
+    box-shadow: none !important;
+    border-color: var(--ring) !important;
+    outline: 1px solid var(--ring) !important;
+    outline-offset: -1px !important;
+  }
+  .input-group:has([aria-invalid="true"]):focus-within {
+    border-color: var(--destructive) !important;
+    outline-color: var(--destructive) !important;
+  }
+  :is(button, a[href], input, textarea, select, [role="checkbox"], [role="radio"], [role="switch"])[aria-invalid="true"]:focus-visible {
+    border-color: var(--destructive) !important;
+    outline-color: var(--destructive) !important;
+  }
+  [aria-invalid="true"] {
+    box-shadow: none !important;
+  }
+}
+
+@layer utilities {
+  .scrollbar {
+    scrollbar-width: auto;
+    scrollbar-color: var(--scrollbar-thumb) var(--scrollbar-track);
+  }
+
+  .scrollbar::-webkit-scrollbar {
+    width: var(--scrollbar-width);
+    height: var(--scrollbar-width);
+  }
+
+  .scrollbar-sm {
+    scrollbar-width: thin;
+    scrollbar-color: var(--scrollbar-thumb) var(--scrollbar-track);
+  }
+
+  .scrollbar-sm::-webkit-scrollbar {
+    width: var(--scrollbar-sm-width);
+    height: var(--scrollbar-sm-width);
+  }
+
+  .scrollbar::-webkit-scrollbar-track,
+  .scrollbar-sm::-webkit-scrollbar-track {
+    background: var(--scrollbar-track);
+  }
+
+  .scrollbar::-webkit-scrollbar-thumb,
+  .scrollbar-sm::-webkit-scrollbar-thumb {
+    border: 1px solid transparent;
+    border-radius: var(--scrollbar-radius);
+    background: var(--scrollbar-thumb);
+    background-clip: padding-box;
+  }
+
+  .scrollbar::-webkit-scrollbar-corner,
+  .scrollbar-sm::-webkit-scrollbar-corner {
+    background: var(--scrollbar-track);
+  }
+}
+
+/* App SidebarMenu/SubButton typography. */
+@layer components {
+  .sidebar > nav li > :is(a, button),
+  .sidebar > nav li > details > summary { @apply text-sm; }
+  .sidebar > nav ul ul > li > a[aria-current="page"] { @apply font-normal; }
+  .sidebar > nav > footer:not(:has(*)) { @apply hidden; }
+}
+
+
+/* Match the app's CommandItem selection surface instead of Nova's muted fill. */
+@layer components {
+  .command [role="menuitem"]:is(:hover, .active, [data-selected="true"]):not([aria-disabled="true"], [data-disabled="true"], :disabled) {
+    @apply bg-accent text-accent-foreground;
+  }
+}

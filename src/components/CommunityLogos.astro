@@ -1,0 +1,35 @@
+---
+import companies from '../content/community-logos.json';
+// Individual stars and historical self-reported affiliations, not company customers.
+// Evidence: local Pages CMS Starshot snapshot of 2026-06-09.
+// Optical sizes: compact symbols need more height than wordmarks.
+const sizes: Record<string,string> = {
+  Google: 'h-7 w-[83px]',
+  Adobe: 'h-7 w-8',
+  Shopify: 'h-[27px] w-[94px]',
+  Docker: 'h-[30px] w-[42px]',
+  Spotify: 'h-7 w-[93px]',
+  Atlassian: 'h-[30px] w-[30px]',
+  Netflix: 'h-6 w-[89px]',
+  Twilio: 'h-[30px] w-[30px]',
+  Stripe: 'h-7 w-[67px]',
+  Microsoft: 'h-7 w-7',
+  GitHub: 'h-5 w-[74px]',
+  Salesforce: 'h-8 w-[46px]',
+};
+---
+<section class="pb-24 pt-8 text-center sm:pb-36" aria-label="Community">
+  <p class="text-sm text-muted-foreground">Starred by developers at</p>
+  <div class="mt-9 overflow-hidden [mask-image:linear-gradient(to_right,transparent,black_8%,black_92%,transparent)] motion-reduce:overflow-x-auto">
+    <div class="logo-track flex w-max">
+      {[false,true].map(duplicate=><ul class:list={['flex shrink-0 items-center gap-12 pr-12 sm:gap-16 sm:pr-16',duplicate && 'motion-reduce:hidden']} aria-hidden={duplicate?'true':undefined}>
+        {companies.map(company=><li class="flex shrink-0 items-center justify-center"><a href={company.profile} tabindex={duplicate?-1:undefined} class="group inline-flex h-12 items-center justify-center" aria-label={`${company.name} — developer profile`}><img src={company.image} alt={company.name} class:list={['shrink-0 object-contain brightness-0 opacity-55 transition-opacity group-hover:opacity-90 dark:invert',sizes[company.name]]} loading="eager" decoding="async" /></a></li>)}
+      </ul>)}
+    </div>
+  </div>
+</section>
+<style>
+.logo-track{animation:logos 70s linear infinite;will-change:transform}
+@keyframes logos{to{transform:translateX(-50%)}}
+@media(prefers-reduced-motion:reduce){.logo-track{animation:none;transform:none}}
+</style>

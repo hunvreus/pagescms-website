@@ -1,0 +1,32 @@
+---
+import MarketingMetadata from '../components/MarketingMetadata.astro';
+import SiteHeader from '../components/SiteHeader.astro';
+import SiteFooter from '../components/SiteFooter.astro';
+interface Props {
+  title: string;
+  /** Use `title` as-is instead of appending the site name (e.g. when it already contains "Pages CMS"). */
+  fullTitle?: boolean;
+  description: string;
+  wide?: boolean;
+  fullWidth?: boolean;
+  bottomPadding?: boolean;
+  noindex?: boolean;
+  structuredData?: Record<string, unknown>[];
+}
+const { title, fullTitle = false, description, wide = false, fullWidth = false, bottomPadding = true, noindex, structuredData } = Astro.props;
+// Same "Page | Pages CMS" pattern as the documentation pages rendered by reallysimpledocs.
+const pageTitle = fullTitle ? title : `${title} | Pages CMS`;
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+    <MarketingMetadata title={pageTitle} {description} {noindex} {structuredData} />
+    <script is:inline>try { const theme = localStorage.getItem('themeMode'); document.documentElement.classList.toggle('dark', theme ? theme === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches); } catch {}</script>
+  </head>
+  <body class="min-h-screen bg-background font-sans text-foreground antialiased">
+    <SiteHeader />
+    <main class:list={["mx-auto w-[calc(100%-2.5rem)] pt-10 md:pt-24", bottomPadding && "pb-20 sm:pb-32", fullWidth ? "max-w-6xl md:w-[calc(100%-6rem)]" : wide ? "max-w-5xl md:w-[calc(100%-6rem)]" : "max-w-3xl"]}><slot /></main>
+    <SiteFooter />
+  </body>
+</html>

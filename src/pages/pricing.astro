@@ -1,0 +1,86 @@
+---
+import { appUrl } from '../lib/app-url.js';
+import MarketingPage from '../layouts/MarketingPage.astro';
+import ClosingCTA from '../components/ClosingCTA.astro';
+import { hugeicon } from '../lib/hugeicons.js';
+import FAQ from '../components/FAQ.astro';
+import { breadcrumbs, faqPage } from '../lib/structured-data.js';
+const Check = hugeicon('check', 'mt-0.5 size-4 shrink-0');
+
+const plans = [
+  {name:'Free',price:'$0',unit:'forever',cta:'Sign up for free',href:appUrl,soon:false,items:['Content editing','Search','Git media','Version history','API, MCP and AI setup allowances','Basic collaborators']},
+  {name:'Pro',price:'$24',unit:'per project/month',cta:'Get Pro',href:appUrl,soon:false,items:['Everything in Free','Custom collaborator roles','Branch permissions','Collection, file and media permissions','Cloud storage','Higher API, MCP and AI allowances']},
+  {name:'Business',price:'',unit:'',cta:'Join the waitlist',href:'mailto:contact@pagescms.org?subject=Business%20plan%20waitlist',soon:true,items:['Everything in Pro','Multiple client repositories','Client branding','Consolidated billing']},
+];
+const rows = [
+ ['Structured fields and rich text','Included','Included'],
+ ['Media in your Git repository','Included','Included'],
+ ['Multilingual content','Included','Included'],
+ ['Basic collaborators','Included','Included'],
+ ['Custom roles and granular permissions','','Included'],
+ ['Branch access restrictions','','Included'],
+ ['External cloud media storage','','Included*'],
+ ['GitHub workflow and webhook actions','Included','Included'],
+ ['REST API & MCP','Monthly allowance','Higher monthly allowance'],
+ ['AI configuration generations','3 per account**','No total generation cap**'],
+];
+const faqs=[
+ ['How much does Pro cost?', 'Pro costs US$29 per project billed monthly, or US$288 per project billed yearly (equivalent to US$24 per month).'],
+ ['What counts as a project?', 'One project is one GitHub repository. Its branches and collaborators share the same Pro subscription.'],
+ ['Do editors need a GitHub account?', 'No. You can invite collaborators by email. Free includes basic collaboration; Pro adds custom roles and granular access controls.'],
+ ['What happens when I cancel Pro?', 'Paid access continues until the end of the paid period, then the project returns to Free. Your repository content and files in your own storage remain yours.'],
+ ['How does AI setup work?', 'Free includes three successful AI configuration generations per account across Free projects. Supported configuration imports do not consume AI credits. Pro projects do not consume the Free credits and have no total generation cap. Rate limits still apply.'],
+ ['Are API and MCP requests unlimited?', 'No. Hosted integrations have a shared monthly allowance per repository, plus rate limits. Pro has a higher allowance. Your project’s usage screen shows its current limit and reset date. Normal editor activity does not use this allowance.'],
+ ['Does self-hosting include every hosted feature?', 'Self-hosting gives you the MIT-licensed core. Hosted Pro roles and cloud storage, the hosted AI assistant, and hosted REST/MCP integrations belong to the hosted service. You operate and pay for your own infrastructure.'],
+];
+---
+<MarketingPage title="Pricing" description="Start free with Pages CMS. Add granular permissions and cloud storage with Pro, or self-host the open-source core." fullWidth bottomPadding={false} structuredData={[breadcrumbs([['Home', '/'], ['Pricing', '/pricing/']]), faqPage(faqs.map(([question, answer]) => ({ question, answer })))]}>
+  <header class="mx-auto max-w-3xl text-center"><h1 class="text-4xl font-medium leading-[1.1] tracking-tight sm:text-5xl">Start free.<br />Grow on your terms.</h1><p class="mx-auto mt-6 max-w-xl text-base leading-relaxed text-muted-foreground">A simple editor for your project, without a complicated plan. Use our hosted service or run Pages CMS yourself.</p></header>
+  <fieldset class="mx-auto mt-12 flex h-8 w-fit items-center rounded-lg bg-muted p-[3px] text-sm font-medium text-muted-foreground sm:mt-16" aria-label="Billing period">
+    <label class="flex h-full cursor-pointer items-center rounded-md px-2 transition-colors has-checked:bg-background has-checked:text-foreground has-checked:shadow-sm has-focus-visible:outline-2 has-focus-visible:outline-ring"><input class="sr-only" type="radio" name="billing-period" value="month" />Monthly</label>
+    <label class="flex h-full cursor-pointer items-center rounded-md px-2 transition-colors has-checked:bg-background has-checked:text-foreground has-checked:shadow-sm has-focus-visible:outline-2 has-focus-visible:outline-ring"><input class="sr-only" type="radio" name="billing-period" value="year" checked />Yearly</label>
+  </fieldset>
+  <section class="mx-auto mt-4 grid max-w-5xl overflow-hidden rounded-xl border lg:grid-cols-3" aria-label="Plans">
+    {plans.map((plan, index) => <article class:list={["flex min-w-0 flex-col p-6 sm:p-7", index > 0 && "border-t lg:border-t-0 lg:border-l"]}>
+      <h2 class="text-base font-medium">{plan.name}</h2>
+      <div class="mt-4 flex min-h-12 items-center">
+        <div class:list={['flex gap-2', plan.name === 'Pro' ? 'items-center' : 'items-baseline']}>
+          <span class:list={['text-4xl font-medium tracking-tight', plan.soon && 'text-muted-foreground']} data-pro-price={plan.name === 'Pro' ? '' : undefined}>{plan.soon ? 'Soon' : plan.price}</span>
+          {plan.unit && <div class="text-xs text-muted-foreground"><p>{plan.unit}</p>{plan.name === 'Pro' && <p data-billing-detail>billed yearly</p>}</div>}
+        </div>
+      </div>
+      <a href={plan.href} class="btn mt-5 w-full" data-size="lg" data-variant={plan.name==='Pro'?undefined:'outline'}>{plan.cta}</a>
+      <ul class="mt-7 space-y-3">{plan.items.map(item => <li class="flex gap-3 text-sm leading-relaxed"><Fragment set:html={Check} /><span>{item}</span></li>)}</ul>
+    </article>)}
+  </section>
+  <div class="mx-auto mt-8 max-w-3xl space-y-2 text-center text-base leading-relaxed text-muted-foreground [&_a]:border-b [&_a]:border-muted-foreground/30 [&_a]:text-inherit [&_a]:no-underline [&_a]:transition-colors [&_a:hover]:border-foreground [&_a:hover]:text-foreground">
+    <p>Prefer to self-host? <a href="/docs/self-hosting/">Read the installation guide.</a></p>
+    <p>Need a custom deployment? <a href="mailto:contact@pagescms.org">Contact us.</a></p>
+  </div>
+  <section class="mx-auto mt-20 max-w-3xl sm:mt-32" aria-labelledby="plan-features">
+    <h2 id="plan-features" class="mx-auto max-w-3xl text-center text-3xl font-medium leading-tight tracking-tight sm:text-4xl">Compare plans</h2>
+    <div class="table-container mt-8">
+      <table class="table table-fixed text-base [&_th]:py-3 [&_td]:py-3 [&_th]:px-3 [&_td]:px-3 [&_th:first-child]:pl-0 [&_th]:text-foreground [&_td]:text-foreground [&_sup]:text-[10px] [&_sup]:leading-none">
+        <thead><tr><th scope="col" class="w-[40%] text-left">Feature</th><th scope="col" class="w-[30%] text-center">Free</th><th scope="col" class="w-[30%] text-center">Pro</th></tr></thead>
+        <tbody>{rows.map(row => <tr><th scope="row" class="text-left !whitespace-normal">{row[0]}{row.some(value => value.endsWith('**')) ? <sup>2</sup> : row.some(value => value.endsWith('*')) && <sup>1</sup>}</th>{row.slice(1).map(value => <td class="text-center align-middle !whitespace-normal">{value.startsWith('Included') ? <span class="mx-auto flex w-fit items-center gap-1"><Fragment set:html={hugeicon('check', 'size-4')} /><span class="sr-only">Included</span></span> : value === '' ? <span class="sr-only">Not included</span> : value.replace(/\*+$/, '')}</td>)}</tr>)}</tbody>
+      </table>
+    </div>
+    <div class="mt-5 space-y-2 text-xs leading-relaxed text-muted-foreground [&_sup]:text-[10px] [&_sup]:leading-none"><p><sup>1</sup> Bring your own storage account. Your provider bills storage and bandwidth separately.</p><p><sup>2</sup> Free credits are shared across projects. Rate limits apply.</p></div>
+
+  </section>
+  <section class="mx-auto mt-20 max-w-3xl pb-20 sm:mt-32 sm:pb-40" aria-labelledby="pricing-questions"><h2 id="pricing-questions" class="mb-10 text-center text-3xl font-medium leading-tight tracking-tight sm:text-4xl">A few things worth knowing.</h2><FAQ items={faqs.map(([question,answer])=>({question,answer}))} label="Pricing questions" /></section>
+  <ClosingCTA />
+</MarketingPage>
+<script>
+  document.querySelectorAll<HTMLInputElement>('input[name="billing-period"]').forEach((input) => {
+    input.addEventListener('change', () => {
+      const yearly = input.value === 'year';
+      const price = document.querySelector('[data-pro-price]');
+      const detail = document.querySelector('[data-billing-detail]');
+      if (price) price.textContent = yearly ? '$24' : '$29';
+      price?.parentElement?.classList.toggle('items-center', yearly);
+      price?.parentElement?.classList.toggle('items-baseline', !yearly);
+      if (detail) detail.textContent = yearly ? 'billed yearly' : '';
+    });
+  });
+</script>

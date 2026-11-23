@@ -1,36 +1,39 @@
 {
   "name": "pagescms-website",
-  "version": "0.1.3",
+  "version": "0.2.0",
+  "private": true,
   "type": "module",
   "scripts": {
-    "alpine": "cp node_modules/alpinejs/dist/cdn.min.js assets/alpine.min.js",
-    "basecoat": "cp node_modules/basecoat-css/dist/js/all.min.js assets/basecoat.min.js",
-    "fonts": "mkdir -p assets/fonts && cp node_modules/@fontsource-variable/inter/files/inter-latin-standard-normal.woff2 assets/fonts/ && cp node_modules/@fontsource-variable/inter/files/inter-latin-ext-standard-normal.woff2 assets/fonts/ && cp node_modules/@fontsource-variable/jetbrains-mono/files/jetbrains-mono-latin-wght-normal.woff2 assets/fonts/ && cp node_modules/@fontsource-variable/jetbrains-mono/files/jetbrains-mono-latin-ext-wght-normal.woff2 assets/fonts/",
-    "htmx": "cp node_modules/htmx.org/dist/htmx.min.js assets/htmx.min.js",
-    "assets": "npm run alpine && npm run basecoat && npm run htmx && npm run fonts",
-    "css": "npx tailwindcss -i ./src/css/styles.css -o ./assets/styles.css --minify",
-    "clean": "node --input-type=module -e \"import fs from 'node:fs'; fs.rmSync('_site', { recursive: true, force: true });\"",
-    "build": "npm run clean &&  npm run css && npx @11ty/eleventy",
-    "dev": "concurrently \"npx @11ty/eleventy --serve\" \"npx tailwindcss -i ./src/css/styles.css -o ./assets/styles.css --watch\""
+    "docs:sync": "node scripts/sync-docs.mjs",
+    "predev": "npm run docs:sync",
+    "dev": "astro dev --host 127.0.0.1",
+    "prebuild": "npm run docs:sync",
+    "build": "astro build",
+    "build:staging": "PUBLIC_APP_URL=https://app.pages-cms.workers.dev npm run build",
+    "preview": "astro preview --host 127.0.0.1",
+    "test": "node --test scripts/*.test.mjs",
+    "check:build": "node scripts/check-build.mjs"
   },
   "dependencies": {
-    "@11ty/eleventy": "^3.1.2",
-    "@11ty/eleventy-plugin-syntaxhighlight": "^5.0.2",
-    "@grimlink/eleventy-plugin-lucide-icons": "^2.1.8",
-    "@tailwindcss/cli": "^4.1.11",
-    "eleventy-plugin-toc": "^1.1.5",
-    "lucide-static": "^0.552.0",
-    "markdown-it": "^14.1.0",
-    "markdown-it-anchor": "^9.2.0",
-    "prism-theme-github": "^1.0.2",
-    "tailwindcss": "^4.1.11"
+    "@astrojs/sitemap": "^3.7.4",
+    "@fontsource-variable/inter": "^5.3.0",
+    "@fontsource-variable/jetbrains-mono": "^5.3.0",
+    "@fontsource/inter": "^5.3.0",
+    "@hugeicons/core-free-icons": "^4.3.5",
+    "@resvg/resvg-js": "^2.6.2",
+    "astro": "7.4.13",
+    "basecoat-css": "1.2.1",
+    "htmx.org": "^2.0.11",
+    "js-yaml": "^4.3.2",
+    "lunr": "2.3.9",
+    "reallysimpledocs": "1.4.3",
+    "satori": "^0.63.2",
+    "tailwindcss": "^4.3.4"
   },
   "devDependencies": {
-    "@fontsource-variable/inter": "^5.2.8",
-    "@fontsource-variable/jetbrains-mono": "^5.2.8",
-    "alpinejs": "^3.15.8",
-    "basecoat-css": "^0.3.7",
-    "concurrently": "^9.2.0",
-    "htmx.org": "^2.0.8"
+    "jsdom": "^29.1.1"
+  },
+  "engines": {
+    "node": ">=22.23.4"
   }
 }

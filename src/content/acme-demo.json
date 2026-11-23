@@ -1,0 +1,181 @@
+{
+  "name": "Acme Journal",
+  "repo": "acme/journal",
+  "branch": "main",
+  "articles": [
+    {
+      "slug": "spaces-for-ideas",
+      "title": "Spaces that make room for ideas",
+      "description": "A closer look at the places where good work begins.",
+      "editedDescription": "Thoughtful spaces, natural light, and a little room to think.",
+      "image": "workspace.jpg",
+      "author": "Nadia Park",
+      "date": "Nov 5, 2026",
+      "body": "The spaces we work in shape the way we think. A little natural light, a quiet corner, and room to move can make all the difference.",
+      "bodyParagraphs": [
+        "The spaces we work in shape the way we think. A little natural light, a quiet corner, and room to move can make all the difference.",
+        "We started with a simple question: what would make this room a better place to spend a day? The answer had less to do with buying things and more to do with noticing what was already there.",
+        "A useful space leaves room for different kinds of work. Some mornings call for a shared table; others need a quiet corner and a closed door.",
+        "The best changes were small enough to try for a week. We kept what helped, moved what did not, and left a little space unfinished."
+      ],
+      "bodyList": [
+        "Move the desk closer to natural light.",
+        "Keep a clear surface for notes, sketches, and unfinished ideas.",
+        "Make room to step away from the screen."
+      ]
+    },
+    {
+      "slug": "slower-mornings",
+      "title": "The art of a slower morning",
+      "description": "Small rituals for a more considered start.",
+      "image": "interior.jpg",
+      "author": "Elliot Reed",
+      "date": "Nov 3, 2026",
+      "body": "A slower morning starts with a little intention."
+    },
+    {
+      "slug": "coastal-notes",
+      "title": "Notes from the coast",
+      "description": "Finding a new perspective at the edge of the ocean.",
+      "image": "coast.jpg",
+      "author": "Nadia Park",
+      "date": "Oct 29, 2026",
+      "body": "We took a few days away from the studio to follow the coastline."
+    },
+    {
+      "slug": "quiet-places",
+      "title": "In search of quieter places",
+      "description": "A weekend among the mountains and the trees.",
+      "image": "lake.jpg",
+      "author": "Avery Chen",
+      "date": "Oct 24, 2026",
+      "body": "Some places invite you to stop for a while."
+    },
+    {
+      "slug": "built-to-last",
+      "title": "Built to last, designed to change",
+      "description": "What thoughtful architecture can teach us about design.",
+      "image": "architecture.jpg",
+      "author": "Elliot Reed",
+      "date": "Oct 20, 2026",
+      "body": "Good buildings leave room for the lives that happen inside them."
+    },
+    {
+      "slug": "outside-the-studio",
+      "title": "A little further outside",
+      "description": "There is always something to learn beyond the studio.",
+      "image": "forest.jpg",
+      "author": "Avery Chen",
+      "date": "Oct 16, 2026",
+      "body": "We spent an afternoon following the trail with no particular destination."
+    },
+    {
+      "slug": "objects-with-a-story",
+      "title": "Objects with a story",
+      "description": "A few everyday things worth keeping.",
+      "image": "interior.jpg",
+      "author": "Nadia Park",
+      "date": "Oct 12, 2026",
+      "body": "A small observation from the Acme Journal. There is usually a story hiding in the things we pass every day."
+    },
+    {
+      "slug": "a-place-to-gather",
+      "title": "A place to gather",
+      "description": "What makes a shared table feel like home.",
+      "image": "studio.jpg",
+      "author": "Elliot Reed",
+      "date": "Oct 8, 2026",
+      "body": "A small observation from the Acme Journal. There is usually a story hiding in the things we pass every day."
+    },
+    {
+      "slug": "walk-before-work",
+      "title": "The walk before work",
+      "description": "Taking the long way to a better idea.",
+      "image": "forest.jpg",
+      "author": "Avery Chen",
+      "date": "Oct 4, 2026",
+      "body": "A small observation from the Acme Journal. There is usually a story hiding in the things we pass every day."
+    },
+    {
+      "slug": "shapes-of-the-city",
+      "title": "The shapes of the city",
+      "description": "Looking up at the details we usually miss.",
+      "image": "architecture.jpg",
+      "author": "Nadia Park",
+      "date": "Sep 28, 2026",
+      "body": "A small observation from the Acme Journal. There is usually a story hiding in the things we pass every day."
+    },
+    {
+      "slug": "away-for-a-while",
+      "title": "Away for a little while",
+      "description": "An open notebook and a change of scenery.",
+      "image": "coast.jpg",
+      "author": "Elliot Reed",
+      "date": "Sep 22, 2026",
+      "body": "A small observation from the Acme Journal. There is usually a story hiding in the things we pass every day."
+    },
+    {
+      "slug": "the-light-at-five",
+      "title": "The light at five",
+      "description": "A familiar room at an unfamiliar hour.",
+      "image": "interior.jpg",
+      "author": "Avery Chen",
+      "date": "Sep 17, 2026",
+      "body": "A small observation from the Acme Journal. There is usually a story hiding in the things we pass every day."
+    },
+    {
+      "slug": "a-different-pace",
+      "title": "A different pace",
+      "description": "Notes from a few days beside the lake.",
+      "image": "lake.jpg",
+      "author": "Nadia Park",
+      "date": "Sep 10, 2026",
+      "body": "A small observation from the Acme Journal. There is usually a story hiding in the things we pass every day."
+    },
+    {
+      "slug": "make-something-small",
+      "title": "Make something small",
+      "description": "Why personal projects deserve a place in the week.",
+      "image": "studio.jpg",
+      "author": "Elliot Reed",
+      "date": "Sep 3, 2026",
+      "body": "A small observation from the Acme Journal. There is usually a story hiding in the things we pass every day."
+    },
+    {
+      "slug": "materials-that-age",
+      "title": "Materials that get better with time",
+      "description": "Wood, stone, and the traces we leave behind.",
+      "image": "architecture.jpg",
+      "author": "Avery Chen",
+      "date": "Aug 27, 2026",
+      "body": "A small observation from the Acme Journal. There is usually a story hiding in the things we pass every day."
+    },
+    {
+      "slug": "ordinary-adventures",
+      "title": "Ordinary adventures",
+      "description": "Good things can happen close to home.",
+      "image": "forest.jpg",
+      "author": "Nadia Park",
+      "date": "Aug 20, 2026",
+      "body": "A small observation from the Acme Journal. There is usually a story hiding in the things we pass every day."
+    },
+    {
+      "slug": "between-projects",
+      "title": "Between projects",
+      "description": "Making space for the work that comes next.",
+      "image": "studio.jpg",
+      "author": "Elliot Reed",
+      "date": "Aug 13, 2026",
+      "body": "A small observation from the Acme Journal. There is usually a story hiding in the things we pass every day."
+    },
+    {
+      "slug": "end-of-summer",
+      "title": "At the edge of summer",
+      "description": "A few things we want to remember.",
+      "image": "coast.jpg",
+      "author": "Avery Chen",
+      "date": "Aug 6, 2026",
+      "body": "A small observation from the Acme Journal. There is usually a story hiding in the things we pass every day."
+    }
+  ]
+}

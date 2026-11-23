@@ -1,0 +1,24 @@
+media: public/images
+content:
+  - name: articles
+    label: Articles
+    type: collection
+    path: content/articles
+    fields:
+      - {name: title, type: string, label: Title, required: true}
+      - {name: description, type: string, label: Description}
+      - {name: image, type: image, label: Cover}
+      - {name: body, type: rich-text, label: Body}
+      - name: author
+        label: Author
+        type: reference
+        options: {collection: authors, value: "{primary}", label: "{primary}"}
+      - {name: date, type: date, label: Date}
+  - {name: about, label: About, type: file, path: content/about.md}
+  - name: authors
+    label: Authors
+    type: collection
+    path: content/authors
+    fields:
+      - {name: name, type: string}
+      - {name: bio, type: text}

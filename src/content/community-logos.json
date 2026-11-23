@@ -1,0 +1,62 @@
+[
+  {
+    "name": "Google",
+    "image": "/logos/community/google-wordmark.svg",
+    "profile": "https://github.com/ebursztein"
+  },
+  {
+    "name": "Adobe",
+    "image": "/logos/community/adobe-brand.svg",
+    "profile": "https://github.com/francescomari"
+  },
+  {
+    "name": "Shopify",
+    "image": "/logos/community/shopify-wordmark.svg",
+    "profile": "https://github.com/cpeddecord"
+  },
+  {
+    "name": "Docker",
+    "image": "/logos/community/docker-brand.svg",
+    "profile": "https://github.com/FrenchBen"
+  },
+  {
+    "name": "Spotify",
+    "image": "/logos/community/spotify-wordmark.svg",
+    "profile": "https://github.com/Berglund"
+  },
+  {
+    "name": "Atlassian",
+    "image": "/logos/community/atlassian-brand.svg",
+    "profile": "https://github.com/anupvarghese"
+  },
+  {
+    "name": "Netflix",
+    "image": "/logos/community/netflix-wordmark.svg",
+    "profile": "https://github.com/matallo"
+  },
+  {
+    "name": "Twilio",
+    "image": "/logos/community/twilio-brand.svg",
+    "profile": "https://github.com/BlakePetersen"
+  },
+  {
+    "name": "Stripe",
+    "image": "/logos/community/stripe-wordmark.svg",
+    "profile": "https://github.com/ktsakas"
+  },
+  {
+    "name": "Microsoft",
+    "image": "/logos/community/microsoft.svg",
+    "profile": "https://github.com/lbussell"
+  },
+  {
+    "name": "GitHub",
+    "image": "/logos/community/github-brand.svg",
+    "profile": "https://github.com/filmgirl"
+  },
+  {
+    "name": "Salesforce",
+    "image": "/logos/community/salesforce-brand.svg",
+    "profile": "https://github.com/Julian88Tex"
+  }
+]

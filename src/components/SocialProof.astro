@@ -1,0 +1,23 @@
+---
+import testimonials from '../content/testimonials.json';
+const rows = [testimonials.filter((_, index) => index % 2 === 0), testimonials.filter((_, index) => index % 2 === 1)];
+---
+<section class="pb-20 sm:pb-40" aria-labelledby="community-heading" data-testimonials>
+  <h2 id="community-heading" class="mx-auto max-w-3xl text-center text-3xl font-medium leading-tight tracking-tight sm:text-4xl">A little CMS. A lot of love.</h2>
+  <p class="mx-auto mb-8 mt-5 max-w-xl text-center text-base leading-relaxed text-muted-foreground sm:mb-14">Over 4,000 stars on GitHub, and the kind words keep coming.</p>
+  <div class="space-y-4 sm:space-y-6">
+    {rows.map((quotes, index) => <div class="isolate overflow-hidden [mask-image:linear-gradient(to_right,transparent,black_16px,black_calc(100%_-_16px),transparent)] motion-reduce:overflow-x-auto" data-quote-row data-direction={index === 0 ? 'normal' : 'reverse'}>
+      <div class:list={["flex w-max animate-testimonials will-change-transform [backface-visibility:hidden] motion-reduce:animate-none motion-reduce:transform-none", index === 1 && "[animation-direction:reverse]"]} data-track>
+        {[false, true].map(duplicate => <div class:list={["flex shrink-0 gap-4 pr-4 sm:gap-6 sm:pr-6", duplicate && "motion-reduce:hidden"]} aria-hidden={duplicate ? "true" : undefined} data-loop-group>
+          {quotes.map(item => <a href={item.source} target="_blank" rel="noopener noreferrer" tabindex={duplicate ? -1 : undefined} aria-label={`Read ${item.author}’s original post`} class="flex w-[min(calc(100vw_-_4rem),360px)] shrink-0 rounded-xl border p-4 transition-colors hover:border-foreground/30 sm:p-5"><figure class="flex min-w-0 flex-1 flex-col">
+            <blockquote class="mb-4 text-base sm:mb-4 sm:text-lg leading-relaxed">“{item.quote}”</blockquote>
+            <figcaption class="mt-auto flex items-center gap-3">
+              <img src={item.image!} alt="" width="32" height="32" loading="eager" decoding="async" class="size-8 shrink-0 rounded-full object-cover" />
+              <div class="min-w-0 flex-1"><p class="text-sm font-medium">{item.author}</p><p class="mt-0.5 text-xs leading-relaxed text-muted-foreground">{item.handle}</p></div>
+            </figcaption>
+          </figure></a>)}
+        </div>)}
+      </div>
+    </div>)}
+  </div>
+</section>

@@ -1,0 +1,17 @@
+---
+const frames = ['collection','editor','source','media'];
+---
+<div class="relative mx-auto mt-12 max-w-6xl overflow-hidden rounded-lg sm:mt-16" role="img" aria-label="Pages CMS full-app demonstration: browse posts, open an entry, switch to Markdown source, and browse media.">
+  <div class="relative aspect-video bg-[#181818]">
+    {frames.map((frame,index)=><img src={`/product/full-${frame}.png`} width="1920" height="1080" alt="" class="app-frame absolute inset-0 h-full w-full" style={`--frame:${index}`} fetchpriority={index===0?'high':undefined} />)}
+    <svg class="app-pointer pointer-events-none absolute left-[24%] top-[14%] size-5 drop-shadow-md sm:size-6" viewBox="0 0 24 24" fill="white" stroke="#181818" stroke-width="1.5" aria-hidden="true"><path d="M4 2v18l5-5 4 7 3-2-4-6h8Z" /></svg>
+  </div>
+</div>
+<style>
+  .app-frame{opacity:0;animation:app-frame 20s step-end infinite;animation-delay:calc(var(--frame)*5s)}
+  .app-frame:first-child{opacity:1}
+  .app-pointer{animation:app-pointer 20s ease-in-out infinite}
+  @keyframes app-frame{0%,24.999%{opacity:1}25%,100%{opacity:0}}
+  @keyframes app-pointer{0%,18%{left:24%;top:14%}24%,43%{left:73%;top:55%}48%,68%{left:4%;top:23%}73%,92%{left:4%;top:15%}100%{left:24%;top:14%}}
+  @media(prefers-reduced-motion:reduce){.app-frame{animation:none;opacity:0}.app-frame:first-child{opacity:1}.app-pointer{display:none}}
+</style>

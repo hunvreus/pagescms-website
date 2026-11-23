@@ -1,0 +1,47 @@
+---
+import MarketingPage from '../layouts/MarketingPage.astro';
+
+const options = [
+  {
+    title: 'Ask on Discord',
+    cta: 'Join Discord',
+    href: '/chat/',
+    description: 'Get help with setup, configuration, or using Pages CMS in our public Discord community.',
+  },
+  {
+    title: 'Report a bug',
+    cta: 'Open an issue',
+    href: 'https://github.com/hunvreus/pagescms/issues/new/choose',
+    description: 'Include a short description and steps to reproduce. Keep credentials and private repository details out of public reports.',
+  },
+  {
+    title: 'Contact support',
+    cta: 'Email support',
+    href: 'mailto:contact@pagescms.org',
+    description: 'Email us about private account, billing, or access issues on hosted Pages CMS.',
+  },
+  {
+    title: 'Documentation',
+    cta: 'Read the documentation',
+    href: '/docs/',
+    description: 'Find the quick start, configuration reference, and guides.',
+  },
+];
+---
+<MarketingPage title="Help" description="Get help with Pages CMS, report a bug, or contact hosted support.">
+  <h1 class="text-center text-4xl font-medium leading-[1.1] tracking-tight sm:text-5xl">How can we help?</h1>
+
+  <ul class="mx-auto mt-12 grid gap-4 sm:mt-16 sm:grid-cols-2">
+    {options.map(({ title, cta, href, description }) => (
+      <li class="flex flex-col rounded-xl border p-6">
+        <h2 class="text-lg font-medium">{title}</h2>
+        <p class="mt-2 text-sm leading-relaxed text-muted-foreground">{description}</p>
+        <div class="mt-auto pt-5">
+          <a href={href} class="btn w-full" data-size="lg" data-variant="outline">
+            {cta}
+          </a>
+        </div>
+      </li>
+    ))}
+  </ul>
+</MarketingPage>

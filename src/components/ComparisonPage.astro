@@ -1,0 +1,82 @@
+---
+import MarketingPage from '../layouts/MarketingPage.astro';
+import ClosingCTA from './ClosingCTA.astro';
+import { breadcrumbs, faqPage } from '../lib/structured-data.js';
+
+interface Props {
+  name: string;
+  logo: string;
+  invertLogo?: boolean;
+  description: string;
+  subtitle: string;
+  ours: { title: string; text: string };
+  theirs: { title: string; text: string };
+  rows: string[][];
+  rowSources: Record<string, [string, string]>;
+  scope?: string;
+  reviewed: string;
+  slug: string;
+  /** Question/answer pairs rendered in the default slot, mirrored as FAQPage JSON-LD. */
+  faqs: { question: string; answer: string }[];
+}
+const { name, logo, invertLogo, description, subtitle, ours, theirs, rows, rowSources, scope, reviewed, slug, faqs } = Astro.props;
+const structuredData = [
+  breadcrumbs([['Home', '/'], [`Pages CMS vs ${name}`, `/compare/${slug}/`]]),
+  ...(faqs.length ? [faqPage(faqs)] : []),
+];
+const link = 'underline decoration-muted-foreground/30 underline-offset-4 transition-colors hover:decoration-foreground';
+---
+<MarketingPage title={`Pages CMS vs ${name}`} fullTitle description={description} fullWidth bottomPadding={false} {structuredData}>
+  <div class="mx-auto max-w-5xl">
+    <header class="mx-auto max-w-3xl text-center">
+      <h1 class="text-4xl font-medium leading-[1.1] tracking-tight sm:text-5xl">Pages CMS vs {name}</h1>
+      <p class="mt-4 text-lg text-muted-foreground">{subtitle}</p>
+    </header>
+
+    <section class="mt-12 sm:mt-16" aria-labelledby="summary-heading">
+      <h2 id="summary-heading" class="text-2xl font-medium leading-tight tracking-tight sm:text-3xl">Which CMS fits your team?</h2>
+      <div class="mt-8 grid divide-y rounded-xl border sm:mt-10 sm:grid-cols-2 sm:divide-x sm:divide-y-0">
+        <div class="p-6">
+          <div class="flex items-start gap-3">
+            <img src="/assets/favicon.svg" width="24" height="24" alt="" class="size-6 shrink-0 object-contain" />
+            <h3 class="text-lg font-medium leading-snug">Pages CMS: {ours.title}</h3>
+          </div>
+          <p class="mt-3 text-base leading-7 text-muted-foreground">{ours.text}</p>
+        </div>
+        <div class="p-6">
+          <div class="flex items-start gap-3">
+            <img src={`/logos/compare/${logo}`} width="24" height="24" alt="" class:list={["size-6 shrink-0 object-contain", invertLogo && "dark:invert"]} />
+            <h3 class="text-lg font-medium leading-snug">{name}: {theirs.title}</h3>
+          </div>
+          <p class="mt-3 text-base leading-7 text-muted-foreground">{theirs.text}</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="mt-14 sm:mt-20" aria-labelledby="feature-comparison">
+      <h2 id="feature-comparison" class="text-2xl font-medium leading-tight tracking-tight sm:text-3xl">Pages CMS and {name} features</h2>
+      <p class="mt-5 text-sm text-muted-foreground sm:hidden">Scroll horizontally to compare both products.</p>
+      <div class="typeset mt-8 overflow-x-auto [--typeset-size:1rem] sm:mt-10" role="region" aria-label={`Pages CMS and ${name} feature comparison`} tabindex="0">
+        <table class="w-full min-w-[640px] table-fixed">
+          <caption class="sr-only">Pages CMS versus {name}</caption>
+          <thead><tr><th scope="col" class="w-[24%]">Feature</th><th scope="col" class="w-[38%]">Pages CMS</th><th scope="col" class="w-[38%]">{name}</th></tr></thead>
+          <tbody>{rows.map(([feature,pages,competitor])=><tr><th scope="row">{feature}{rowSources[feature] && <a class:list={[link, "mt-1 block text-xs text-muted-foreground"]} href={rowSources[feature][1]}>{rowSources[feature][0]}</a>}</th><td>{pages}</td><td>{competitor}</td></tr>)}</tbody>
+        </table>
+      </div>
+      <p class="mt-5 text-sm leading-6">Pages CMS’s hosted roles, cloud storage, AI assistant and REST/MCP integrations are not included in the self-hosted open-source edition. API/MCP and AI usage allowances depend on the hosted plan.</p>
+    </section>
+
+    <section class="mx-auto mt-14 max-w-3xl sm:mt-20" aria-labelledby="migration-heading">
+      <h2 id="migration-heading" class="text-2xl font-medium leading-tight tracking-tight sm:text-3xl">Moving from {name} to Pages CMS</h2>
+      <div class="typeset mt-8 [--typeset-size:1rem] sm:mt-10"><slot name="migration" /></div>
+    </section>
+
+    <section class="mx-auto mt-14 max-w-3xl sm:mt-20" aria-labelledby="comparison-questions">
+      <h2 id="comparison-questions" class="text-2xl font-medium leading-tight tracking-tight sm:text-3xl">Questions about Pages CMS and {name}</h2>
+      <div class="typeset mt-8 [--typeset-size:1rem] sm:mt-10"><slot /></div>
+      <p class="mt-8 text-sm text-muted-foreground">Reviewed <time datetime={reviewed}>{new Intl.DateTimeFormat("en-US", { dateStyle: "long", timeZone: "UTC" }).format(new Date(reviewed))}</time>. {scope}</p>
+    </section>
+
+  </div>
+  <div class="mt-20 sm:mt-28"><ClosingCTA title="Try Pages CMS with your own content." /></div>
+</MarketingPage>

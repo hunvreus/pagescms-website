@@ -1,0 +1,14 @@
+---
+import basecoatRuntime from 'basecoat-css/basecoat?url';
+import accordionScript from 'basecoat-css/accordion?url';
+interface Props { items: { question: string; answer: string }[]; label: string }
+const { items, label } = Astro.props;
+---
+<section class="accordion" aria-label={label}>
+  {items.map(({question,answer}) => <details class="group">
+    <summary class="!py-3 !text-base font-medium hover:!no-underline">{question}<span class="ml-4 flex size-5 shrink-0 items-center justify-center transition-transform duration-200 group-open:rotate-45 motion-reduce:transition-none" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" class="size-5"><path d="M12 5v14M5 12h14" /></svg></span></summary>
+    <section><p class="pb-3 text-base leading-relaxed text-foreground">{answer}</p></section>
+  </details>)}
+</section>
+<script is:inline src={basecoatRuntime}></script>
+<script is:inline src={accordionScript}></script>

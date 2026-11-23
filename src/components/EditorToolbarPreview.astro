@@ -1,0 +1,8 @@
+---
+import icons from '../content/editor-toolbar-icons.json';
+import PreviewIcon from './PreviewIcon.astro';
+---
+<div class="absolute top-2 left-2 z-10 flex w-max flex-nowrap items-center gap-0.5 rounded-md border border-border bg-popover p-1 text-popover-foreground shadow-sm whitespace-nowrap">
+  <span class="flex h-7 items-center gap-2 rounded-md px-2 text-sm">Paragraph<PreviewIcon name="ChevronDownIcon" class="size-3.5 text-muted-foreground" /></span>
+  {Object.entries(icons).map(([name, paths]) => <span class:list={['inline-flex size-7 items-center justify-center rounded-md', name === 'BoldIcon' && 'bg-accent text-accent-foreground']}><svg viewBox="0 0 24 24" fill="none" class="size-4"><Fragment set:html={paths} /></svg></span>)}
+</div>

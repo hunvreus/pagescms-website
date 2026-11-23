@@ -1,0 +1,20 @@
+---
+interface Props { kind: string }
+const { kind } = Astro.props;
+const stack = ['jekyll','nuxtdotjs','nextdotjs','astro','eleventy','hugo','vuedotjs','gatsby','docusaurus','pelican','gridsome','svelte'];
+const storage = [
+  { light: 'aws_light.svg', dark: 'aws_dark.svg', size: 'w-14 h-9 [mask-image:url(/logos/svgl/aws_light.svg)]' },
+  { light: 'cloudflare.svg', dark: 'cloudflare.svg', size: 'w-20 h-16 [mask-image:url(/logos/community/cloudflare.svg)]' },
+  { light: 'digitalocean.svg', dark: 'digitalocean.svg', size: 'size-11 [mask-image:url(/logos/svgl/digitalocean.svg)]' },
+];
+const rows = [stack.slice(0,4), stack.slice(4,8), stack.slice(8,12)];
+---
+{kind === 'stack' ? <div class="w-[352px] shrink-0 space-y-6">
+  {rows.map((logos,index) => <div class:list={['flex gap-8',index === 1 && 'translate-x-12']}>
+    {logos.map(name => <span class="flex h-10 w-16 shrink-0 items-center justify-center"><img src={`/logos/stack/${name}.svg`} alt="" class="size-10 object-contain brightness-0 opacity-50 dark:invert" /></span>)}
+  </div>)}
+</div> : <div class="flex w-max shrink-0 items-center gap-8">
+  {storage.map(logo => <div class="flex h-12 w-16 shrink-0 items-center justify-center">
+    <span class:list={[logo.size,'block bg-foreground/50 [mask-size:contain] [mask-repeat:no-repeat] [mask-position:center]']} />
+  </div>)}
+</div>}

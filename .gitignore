@@ -1,10 +1,23 @@
-.*
-!.gitignore
-!.gitkeep
-!.eleventy.js
-!.eleventyignore
-!.pages.yml
-
-_site/
 node_modules/
-tmp-*/
+dist/
+.astro/
+.env
+.env.*
+!.env.example
+_site/
+.tmp/
+.DS_Store
+
+# Generated from versioned OSS/hosted release artifacts.
+docs/**/*.md
+docs/*.md
+docs/docs.json
+src/generated/
+.venv/
+
+.wrangler/
+
+# Generated homepage film renders and review stills remain local.
+video/public/*.mp4
+video/renders/
+video/stills/

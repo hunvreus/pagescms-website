@@ -1,0 +1,119 @@
+[
+  {
+    "quote": "just perfect for my use case, because there's no configuration in the code, just one file to add and free :-)",
+    "author": "Michael Andreuzza",
+    "handle": "@Mike_Andreuzza",
+    "source": "https://x.com/Mike_Andreuzza/status/1967894462430130361",
+    "image": "/previews/quote-Mike_Andreuzza.jpg",
+    "platform": "X",
+    "date": "2025-09-16",
+    "avatarSource": "https://pbs.twimg.com/profile_images/2097605300903927808/X0Sz6HZX_400x400.jpg"
+  },
+  {
+    "quote": "Makes writing on static sites easy for non-tech noobs like me.",
+    "author": "Bhuvan",
+    "handle": "@bebhuvan",
+    "source": "https://x.com/bebhuvan/status/2026287660512559232",
+    "image": "/previews/quote-bebhuvan.jpg",
+    "platform": "X",
+    "date": "2026-02-24",
+    "avatarSource": "https://pbs.twimg.com/profile_images/1960538360969416704/rwxWEuXM_400x400.jpg"
+  },
+  {
+    "quote": "I absolutely love using this cms for writing on my GitHub page as a blog",
+    "author": "Nyxthewarlock",
+    "handle": "@Nyxthewarlockx",
+    "source": "https://x.com/Nyxthewarlockx/status/1775008784118939981",
+    "image": "/previews/quote-Nyxthewarlockx.jpg",
+    "platform": "X",
+    "date": "2024-04-02",
+    "avatarSource": "https://pbs.twimg.com/profile_images/1526981384161607680/L1kslgyO_400x400.jpg"
+  },
+  {
+    "quote": "Fantastic product that is quick and easy to setup. Thank you for your work, its incredible.",
+    "author": "Darren",
+    "handle": "@PlanetSide2Luvr",
+    "source": "https://x.com/PlanetSide2Luvr/status/1865231469242937668",
+    "image": "/previews/quote-PlanetSide2Luvr.jpeg",
+    "platform": "X",
+    "date": "2024-12-07",
+    "avatarSource": "https://pbs.twimg.com/profile_images/3637807248/0e838a54ff82eba1e4b8642f2e08dd6d_400x400.jpeg"
+  },
+  {
+    "quote": "it's incredible how much it has saved me time for simple tasks like changes and managing content",
+    "author": "Geovanny Gil",
+    "handle": "@yonnidev_",
+    "source": "https://x.com/yonnidev_/status/1865172642426200224",
+    "image": "/previews/quote-yonnidev_.jpg",
+    "platform": "X",
+    "date": "2024-12-07",
+    "avatarSource": "https://pbs.twimg.com/profile_images/1962034343083155456/9b3xP5P0_400x400.jpg"
+  },
+  {
+    "quote": "@pagescms is so brilliantly simple.",
+    "author": "ShaneCodes",
+    "handle": "@swalker326",
+    "source": "https://x.com/swalker326/status/2031828439926206694",
+    "image": "/previews/quote-swalker326.jpg",
+    "platform": "X",
+    "date": "2026-03-12",
+    "avatarSource": "https://pbs.twimg.com/profile_images/1443664966100324353/hvEaA_y6_400x400.jpg"
+  },
+  {
+    "quote": "I really love it and the way it integrates with my Astro site :)",
+    "author": "ZachHandley",
+    "handle": "@ZachHandley",
+    "source": "https://github.com/hunvreus/pagescms/issues/28",
+    "image": "/previews/quote-ZachHandley.png",
+    "platform": "GitHub",
+    "date": "2024-02-27",
+    "avatarSource": "https://github.com/ZachHandley.png"
+  },
+  {
+    "quote": "I use this with all of my smaller clients that need a simple marketing website, and this works great!",
+    "author": "Steven John",
+    "handle": "@StevenJPx2",
+    "source": "https://github.com/hunvreus/pagescms/pull/88",
+    "image": "/previews/quote-StevenJPx2.png",
+    "platform": "GitHub",
+    "date": "2024-08-07",
+    "avatarSource": "https://github.com/StevenJPx2.png"
+  },
+  {
+    "quote": "You are making a great product, I love the simplicity and ease of use, thats really great experience.",
+    "author": "Dmitry Podlesny",
+    "handle": "@bobunderforest",
+    "source": "https://github.com/hunvreus/pagescms/issues/218",
+    "image": "/previews/quote-bobunderforest.png",
+    "platform": "GitHub",
+    "date": "2025-03-27",
+    "avatarSource": "https://github.com/bobunderforest.png"
+  },
+  {
+    "quote": "Thanks for Pages CMS, it's been great for our staff.",
+    "author": "mdavdsn",
+    "handle": "@mdavdsn",
+    "source": "https://github.com/hunvreus/pagescms/issues/444",
+    "image": "/previews/quote-mdavdsn.png",
+    "platform": "GitHub",
+    "date": "2026-10-05",
+    "avatarSource": "https://github.com/mdavdsn.png"
+  },
+  {
+    "quote": "Pages CMS is my go-to, if I ever need one for sites I build.",
+    "author": "Matej Bačo",
+    "context": "Developer · DEV Community",
+    "date": "April 2025",
+    "source": "https://dev.to/meldiron/i-found-perfect-cms-after-years-of-trial-and-error-2nb8",
+    "image": "/previews/author-meldiron.jpg",
+    "handle": "@meldiron"
+  },
+  {
+    "quote": "Pages CMS — a genuinely lovely piece of software for something I don’t pay a cent for.",
+    "author": "Alireza M. Kamelabad",
+    "context": "Writer · ali.mk",
+    "source": "https://ali.mk/life/essays/announcing-the-new-site/",
+    "image": "/previews/author-horotat.jpg",
+    "handle": "@horotat"
+  }
+]

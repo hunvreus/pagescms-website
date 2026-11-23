@@ -1,0 +1,4 @@
+---
+const { checked = true } = Astro.props;
+---
+<span class:list={['relative inline-flex h-[18.4px] w-8 shrink-0 items-center rounded-full border border-transparent', checked ? 'bg-primary' : 'bg-input dark:bg-input/80']}><span class:list={['block size-4 rounded-full', checked ? 'translate-x-[14px] bg-background dark:bg-primary-foreground' : 'bg-background dark:bg-foreground']} /></span>

@@ -1,0 +1,42 @@
+@import "./theme.css";
+@source "../**/*.{astro,html,js,ts}";
+@source "../../docs/**/*.md";
+@source "../../node_modules/reallysimpledocs/src/runtime/**/*.{astro,js,ts}";
+
+:root:not(.dark) .code-block:not([data-variant="destructive"]) {
+  background-color: var(--muted);
+}
+
+#content > header [role="button"][aria-label="Search docs"] {
+  display: none;
+}
+
+.sidebar nav li > a,
+.sidebar nav li > details > summary {
+  @apply h-auto;
+}
+.sidebar nav [role=group] > ul > li > a,
+.sidebar nav [role=group] > ul > li > details > summary {
+  @apply min-h-8 py-1.5;
+}
+.sidebar nav li > a > span:first-of-type,
+.sidebar nav li > details > summary > span:first-of-type {
+  @apply min-w-0 whitespace-normal wrap-anywhere;
+}
+
+/* Match the app: separators appear only after their own pane scrolls. */
+#content > header {
+  @apply border-0;
+  box-shadow: none;
+}
+#content > header[data-scrolled] {
+  box-shadow: inset 0 -1px 0 var(--color-border);
+}
+.sidebar > nav > header { box-shadow: none; }
+.sidebar > nav > header[data-scrolled] {
+  box-shadow: inset 0 -1px 0 var(--sidebar-border);
+}
+
+.alert > :is(h2, h3, h4, h5, h6, strong, [data-title], section) a[href]:not(.btn) {
+  @apply text-inherit underline underline-offset-3 decoration-solid decoration-current/50 hover:text-inherit hover:decoration-current focus-visible:decoration-current;
+}

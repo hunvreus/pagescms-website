@@ -1,0 +1,130 @@
+---
+import ComparisonPage from '../../components/ComparisonPage.astro';
+import comparisons from '../../content/comparisons.json';
+
+export function getStaticPaths() {
+  return comparisons.filter(page => page.slug !== 'decap').map(page => ({
+    params: { slug: page.slug },
+    props: { page },
+  }));
+}
+
+const { page } = Astro.props;
+const summaries = {
+  sveltia: [
+    'Connect GitHub and invite editors online.',
+    'Set up a standalone editor in the browser and invite collaborators by email, even without GitHub accounts. Hosted Pro lets you limit what each role can edit.',
+    'Keep a Decap-style configuration.',
+    'Sveltia fits teams that want to keep a compatible configuration, need GitLab or Forgejo today, or use its editorial and preview workflows.',
+  ],
+  tina: [
+    'Add an editor without integrating it into your site.',
+    'Connect GitHub in the hosted app, define fields in YAML, and invite your team by email. If your site already reads files directly at build time, that content pipeline can stay.',
+    'Edit in the context of your React site.',
+    'TinaCMS fits teams that want contextual visual editing in React or a GraphQL layer over content stored in Git. TinaCloud connects to GitHub.',
+  ],
+  sanity: [
+    'Move website content into version-controlled files.',
+    'Connect a GitHub project online and give editors structured forms and rich text. Saves become Git commits. Moving from Sanity means exporting your content and updating your site to read those files.',
+    'Share structured content across applications.',
+    'Sanity fits teams that need a central content backend, GROQ queries, and a customizable Studio for managing related content across channels.',
+  ],
+  contentful: [
+    'Use GitHub as your website’s content source.',
+    'Connect a repository online and give editors structured fields for its content. For a Contentful migration, export your entries and update the site to read files. Future edits are tracked in Git.',
+    'Deliver shared content through APIs.',
+    'Contentful fits teams that need centralized entries, references, and localized content delivered to several sites or apps.',
+  ],
+  wordpress: [
+    'Add editing to a site you build separately.',
+    'Connect a file-based GitHub project online and give editors a place to update pages and media. For an existing file-based site, keep your framework and deployment. Moving from WordPress requires a replacement front end.',
+    'Run the website and editor together.',
+    'WordPress fits teams that want a CMS that renders the site, with themes and plugins for features such as commerce, forms, and memberships.',
+  ],
+};
+const [ourTitle, ourText, theirTitle, theirText] = summaries[page.slug as keyof typeof summaries];
+const rows = [
+  ...page.featureGroups.flatMap(group => group.rows),
+  ['Hosting and price', 'Hosted Free or Pro at US$29 per project per month. Self-host the MIT-licensed edition on your own infrastructure. Website hosting is separate.', `${page.pricing.label}. ${page.pricing.text}`],
+];
+const rowSources: Record<string, [string, string]> = {
+  'Hosting and price': [page.pricing.link, page.pricing.url],
+  'Content model': ['Pages CMS configuration', '/docs/configuration/'],
+  'Content access': ['Pages CMS REST API', '/docs/api/'],
+};
+const additionalSources: Record<string, Record<string, [string, string]>> = {
+  sveltia: {
+    'Collaborator sign-in': ['Sveltia authentication', 'https://sveltiacms.app/en/docs/intro'],
+    'Site previews': ['Sveltia preview templates', 'https://sveltiacms.app/en/docs/api/preview-templates'],
+    Localization: ['Sveltia localization and translation', 'https://sveltiacms.app/en/docs/intro'],
+  },
+  tina: {
+    'Collaborator sign-in': ['TinaCMS FAQ', 'https://tina.io/docs/faq'],
+    'Self-hosting': ['Tina self-hosting limitations', 'https://tina.io/docs/introduction/faq#what-features-are-unavailable-in-self-hosted-tina-compared-to-tinacloud'],
+    'Content access': ['Tina GraphQL API', 'https://tina.io/docs/graphql/overview'],
+    'Site previews': ['Tina contextual editing', 'https://tina.io/docs/contextual-editing/overview'],
+  },
+  sanity: {
+    'Version history': ['Sanity plan comparison', 'https://www.sanity.io/pricing'],
+    'Roles and permissions': ['Sanity plan comparison', 'https://www.sanity.io/pricing'],
+    'Site previews': ['Sanity visual editing', 'https://www.sanity.io/docs/visual-editing'],
+  },
+  contentful: {
+    'Site previews': ['Contentful Live Preview', 'https://www.contentful.com/developers/docs/tutorials/preview/live-preview/'],
+  },
+  wordpress: {
+    Localization: ['Multilingual WordPress', 'https://developer.wordpress.org/advanced-administration/wordpress/multilingual/'],
+    'Publishing workflow': ['WordPress post statuses', 'https://wordpress.org/documentation/article/post-status/'],
+  },
+};
+const sourceRows: Record<string, string> = {
+  'Sveltia backends': 'Git hosts',
+  'Sveltia editorial workflow': 'Publishing workflow',
+  'Sveltia preview workflow': 'Site previews',
+  'Tina editorial workflow': 'Publishing workflow',
+  'Self-hosting TinaCMS': 'Self-hosting',
+  'Sanity Content Lake': 'Content source',
+  'Sanity Portable Text': 'Rich content',
+  'Contentful data model': 'Content model',
+  'Contentful Rich Text': 'Rich content',
+  'WordPress features': 'Website integration',
+  'WordPress roles and capabilities': 'Roles and permissions',
+  'WordPress MCP Adapter': 'Content access',
+  'Sanity MCP server': 'Content access',
+  'Contentful MCP servers': 'Content access',
+};
+for (const source of page.sources) {
+  const row = sourceRows[source.label];
+  if (row) rowSources[row] = [source.label, source.url];
+}
+Object.assign(rowSources, additionalSources[page.slug]);
+---
+<ComparisonPage
+  name={page.name}
+  logo={page.logo}
+  invertLogo={page.slug === 'sanity'}
+  description={page.description}
+  slug={page.slug}
+  faqs={page.faqs}
+  subtitle={page.tagline}
+  ours={{ title: ourTitle, text: ourText }}
+  theirs={{ title: theirTitle, text: theirText }}
+  reviewed={page.reviewed}
+  {rows}
+  {rowSources}
+  scope={page.slug === 'wordpress' ? 'This comparison covers the WordPress.org software and the open-source and hosted editions of Pages CMS.' : undefined}
+>
+  <Fragment slot="migration">
+    {page.slug === 'sanity' && <p>Moving from Sanity means migrating the dataset and updating the application that reads it.</p>}
+    {page.slug === 'contentful' && <p>Moving from Contentful means exporting your entries and assets and updating the application to read repository files.</p>}
+    {page.slug === 'wordpress' && <p>Moving from WordPress means rebuilding the site and migrating the content it needs.</p>}
+    <ol>
+      {page.migration.map(item => (
+        <li><strong>{item.title}.</strong> {item.text}{'url' in item && <> <a href={item.url}>{item.link}</a>.</>}{page.slug === 'sveltia' && item.title === 'Convert' && <> <a href="/docs/guides/auto-configure/">Pages CMS Auto-configure</a>.</>}</li>
+      ))}
+    </ol>
+  </Fragment>
+  {page.faqs.map(({ question, answer }) => (
+    <Fragment><h3>{question}</h3><p>{answer}</p></Fragment>
+  ))}
+</ComparisonPage>

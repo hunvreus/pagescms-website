@@ -1,0 +1,8 @@
+---
+import { DocsLayout } from 'reallysimpledocs/components';
+import { Content, getHeadings, frontmatter } from '../../../docs/reference.md';
+const page = { slug: 'reference', title: frontmatter.title, description: frontmatter.description, path: '/docs/reference/', markdownPath: '/docs/reference.md' };
+---
+<DocsLayout page={page} headings={getHeadings().filter(h => h.depth === 2 || h.depth === 3)}>
+  <Content />
+</DocsLayout>

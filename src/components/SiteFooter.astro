@@ -1,0 +1,48 @@
+---
+import { appUrl } from '../lib/app-url.js';
+import { hugeicon } from '../lib/hugeicons.js';
+const year = new Date().getFullYear();
+const groups = [
+  { title: 'Get started', links: [['Pricing', '/pricing/'], ['Sign up', appUrl], ['Quick start', '/docs/quick-start/'], ['Self-host', '/docs/self-hosting/']] },
+  { title: 'Documentation', links: [['Configuration', '/docs/configuration/'], ['Fields', '/docs/configuration/fields/'], ['Media', '/docs/configuration/media/'], ['Localization', '/docs/configuration/localization/'], ['Actions', '/docs/configuration/actions/'], ['REST API', '/docs/api/'], ['MCP', '/docs/mcp/']] },
+  { title: 'Project', links: [['GitHub', 'https://github.com/hunvreus/pagescms'], ['Releases', 'https://github.com/hunvreus/pagescms/releases'], ['Discussions', 'https://github.com/hunvreus/pagescms/discussions'], ['Help', '/help/'], ['Community', '/chat/'], ['Report an issue', 'https://github.com/hunvreus/pagescms/issues'], ['Contribute', 'https://github.com/hunvreus/pagescms/blob/main/CONTRIBUTING.md']] },
+  { title: 'Compare', links: [['Decap CMS', '/compare/decap/'], ['Sveltia CMS', '/compare/sveltia/'], ['TinaCMS', '/compare/tina/'], ['Sanity', '/compare/sanity/'], ['Contentful', '/compare/contentful/'], ['WordPress', '/compare/wordpress/']] },
+];
+---
+<footer class="mx-auto w-[calc(100%-2.5rem)] max-w-6xl border-t pb-8 pt-12 md:w-[calc(100%-6rem)]">
+  <div class="grid grid-cols-2 gap-x-6 gap-y-10 sm:grid-cols-4 lg:grid-cols-[1.3fr_repeat(4,minmax(0,1fr))] lg:gap-x-8">
+    <div class="col-span-2 sm:col-span-4 lg:col-span-1">
+      <a href="/" class="inline-flex items-center gap-2 text-sm font-semibold" aria-label="Pages CMS home"><img src="/assets/favicon.svg" alt="" width="20" height="20" class="size-5" /><span>Pages CMS</span></a>
+      <p class="mt-4 max-w-xs text-sm leading-relaxed text-muted-foreground">A simple CMS for your GitHub projects. Free, open source, and self-hostable.</p>
+    </div>
+    {groups.map(group => <nav aria-label={group.title}>
+      <h2 class="text-sm font-medium">{group.title}</h2>
+      <ul class="mt-2 text-sm leading-relaxed sm:mt-4 sm:space-y-3 sm:text-xs text-muted-foreground">{group.links.map(([label, href]) => <li><a href={href} class="block py-2.5 transition-colors hover:text-foreground sm:inline sm:py-0">{label}</a></li>)}</ul>
+    </nav>)}
+  </div>
+  <div class="mt-12 flex flex-wrap items-center gap-x-6 gap-y-3 text-xs text-muted-foreground">
+    <p>© {year} Pages CMS</p>
+    <nav class="flex gap-5" aria-label="Legal"><a href="/privacy/" class="transition-colors hover:text-foreground">Privacy</a><a href="/terms/" class="transition-colors hover:text-foreground">Terms</a></nav>
+    <button type="button" data-footer-theme class="ml-auto inline-flex size-8 items-center justify-center rounded-md transition-colors hover:bg-accent hover:text-foreground" aria-label="Dark mode" title="Toggle theme" aria-pressed="false">
+      <Fragment set:html={hugeicon('moon', 'size-4 dark:hidden')} />
+      <Fragment set:html={hugeicon('sun', 'hidden size-4 dark:block')} />
+    </button>
+  </div>
+</footer>
+<script>
+  const button = document.querySelector<HTMLButtonElement>('[data-footer-theme]');
+  const root = document.documentElement;
+
+  function syncThemeButton() {
+    button?.setAttribute('aria-pressed', String(root.classList.contains('dark')));
+  }
+
+  syncThemeButton();
+  button?.addEventListener('click', () => {
+    const dark = root.classList.toggle('dark');
+    syncThemeButton();
+    try {
+      localStorage.setItem('themeMode', dark ? 'dark' : 'light');
+    } catch {}
+  });
+</script>

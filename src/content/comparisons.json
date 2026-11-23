@@ -1,0 +1,1157 @@
+[
+  {
+    "slug": "decap",
+    "name": "Decap CMS",
+    "description": "Pages CMS vs Decap CMS (formerly Netlify CMS): a hosted editor with email invites versus a site-installed editor. Features, pricing and migration.",
+    "tagline": "Keep your GitHub content and site build. Choose between a site-installed editor and a standalone CMS for your team.",
+    "sources": [
+      {
+        "label": "Decap overview",
+        "url": "https://decapcms.org/docs/intro/"
+      },
+      {
+        "label": "Decap backends",
+        "url": "https://decapcms.org/docs/backends-overview/"
+      },
+      {
+        "label": "Decap editorial workflow",
+        "url": "https://decapcms.org/docs/editorial-workflows/"
+      },
+      {
+        "label": "Pages CMS configuration",
+        "url": "/docs/configuration/"
+      },
+      {
+        "label": "Pages CMS auto-configure",
+        "url": "/docs/guides/auto-configure/"
+      },
+      {
+        "label": "Pages CMS features and plans",
+        "url": "/pricing/"
+      },
+      {
+        "label": "Pages CMS API & MCP",
+        "url": "/docs/api/"
+      },
+      {
+        "label": "Decap fields and media",
+        "url": "https://decapcms.org/docs/widgets/"
+      },
+      {
+        "label": "Decap deploy previews",
+        "url": "https://decapcms.org/docs/deploy-preview-links/"
+      }
+    ],
+    "keep": [
+      "Your content already lives in GitHub and your build reads those files.",
+      "Editors should use a separate CMS app, with email invitations for collaborators."
+    ],
+    "prefer": [
+      "You rely on Decap’s draft, review, and approval workflow.",
+      "You need a documented backend beyond GitHub, such as GitLab or Bitbucket."
+    ],
+    "logo": "decap.png",
+    "differences": [
+      {
+        "title": "A separate app for your editors",
+        "text": "Pages CMS connects to your repository from its hosted app. Decap installs its browser editor with your site and uses your configured authentication backend."
+      },
+      {
+        "title": "Configuration you can convert",
+        "text": "The hosted Pages CMS assistant converts supported Decap collections and fields into .pages.yml. Custom widgets, localization settings, and external media integrations need manual mapping."
+      },
+      {
+        "title": "Different publishing workflows",
+        "text": "Decap can provide draft, review, and approval stages. Pages CMS saves commits to your selected branch; it has no built-in approval queue today."
+      }
+    ],
+    "preview": "editor",
+    "previewTitle": "A structured editor over your existing files",
+    "previewText": "A sample Pages CMS entry. Fields come from .pages.yml; your site continues to read the saved files.",
+    "migration": [
+      {
+        "title": "Keep",
+        "text": "Your GitHub repository, supported content files, and existing site build can stay in place."
+      },
+      {
+        "title": "Convert",
+        "text": "Use the hosted assistant to convert supported config.yml settings. Unsupported configurations can fall back to an AI-generated draft rather than a partial conversion. Review the result before saving."
+      },
+      {
+        "title": "Review",
+        "text": "Recreate custom field behavior and check media paths, filenames, and publishing expectations before inviting editors."
+      }
+    ],
+    "pricing": {
+      "label": "Free software",
+      "unit": "Open-source Decap CMS",
+      "text": "Budget for the site hosting and authentication services you choose. This comparison covers the open-source editor; Decap Turbo is a separate service.",
+      "url": "https://decapcms.org/docs/intro/",
+      "link": "Decap CMS overview"
+    },
+    "faqs": [
+      {
+        "question": "Can I use my Decap config.yml unchanged?",
+        "answer": "No. Pages CMS uses .pages.yml. The hosted assistant converts supported configuration; it does not run Decap configuration directly. Custom widgets and unsupported settings need manual work."
+      },
+      {
+        "question": "What if my configuration cannot be converted?",
+        "answer": "The assistant does not apply a partial conversion. It can fall back to an AI-generated draft based on repository files, with notes about unsupported settings. Review custom widgets, localized configuration, and external media integrations manually before saving."
+      },
+      {
+        "question": "Can I keep Decap’s editorial workflow?",
+        "answer": "Pages CMS does not currently provide an equivalent draft/review/approval queue. Branch selection is not a replacement for that workflow. Keep Decap if those stages are essential."
+      }
+    ],
+    "reviewed": "November 5, 2026",
+    "featureGroups": [
+      {
+        "title": "Your content and your site",
+        "rows": [
+          [
+            "Content source",
+            "Files in your GitHub repository",
+            "Files in a connected Git repository"
+          ],
+          [
+            "Git hosts",
+            "GitHub",
+            "Multiple documented backends, including GitHub, GitLab and Bitbucket"
+          ],
+          [
+            "Content model",
+            "Collections and fields in .pages.yml",
+            "Collections and widgets in config.yml"
+          ],
+          [
+            "Website integration",
+            "Your existing framework and build",
+            "Browser editor added to your site"
+          ]
+        ]
+      },
+      {
+        "title": "The editing experience",
+        "rows": [
+          [
+            "Rich content",
+            "Rich text, references, objects, lists and reusable blocks",
+            "Markdown and configurable widgets"
+          ],
+          [
+            "Media library",
+            "Browse and upload repository media",
+            "Repository media with a media picker"
+          ],
+          [
+            "External media",
+            "Cloud object storage on hosted Pro",
+            "Media-library integrations such as Cloudinary"
+          ],
+          [
+            "Localization",
+            "Localized files or fields",
+            "Collection and field localization"
+          ],
+          [
+            "Site previews",
+            "No built-in live site preview today",
+            "Editor previews and deploy-preview links"
+          ]
+        ]
+      },
+      {
+        "title": "Publishing, access and ownership",
+        "rows": [
+          [
+            "Version history",
+            "Every save is a Git commit",
+            "Changes saved through the selected Git backend"
+          ],
+          [
+            "Roles and permissions",
+            "Custom roles and resource/branch permissions on hosted Pro",
+            "Git backend and authentication configuration"
+          ],
+          [
+            "Publishing workflow",
+            "Git commits; no built-in scheduling or approval queue",
+            "Optional editorial workflow with review stages"
+          ],
+          [
+            "Content access",
+            "Hosted REST API and MCP; usage caps apply",
+            "Content available through your Git backend"
+          ],
+          [
+            "Self-hosting",
+            "MIT-licensed open-source edition; run your own app and database",
+            "Open-source browser app; configure authentication"
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "slug": "sveltia",
+    "name": "Sveltia CMS",
+    "description": "Pages CMS vs Sveltia CMS: two Git-based editors compared on Git hosts, sign-in, editorial workflow, previews, configuration and migration.",
+    "tagline": "Both edit files in Git. The choice is your configuration, Git provider, and the way your team accesses the editor.",
+    "sources": [
+      {
+        "label": "Sveltia project",
+        "url": "https://github.com/sveltia/sveltia-cms"
+      },
+      {
+        "label": "Sveltia backends",
+        "url": "https://sveltiacms.app/en/docs/backends"
+      },
+      {
+        "label": "Pages CMS configuration",
+        "url": "/docs/configuration/"
+      },
+      {
+        "label": "Pages CMS auto-configure",
+        "url": "/docs/guides/auto-configure/"
+      },
+      {
+        "label": "Pages CMS features and plans",
+        "url": "/pricing/"
+      },
+      {
+        "label": "Pages CMS API & MCP",
+        "url": "/docs/api/"
+      },
+      {
+        "label": "Sveltia feature documentation",
+        "url": "https://sveltiacms.app/en/docs/intro"
+      },
+      {
+        "label": "Sveltia editorial workflow",
+        "url": "https://sveltiacms.app/en/docs/workflows/editorial"
+      },
+      {
+        "label": "Sveltia preview workflow",
+        "url": "https://sveltiacms.app/en/docs/workflows/preview"
+      }
+    ],
+    "keep": [
+      "You want one CMS app for editing your existing GitHub projects.",
+      "You want collaborators to enter through email invitations rather than work directly in Git."
+    ],
+    "prefer": [
+      "You want to retain a Netlify / Decap-style configuration.",
+      "Your repositories are on GitLab, Gitea, or Forgejo today.",
+      "Your team depends on Sveltia’s editorial or preview workflow."
+    ],
+    "logo": "sveltia.svg",
+    "differences": [
+      {
+        "title": "A different configuration model",
+        "text": "Sveltia follows the Netlify/Decap configuration model. Pages CMS uses .pages.yml; its hosted assistant can convert supported configurations, with manual mapping for unsupported settings."
+      },
+      {
+        "title": "GitHub today, other forges planned",
+        "text": "Pages CMS currently connects to GitHub. Sveltia documents GitHub, GitLab, Gitea, and Forgejo backends, which matters if your project already lives elsewhere."
+      },
+      {
+        "title": "Access controls or an editorial queue",
+        "text": "Pages CMS offers email invitations and hosted Pro permissions, but no built-in approval queue. Sveltia documents editorial and preview workflows on supported backends."
+      }
+    ],
+    "preview": "permissions",
+    "previewTitle": "Choose which content a role can access",
+    "previewText": "A sample Pages CMS permission table. Custom roles and granular permissions require hosted Pro.",
+    "migration": [
+      {
+        "title": "Keep",
+        "text": "Your repository content and file-based build can stay if the project is on GitHub and uses supported formats."
+      },
+      {
+        "title": "Convert",
+        "text": "Hosted Auto-configure converts supported Sveltia settings to .pages.yml. Supported imports do not consume AI credits. If the settings cannot be converted safely, the assistant can generate an AI draft."
+      },
+      {
+        "title": "Review",
+        "text": "Review custom fields, locale mappings, and preview settings. Sveltia-specific settings and non-GitHub backends may need manual changes."
+      },
+      {
+        "title": "Verify",
+        "text": "Edit a translated entry on a test branch. Inspect the saved diff for locale paths, frontmatter, and media references, then run the site build before retiring Sveltia."
+      }
+    ],
+    "pricing": {
+      "label": "Free software",
+      "unit": "Open-source Sveltia CMS",
+      "text": "Sveltia is a free, open-source browser app. Your hosting, authentication setup, and any external storage services have their own costs.",
+      "url": "https://github.com/sveltia/sveltia-cms",
+      "link": "Sveltia project and license"
+    },
+    "faqs": [
+      {
+        "question": "Does Pages CMS work with my GitLab or Forgejo repository?",
+        "answer": "Not today. Those integrations are planned. Sveltia already documents those backends; a configuration conversion does not change where Pages CMS can connect."
+      },
+      {
+        "question": "What if my configuration cannot be converted?",
+        "answer": "The assistant does not apply a partial conversion. It can fall back to an AI-generated draft based on repository files, with notes about unsupported settings. Review custom widgets, localized configuration, and external media integrations manually before saving."
+      },
+      {
+        "question": "Will localized content still work?",
+        "answer": "Pages CMS supports localized files and fields, but your configuration must describe the existing layout correctly. Test a translated entry and missing-translation behavior before replacing your editor."
+      }
+    ],
+    "reviewed": "2026-11-06",
+    "featureGroups": [
+      {
+        "title": "Your content and your site",
+        "rows": [
+          [
+            "Content source",
+            "Files in your GitHub repository",
+            "Files in a connected Git repository"
+          ],
+          [
+            "Git hosts",
+            "GitHub",
+            "GitHub, GitLab, Gitea and Forgejo"
+          ],
+          [
+            "Content model",
+            "Collections and fields in .pages.yml",
+            "Netlify / Decap-style collections and fields"
+          ],
+          [
+            "Website integration",
+            "Your existing framework and build",
+            "Browser editor deployed with your site"
+          ]
+        ]
+      },
+      {
+        "title": "The editing experience",
+        "rows": [
+          [
+            "Rich content",
+            "Rich text, references, objects, lists and reusable blocks",
+            "Markdown, rich text and structured fields"
+          ],
+          [
+            "Media library",
+            "Browse and upload repository media",
+            "Built-in media management"
+          ],
+          [
+            "External media",
+            "Cloud object storage on hosted Pro",
+            "Multiple storage providers, including S3 and R2"
+          ],
+          [
+            "Localization",
+            "Localized files or fields",
+            "Localized content editing and optional AI-assisted translation"
+          ],
+          [
+            "Site previews",
+            "No built-in live site preview today",
+            "In-editor preview templates and links to pull-request deploy previews"
+          ]
+        ]
+      },
+      {
+        "title": "Publishing, access and ownership",
+        "rows": [
+          [
+            "Version history",
+            "Every save is a Git commit",
+            "Changes saved to your Git backend"
+          ],
+          [
+            "Collaborator sign-in",
+            "Invite editors by email without a GitHub account",
+            "Editors sign in with an account on the configured Git provider"
+          ],
+          [
+            "Roles and permissions",
+            "Custom roles and resource/branch permissions on hosted Pro",
+            "Access follows the configured Git backend and authentication setup"
+          ],
+          [
+            "Publishing workflow",
+            "Git commits; no built-in scheduling or approval queue",
+            "Optional pull-request drafts and editorial review stages on supported backends"
+          ],
+          [
+            "Content access",
+            "Hosted REST API and MCP; usage caps apply",
+            "Content available through your Git backend"
+          ],
+          [
+            "Self-hosting",
+            "MIT-licensed open-source edition; run your own app and database",
+            "Open-source browser app; configure authentication"
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "slug": "tina",
+    "name": "TinaCMS",
+    "description": "Pages CMS vs TinaCMS: a standalone YAML-configured editor versus Tina’s GraphQL layer and visual editing in React. Features, pricing and migration.",
+    "tagline": "Both keep content in Git. Choose a standalone file editor or Tina’s query layer and site-integrated visual editing.",
+    "sources": [
+      {
+        "label": "Current TinaCloud pricing",
+        "url": "https://tina.io/pricing"
+      },
+      {
+        "label": "Tina editorial workflow",
+        "url": "https://tina.io/editorial-workflow"
+      },
+      {
+        "label": "TinaCMS documentation",
+        "url": "https://tina.io/docs"
+      },
+      {
+        "label": "Self-hosting TinaCMS",
+        "url": "https://tina.io/docs/self-hosted/overview"
+      },
+      {
+        "label": "Pages CMS configuration",
+        "url": "/docs/configuration/"
+      },
+      {
+        "label": "Pages CMS features and plans",
+        "url": "/pricing/"
+      },
+      {
+        "label": "Pages CMS API & MCP",
+        "url": "/docs/api/"
+      }
+    ],
+    "keep": [
+      "You want standalone forms over repository files, and are prepared to replace any Tina query or visual-editing integrations.",
+      "You prefer a YAML content model and can publish through Git commits without an approval queue."
+    ],
+    "prefer": [
+      "You want visual editing integrated with your site.",
+      "You want Tina’s GraphQL data layer over Git-backed Markdown and JSON."
+    ],
+    "logo": "tina.svg",
+    "differences": [
+      {
+        "title": "Files first, or a query layer",
+        "text": "Pages CMS edits repository files for your existing build. Tina adds a GraphQL data layer backed by an index, while Markdown and JSON remain the source of truth."
+      },
+      {
+        "title": "Two ways to approach editing",
+        "text": "Pages CMS gives editors structured forms in a separate app. Tina offers visual-editing integration with your site, alongside its content editing tools."
+      },
+      {
+        "title": "Workflow depth matters",
+        "text": "Tina documents an editorial workflow on paid plans. Pages CMS offers branch selection and hosted Pro permissions, but no built-in approval queue or live site preview today."
+      }
+    ],
+    "preview": "editor",
+    "previewTitle": "A standalone editor for file-based content",
+    "previewText": "A sample Pages CMS entry. The form edits files directly; no Pages CMS delivery SDK is required by your website.",
+    "migration": [
+      {
+        "title": "Keep",
+        "text": "Keep supported Markdown and JSON content, repository history, and assets you already store in Git."
+      },
+      {
+        "title": "Map",
+        "text": "There is no automated Tina import. Translate tina/config.ts fields to .pages.yml. Test references, rich-text components, and custom MDX rendering."
+      },
+      {
+        "title": "Replace",
+        "text": "If your site uses Tina’s GraphQL client or visual-editing hooks, replace those integrations with your own file reads and preview flow."
+      },
+      {
+        "title": "Verify",
+        "text": "Edit a representative entry in Pages CMS, inspect the commit, and build the site. Check any references and custom rich-text rendering before removing Tina."
+      }
+    ],
+    "pricing": {
+      "label": "Free + paid plans",
+      "unit": "TinaCloud or self-hosted backend",
+      "text": "TinaCloud Free includes two users. Team starts at $29 per project per month on monthly billing or $290 per project billed annually. Team adds editorial workflow and includes three users.",
+      "url": "https://tina.io/pricing",
+      "link": "Current TinaCloud pricing"
+    },
+    "faqs": [
+      {
+        "question": "Do I have to remove Tina’s GraphQL queries?",
+        "answer": "If the website depends on Tina’s API, replacing the editor alone is not enough. You need an alternative content-reading path, such as reading repository files during the build."
+      },
+      {
+        "question": "Can I keep custom MDX and rich-text components?",
+        "answer": "Do not assume automatic compatibility. Inventory the components and map their stored content to fields and rendering your site supports. Test a complex page before migrating the rest."
+      },
+      {
+        "question": "Does Pages CMS include Tina-style visual editing?",
+        "answer": "No. Pages CMS is a standalone content editor. It does not currently replace Tina’s site-integrated visual editing or its editorial workflow."
+      }
+    ],
+    "reviewed": "2026-11-06",
+    "featureGroups": [
+      {
+        "title": "Your content and your site",
+        "rows": [
+          [
+            "Content source",
+            "Files in your GitHub repository",
+            "Git-backed content with a query index"
+          ],
+          [
+            "Content model",
+            "Collections and fields in .pages.yml",
+            "Collections and fields in tina/config.ts"
+          ],
+          [
+            "Website integration",
+            "Your existing framework and build",
+            "CMS backend; optional site-integrated visual editing"
+          ]
+        ]
+      },
+      {
+        "title": "The editing experience",
+        "rows": [
+          [
+            "Rich content",
+            "Rich text, references, objects, lists and reusable blocks",
+            "Rich-text fields and custom components"
+          ],
+          [
+            "Media library",
+            "Browse and upload repository media",
+            "Media management in the editor"
+          ],
+          [
+            "External media",
+            "Cloud object storage on hosted Pro",
+            "Media configuration and integrations"
+          ],
+          [
+            "Localization",
+            "Localized files or fields",
+            "Model localized content for your implementation"
+          ],
+          [
+            "Site previews",
+            "No built-in live site preview today",
+            "Contextual visual editing on React sites"
+          ]
+        ]
+      },
+      {
+        "title": "Publishing, access and ownership",
+        "rows": [
+          [
+            "Version history",
+            "Every save is a Git commit",
+            "Editor changes are committed back to Git"
+          ],
+          [
+            "Collaborator sign-in",
+            "Invite editors by email without a GitHub account",
+            "TinaCloud also supports email-only editor accounts"
+          ],
+          [
+            "Roles and permissions",
+            "Custom roles and resource/branch permissions on hosted Pro",
+            "User access and roles depend on hosting and plan"
+          ],
+          [
+            "Publishing workflow",
+            "Git commits; no built-in scheduling or approval queue",
+            "Editorial workflow on paid plans"
+          ],
+          [
+            "Content access",
+            "Hosted REST API and MCP; usage caps apply",
+            "GraphQL content API"
+          ],
+          [
+            "Self-hosting",
+            "MIT-licensed open-source edition; run your own app and database",
+            "Self-hostable backend. Tina documents search, Git-backed media, and runtime branch switching as TinaCloud-only."
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "slug": "sanity",
+    "name": "Sanity",
+    "description": "Pages CMS vs Sanity: content as files in your GitHub repository versus a hosted Content Lake with GROQ. Architecture, pricing and migration.",
+    "tagline": "Repository files or a queryable content backend? Choose the content architecture your project actually needs.",
+    "sources": [
+      {
+        "label": "Sanity MCP server",
+        "url": "https://www.sanity.io/docs/ai/mcp-server"
+      },
+      {
+        "label": "Current Sanity pricing",
+        "url": "https://www.sanity.io/pricing"
+      },
+      {
+        "label": "Sanity Content Lake",
+        "url": "https://www.sanity.io/docs/content-lake"
+      },
+      {
+        "label": "Sanity Portable Text",
+        "url": "https://www.sanity.io/docs/portable-text"
+      },
+      {
+        "label": "Pages CMS configuration",
+        "url": "/docs/configuration/"
+      },
+      {
+        "label": "Pages CMS features and plans",
+        "url": "/pricing/"
+      },
+      {
+        "label": "Pages CMS API & MCP",
+        "url": "/docs/api/"
+      },
+      {
+        "label": "Export a Sanity dataset",
+        "url": "https://www.sanity.io/docs/content-lake/exporting-data"
+      }
+    ],
+    "keep": [
+      "You are willing to replace Sanity queries and remodel content because repository files fit the site better.",
+      "You want saves committed to Git; any pull-request review happens in your Git workflow, outside Pages CMS."
+    ],
+    "prefer": [
+      "Multiple applications need a shared, queryable content datastore.",
+      "Your implementation depends on GROQ, document references, or Sanity-specific rich-text rendering."
+    ],
+    "logo": "sanity-light.svg",
+    "differences": [
+      {
+        "title": "A different source of truth",
+        "text": "Pages CMS stores content in your GitHub repository. Sanity stores structured documents in Content Lake, which applications query through its APIs."
+      },
+      {
+        "title": "Rich text has a migration cost",
+        "text": "Sanity Portable Text can contain custom blocks and annotations. Moving to Pages CMS means choosing how those structures become files and how your site will render them."
+      },
+      {
+        "title": "Git publishing or platform tooling",
+        "text": "Pages CMS saves commits for your build to deploy. Sanity provides a managed content platform with publishing and collaboration capabilities that vary by plan."
+      }
+    ],
+    "preview": "activity",
+    "previewTitle": "Content changes live alongside your code",
+    "previewText": "An illustrative Git diff from a Pages CMS save. Your build and deployment continue to publish the files.",
+    "migration": [
+      {
+        "title": "Export",
+        "text": "Use Sanity’s dataset export tooling to export documents and assets. Keep a mapping from document IDs to stable file paths. Pages CMS has no automated Sanity import.",
+        "url": "https://www.sanity.io/docs/content-lake/exporting-data",
+        "link": "Sanity dataset export guide"
+      },
+      {
+        "title": "Convert",
+        "text": "Design collections and fields in .pages.yml. Convert Portable Text blocks, links, and annotations with rendering tests."
+      },
+      {
+        "title": "Replace",
+        "text": "Replace GROQ or other Sanity API reads, preview integrations, and asset dependencies. This is an application migration, not just an editor swap."
+      },
+      {
+        "title": "Verify",
+        "text": "Edit an exported entry in Pages CMS, rebuild the site, and compare rendered pages. Check links, assets, and related entries before switching the site’s content source."
+      }
+    ],
+    "pricing": {
+      "label": "Free or Growth",
+      "unit": "Per seat / month on Growth",
+      "text": "Growth is listed at $15 per seat per month, with usage allowances and pay-as-you-go charges. Additional capabilities and Enterprise terms vary. Self-hosting Studio does not replace the managed Content Lake backend.",
+      "url": "https://www.sanity.io/pricing",
+      "link": "Current Sanity pricing"
+    },
+    "faqs": [
+      {
+        "question": "Can Pages CMS use my existing Content Lake dataset?",
+        "answer": "No. Pages CMS edits files in a GitHub repository; it is not a Sanity Studio replacement connected to the same dataset. Exporting and remodeling content is a separate migration task."
+      },
+      {
+        "question": "What happens to Portable Text?",
+        "answer": "Choose a target representation for custom blocks, marks, embedded objects, and references. A plain-text conversion can lose structure. Test both stored files and the rendered page."
+      },
+      {
+        "question": "Can my applications keep using GROQ?",
+        "answer": "Pages CMS does not provide a compatible GROQ endpoint. Applications that depend on Sanity queries need a replacement content-access path before you switch."
+      }
+    ],
+    "reviewed": "2026-11-06",
+    "featureGroups": [
+      {
+        "title": "Your content and your site",
+        "rows": [
+          [
+            "Content source",
+            "Files in your GitHub repository",
+            "Structured documents in Content Lake"
+          ],
+          [
+            "Content model",
+            "Collections and fields in .pages.yml",
+            "Schemas and document types"
+          ],
+          [
+            "Website integration",
+            "A file-based site you build; existing integrations need replacing",
+            "Applications fetch content through APIs"
+          ]
+        ]
+      },
+      {
+        "title": "The editing experience",
+        "rows": [
+          [
+            "Rich content",
+            "Rich text, references, objects, lists and reusable blocks",
+            "Portable Text, custom blocks and annotations"
+          ],
+          [
+            "Media library",
+            "Browse and upload repository media",
+            "Assets managed through Sanity tools"
+          ],
+          [
+            "External media",
+            "Cloud object storage on hosted Pro",
+            "Sanity asset services and integrations"
+          ],
+          [
+            "Localization",
+            "Localized files or fields",
+            "Model translated documents or localized fields"
+          ],
+          [
+            "Site previews",
+            "No built-in live site preview today",
+            "Visual editing with site integration"
+          ]
+        ]
+      },
+      {
+        "title": "Publishing, access and ownership",
+        "rows": [
+          [
+            "Version history",
+            "Every save is a Git commit",
+            "Draft history for 3 days on Free and 90 days on Growth"
+          ],
+          [
+            "Roles and permissions",
+            "Custom roles and resource/branch permissions on hosted Pro",
+            "Free lists 20 seats and two roles. Growth adds more roles and private datasets."
+          ],
+          [
+            "Publishing workflow",
+            "Git commits; no built-in scheduling or approval queue",
+            "Drafts; scheduled drafts on paid plans"
+          ],
+          [
+            "Content access",
+            "Hosted REST API and MCP; usage caps apply",
+            "GROQ, other content APIs, and a hosted MCP server"
+          ],
+          [
+            "Self-hosting",
+            "MIT-licensed open-source edition; run your own app and database",
+            "Studio can be self-hosted; Content Lake is managed"
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "slug": "contentful",
+    "name": "Contentful",
+    "description": "Pages CMS vs Contentful: Git-tracked files in your repository versus entries delivered through APIs. Content model, pricing and migration.",
+    "tagline": "Keep content in your repository, or deliver shared entries through Contentful. Start with how your applications use content.",
+    "sources": [
+      {
+        "label": "Contentful MCP servers",
+        "url": "https://www.contentful.com/developers/docs/mcp/model-context-protocol-mcp-server/"
+      },
+      {
+        "label": "Current Contentful pricing",
+        "url": "https://www.contentful.com/pricing/"
+      },
+      {
+        "label": "Contentful data model",
+        "url": "https://www.contentful.com/developers/docs/concepts/data-model/"
+      },
+      {
+        "label": "Contentful Rich Text",
+        "url": "https://www.contentful.com/developers/docs/concepts/rich-text/"
+      },
+      {
+        "label": "Pages CMS configuration",
+        "url": "/docs/configuration/"
+      },
+      {
+        "label": "Pages CMS features and plans",
+        "url": "/pricing/"
+      },
+      {
+        "label": "Pages CMS API & MCP",
+        "url": "/docs/api/"
+      },
+      {
+        "label": "Export with the Contentful CLI",
+        "url": "https://www.contentful.com/developers/docs/tutorials/cli/import-and-export/"
+      }
+    ],
+    "keep": [
+      "You are moving a website to file-based publishing and can replace Contentful delivery and preview reads.",
+      "Keeping content in your GitHub repository matters more than a shared API-backed content platform."
+    ],
+    "prefer": [
+      "Several channels consume entries and assets from a central content model.",
+      "Your application already relies on Contentful entry links and rich-text references."
+    ],
+    "logo": "contentful.svg",
+    "differences": [
+      {
+        "title": "Files or shared entries",
+        "text": "Pages CMS edits files committed to GitHub. Contentful organizes content into spaces, content types, linked entries, and assets delivered through APIs."
+      },
+      {
+        "title": "Your build, or delivery APIs",
+        "text": "A file-based site can use Pages CMS without adding a delivery SDK. Replacing Contentful in an existing application means updating its delivery and preview reads."
+      },
+      {
+        "title": "Modeling is part of the switch",
+        "text": "Contentful Rich Text is structured JSON and can link to entries and assets. Decide how those relationships become file references or reusable content blocks before exporting."
+      }
+    ],
+    "preview": "activity",
+    "previewTitle": "Your repository becomes the content source",
+    "previewText": "An illustrative Git diff from a Pages CMS save. Site code and content can use the same versioning and deployment workflow.",
+    "migration": [
+      {
+        "title": "Export",
+        "text": "Use the Contentful CLI to export types, entries, locales, links, and assets. Include drafts explicitly if you need them, and download asset files you intend to rehost. Pages CMS has no automated Contentful import; plan the file layout and ID mapping yourself. The CLI does not carry over version history, scheduled releases, tasks, or workflows. Account for these separately before switching.",
+        "url": "https://www.contentful.com/developers/docs/tutorials/cli/import-and-export/",
+        "link": "Contentful CLI export guide"
+      },
+      {
+        "title": "Convert",
+        "text": "Map types and locales to .pages.yml. Convert Rich Text JSON without dropping embedded entries, inline links, or images."
+      },
+      {
+        "title": "Replace",
+        "text": "Update Contentful API reads, previews, and asset URLs. Preserve the relationships between entries when replacing API reads."
+      },
+      {
+        "title": "Verify",
+        "text": "Edit a localized entry in Pages CMS and rebuild. Check every locale of that page, its linked entries, and asset URLs before switching the site’s content source."
+      }
+    ],
+    "pricing": {
+      "label": "Free or Lite",
+      "unit": "Per month for the listed Lite plan",
+      "text": "Free includes 10 users, two locales, and 100,000 API calls per month. Lite lists at $300 per month. Enterprise pricing is custom.",
+      "url": "https://www.contentful.com/pricing/",
+      "link": "Current Contentful pricing"
+    },
+    "faqs": [
+      {
+        "question": "Can Pages CMS edit entries in my Contentful space?",
+        "answer": "No. Pages CMS reads and writes repository files. Existing entries and assets need an export and mapping step before the file-based CMS can manage them."
+      },
+      {
+        "question": "Will linked entries and locales transfer automatically?",
+        "answer": "No automatic Contentful import is provided. Decide how entry IDs, references, and locale variants map to files and fields, then validate those relationships in the site."
+      },
+      {
+        "question": "Can I keep using Contentful’s Delivery and Preview APIs?",
+        "answer": "Pages CMS does not implement compatible Contentful endpoints. Replacing Contentful requires adapting the application’s content reads and preview integration."
+      }
+    ],
+    "reviewed": "2026-11-06",
+    "featureGroups": [
+      {
+        "title": "Your content and your site",
+        "rows": [
+          [
+            "Content source",
+            "Files in your GitHub repository",
+            "Entries and assets in Contentful spaces"
+          ],
+          [
+            "Content model",
+            "Collections and fields in .pages.yml",
+            "Content types defined in a space"
+          ],
+          [
+            "Website integration",
+            "A file-based site you build; existing integrations need replacing",
+            "Applications fetch entries and assets through APIs"
+          ]
+        ]
+      },
+      {
+        "title": "The editing experience",
+        "rows": [
+          [
+            "Rich content",
+            "Rich text, references, objects, lists and reusable blocks",
+            "Rich Text with linked entries and assets"
+          ],
+          [
+            "Media library",
+            "Browse and upload repository media",
+            "Managed asset library"
+          ],
+          [
+            "External media",
+            "Cloud object storage on hosted Pro",
+            "Contentful asset delivery and integrations"
+          ],
+          [
+            "Localization",
+            "Localized files or fields",
+            "Locales in the content model"
+          ],
+          [
+            "Site previews",
+            "No built-in live site preview today",
+            "Preview API and site integration"
+          ]
+        ]
+      },
+      {
+        "title": "Publishing, access and ownership",
+        "rows": [
+          [
+            "Version history",
+            "Every save is a Git commit",
+            "Entry versioning and platform publishing"
+          ],
+          [
+            "Roles and permissions",
+            "Custom roles and resource/branch permissions on hosted Pro",
+            "Space roles; advanced controls depend on plan"
+          ],
+          [
+            "Publishing workflow",
+            "Git commits; no built-in scheduling or approval queue",
+            "Drafts; scheduling on paid plans"
+          ],
+          [
+            "Content access",
+            "Hosted REST API and MCP; usage caps apply",
+            "Content Delivery, Preview and Management APIs, plus hosted and local MCP servers"
+          ],
+          [
+            "Self-hosting",
+            "MIT-licensed open-source edition; run your own app and database",
+            "Managed service; not a self-hosted content backend"
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "slug": "wordpress",
+    "name": "WordPress",
+    "description": "Pages CMS vs WordPress: an editor for the site you already build versus a CMS that also renders it. Hosting, plugins, pricing and migration.",
+    "tagline": "An editor for a site you build, or a CMS that also runs the website? These are different starting points.",
+    "sources": [
+      {
+        "label": "WordPress MCP Adapter",
+        "url": "https://developer.wordpress.org/news/2026/02/from-abilities-to-ai-agents-introducing-the-wordpress-mcp-adapter/"
+      },
+      {
+        "label": "WordPress features",
+        "url": "https://wordpress.org/about/features/"
+      },
+      {
+        "label": "WordPress export",
+        "url": "https://wordpress.org/documentation/article/tools-export-screen/"
+      },
+      {
+        "label": "Pages CMS configuration",
+        "url": "/docs/configuration/"
+      },
+      {
+        "label": "Pages CMS features and plans",
+        "url": "/pricing/"
+      },
+      {
+        "label": "Pages CMS API & MCP",
+        "url": "/docs/api/"
+      },
+      {
+        "label": "WordPress roles and capabilities",
+        "url": "https://wordpress.org/documentation/article/roles-and-capabilities/"
+      },
+      {
+        "label": "WordPress REST API",
+        "url": "https://developer.wordpress.org/rest-api/"
+      }
+    ],
+    "keep": [
+      "You are rebuilding with a file-based framework and want clients to edit content while developers own templates and deployment.",
+      "You can replace plugin-dependent features with site code or separate services, and want content changes stored in Git."
+    ],
+    "prefer": [
+      "You want the CMS to supply website rendering and a theme ecosystem.",
+      "Your site relies on WordPress plugins for forms, commerce, memberships, or other behavior."
+    ],
+    "logo": "wordpress.svg",
+    "differences": [
+      {
+        "title": "Editing does not replace a website runtime",
+        "text": "Pages CMS edits files for your framework and deployment. WordPress can also render the site through themes and extend its behavior with plugins."
+      },
+      {
+        "title": "Content files or WordPress records",
+        "text": "Pages CMS commits Markdown and structured files to GitHub. WordPress manages posts, pages, revisions, and media through its database and administration interface."
+      },
+      {
+        "title": "Account for what the site would lose",
+        "text": "WordPress publishing tools and plugins may already handle scheduling, forms, commerce, or memberships. Those need an alternative implementation in a file-based site."
+      }
+    ],
+    "preview": "editor",
+    "previewTitle": "An editor for the website your developers build",
+    "previewText": "A sample Pages CMS entry. Templates, URL routing, and dynamic behavior belong to your website, not the CMS.",
+    "migration": [
+      {
+        "title": "Inventory",
+        "text": "List the theme and plugin behavior the site needs, including forms, commerce, SEO metadata, comments, redirects, and plugin-owned database tables. Decide what replaces each dependency."
+      },
+      {
+        "title": "Convert",
+        "text": "Pages CMS has no automated WordPress import. Convert the WXR/XML export to supported files, inspect blocks and shortcodes, and download the media the new site needs.",
+        "url": "https://wordpress.org/documentation/article/tools-export-screen/",
+        "link": "WordPress export guide"
+      },
+      {
+        "title": "Rebuild",
+        "text": "Implement templates and dynamic features in the new site. Preserve URL paths or add redirects."
+      },
+      {
+        "title": "Verify",
+        "text": "Check representative pages, media URLs, redirects, and replacement features such as forms before pointing traffic at the new site."
+      }
+    ],
+    "pricing": {
+      "label": "Free software",
+      "unit": "Self-hosted WordPress.org",
+      "text": "Budget separately for hosting, maintenance, and any paid themes, plugins, or services. Managed WordPress offerings have their own prices; they are not the same as the open-source software.",
+      "url": "https://wordpress.org/about/features/",
+      "link": "WordPress.org features and software"
+    },
+    "faqs": [
+      {
+        "question": "Will Pages CMS run my WordPress theme or plugins?",
+        "answer": "No. Pages CMS does not run WordPress code. A migration needs a replacement website and alternative implementations for the behavior your theme and plugins provide."
+      },
+      {
+        "question": "Can I upload a WordPress export and start editing?",
+        "answer": "Not directly. WordPress’s WXR export needs conversion to a supported file layout, with media, custom fields, block content, and shortcodes checked separately."
+      },
+      {
+        "question": "What happens to comments, forms, and memberships?",
+        "answer": "These are website features rather than content-editor fields. Keep them in a separate service or implement them in the new site. Do not remove WordPress until their replacements are working."
+      }
+    ],
+    "reviewed": "2026-11-06",
+    "featureGroups": [
+      {
+        "title": "Your content and your site",
+        "rows": [
+          [
+            "Content source",
+            "Files in your GitHub repository",
+            "Posts, pages and custom content in a database"
+          ],
+          [
+            "Content model",
+            "Collections and fields in .pages.yml",
+            "Post types, blocks, taxonomies and custom fields"
+          ],
+          [
+            "Website integration",
+            "A file-based site you build; existing integrations need replacing",
+            "Themes and plugins, or a headless application"
+          ]
+        ]
+      },
+      {
+        "title": "The editing experience",
+        "rows": [
+          [
+            "Rich content",
+            "Rich text, references, objects, lists and reusable blocks",
+            "Block editor and plugin extensions"
+          ],
+          [
+            "Media library",
+            "Browse and upload repository media",
+            "Built-in media library"
+          ],
+          [
+            "External media",
+            "Cloud object storage on hosted Pro",
+            "Offload and CDN options through plugins/services"
+          ],
+          [
+            "Localization",
+            "Localized files or fields",
+            "Multilingual content via plugins or a multisite setup"
+          ],
+          [
+            "Site previews",
+            "No built-in live site preview today",
+            "Preview pages in the WordPress site"
+          ]
+        ]
+      },
+      {
+        "title": "Publishing, access and ownership",
+        "rows": [
+          [
+            "Version history",
+            "Every save is a Git commit",
+            "Revisions stored in WordPress"
+          ],
+          [
+            "Roles and permissions",
+            "Custom roles and resource/branch permissions on hosted Pro",
+            "Built-in roles and capabilities; plugins can extend them"
+          ],
+          [
+            "Publishing workflow",
+            "Git commits; no built-in scheduling or approval queue",
+            "Drafts, pending review and scheduled publishing"
+          ],
+          [
+            "Content access",
+            "Hosted REST API and MCP; usage caps apply",
+            "Native REST API and an installable MCP Adapter"
+          ],
+          [
+            "Self-hosting",
+            "MIT-licensed open-source edition; run your own app and database",
+            "GPL open-source software; self-host or use managed hosting"
+          ]
+        ]
+      }
+    ]
+  }
+]

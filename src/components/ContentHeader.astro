@@ -1,0 +1,6 @@
+---
+import { appUrl } from '../lib/app-url.js';
+import { hugeicon } from '../lib/hugeicons.js';
+---
+<button type="button" class="btn ml-auto" data-variant="ghost" data-size="icon-sm" aria-label="Search docs" data-tooltip="Search docs" data-side="bottom" onclick="window.rsdOpenCommandSearch ? window.rsdOpenCommandSearch() : document.getElementById('command-search')?.showModal()"><Fragment set:html={hugeicon('search')} /></button>
+<a href={appUrl} class="btn order-last whitespace-nowrap" data-size="sm">Open app</a>

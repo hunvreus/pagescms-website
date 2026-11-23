@@ -1,18 +1,17 @@
-# Contributing to /dev/push
+# Contributing to the Pages CMS website
 
-**Support development by sponsoring the author: https://github.com/sponsors/hunvreus**
+Keep changes focused and test them locally before submitting.
 
-## General Guidelines
+Public documentation belongs in the owning OSS or hosted repository. Build its reference artifact, then synchronize and verify this website as described in README.md. Do not edit generated Markdown or navigation here.
 
-- Submit pull requests (PRs) against the `development` branch, not `main`.
-- For branches:
-  - `main` is the production and default branch.
-  - `development` is for staging.
-  - New features are worked in `feature/name-of-the-feature` branches.
-  - Issues are addressed in `issue/123-main-issue` branches.
-  - When ready, we PR against `development`, test it and then finally merge to `main`.
-- Keep changes focused: one feature or fix per PR.
-- Test locally before submitting.
-- Follow existing code style.
+Use Astro, ReallySimpleDocs public integration/component APIs, and documented Basecoat markup. Keep app theme tokens in `src/styles/theme.css`.
 
-Thanks for helping!
+Before submitting:
+
+```sh
+npm test
+npm run build
+npm run check:build
+```
+
+For UI changes, check desktop/mobile layouts, theme switching, navigation, and search in a browser.

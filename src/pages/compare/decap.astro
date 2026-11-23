@@ -1,0 +1,52 @@
+---
+import ComparisonPage from '../../components/ComparisonPage.astro';
+import Content from '../../content/compare/decap.md';
+import Migration from '../../content/compare/decap-migration.md';
+import faqMarkdown from '../../content/compare/decap.md?raw';
+import { faqFromMarkdown } from '../../lib/structured-data.js';
+import comparisons from '../../content/comparisons.json';
+const rows = [
+  ['Git providers', 'GitHub today. GitLab and Forgejo planned.', 'GitHub, GitLab, Bitbucket, Gitea, Forgejo, Azure DevOps'],
+  ['Editor setup', 'Separate hosted app, or self-host the open-source edition', 'Add the browser editor to your site; configure authentication'],
+  ['Configuration', '.pages.yml: collections, files and fields', 'config.yml: collections and widgets'],
+  ['Structured content', 'Rich text, references, objects, lists and blocks. Self-hosted deployments can add custom fields via plugins.', 'Rich text and Markdown modes, relations, objects, lists and custom widgets'],
+  ['External media', 'S3-compatible storage on hosted Pro', 'Cloudinary and Uploadcare integrations. Turbo Pro adds an S3-compatible library.'],
+  ['Localization', 'Localized files and fields', 'Collection and field localization; side-by-side authoring'],
+  ['Collaborators', 'Email invitations; editors need no GitHub account', 'Git-provider login by default. Decap Turbo offers managed editor invitations. DecapBridge offers email invitations.'],
+  ['Granular permissions', 'Hosted Pro roles for branches, content, media and actions', 'Permissions depend on your backend and authentication. Turbo Pro offers custom roles as an add-on.'],
+  ['Publishing workflow', 'Save commits to the selected branch; no built-in approval queue', 'Direct commits or optional draft, review and publish stages on supported backends'],
+  ['Preview workflow', 'Live site previews are planned and unavailable today.', 'Custom in-editor preview templates. Deploy-preview links for unpublished entries require editorial workflow.'],
+  ['Content access for integrations', 'Hosted REST API and MCP with plan allowances', 'The open-source editor reads and writes via its configured backend'],
+  ['Hosting and price', 'Hosted Free or Pro at US$29 per project per month. The self-hosted edition is MIT-licensed.', 'Free MIT-licensed editor served with your site. Decap Turbo Free includes one site and one seat. Turbo Pro lists at €19 per month for one site and five seats.'],
+];
+const rowSources: Record<string, [string, string]> = {
+  'Editor setup': ['Decap overview', 'https://decapcms.org/docs/intro/'],
+  'Localization': ['Decap localization', 'https://decapcms.org/docs/i18n/'],
+  'Collaborators': ['DecapBridge email invitations', 'https://decapbridge.com/'],
+  'Hosting and price': ['Decap Turbo plans', 'https://decapcms.org/turbo/'],
+  'External media': ['Decap Turbo media storage', 'https://decapcms.org/turbo/'],
+  'Granular permissions': ['Decap Turbo roles', 'https://decapcms.org/turbo/'],
+  'Git providers': ['Decap backends', 'https://decapcms.org/docs/backends-overview/'],
+  'Structured content': ['Decap widgets', 'https://decapcms.org/docs/widgets/#markdown'],
+  'Publishing workflow': ['Decap editorial workflow', 'https://decapcms.org/docs/editorial-workflows/'],
+  'Preview workflow': ['Decap preview links', 'https://decapcms.org/docs/deploy-preview-links/'],
+  'Content access for integrations': ['Pages CMS REST API', '/docs/api/'],
+};
+---
+<ComparisonPage
+  name="Decap CMS"
+  logo="decap.png"
+  description={comparisons.find(page => page.slug === 'decap')!.description}
+  subtitle="How Pages CMS and Decap CMS (formerly Netlify CMS) compare for editing, publishing, and hosting."
+  ours={{ title: 'Hosted setup with email invitations.', text: 'Connect your GitHub repository in the hosted app and invite editors by email, even if they don’t have GitHub accounts. Choose Pages CMS if you want a hosted editor that works independently of your website.' }}
+  theirs={{ title: 'Editorial review and previews.', text: 'Choose Decap if you need editorial review on a supported backend, custom preview templates, or a Git provider beyond GitHub.' }}
+  reviewed="2026-11-06"
+  slug="decap"
+  faqs={faqFromMarkdown(faqMarkdown)}
+  {rows}
+  {rowSources}
+  scope="This comparison covers Decap’s open-source editor, with Decap Turbo noted where it changes the comparison, and both editions of Pages CMS."
+>
+  <Fragment slot="migration"><Migration /></Fragment>
+  <Content />
+</ComparisonPage>
