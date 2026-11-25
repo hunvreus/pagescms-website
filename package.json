@@ -9,7 +9,7 @@
     "dev": "astro dev --host 127.0.0.1",
     "prebuild": "npm run docs:sync",
     "build": "astro build",
-    "build:staging": "PUBLIC_APP_URL=https://app.pages-cms.workers.dev npm run build",
+    "build:staging": "PUBLIC_APP_URL=https://staging-app.pages-cms.workers.dev npm run build",
     "preview": "astro preview --host 127.0.0.1",
     "test": "node --test scripts/*.test.mjs",
     "check:build": "node scripts/check-build.mjs"
