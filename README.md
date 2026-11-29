@@ -4,7 +4,7 @@ Astro website using ReallySimpleDocs 1.4.3 and Basecoat 1.2.1. Includes the mark
 
 ## Run locally
 
-Install dependencies with `npm ci` using the Node version in `.node-version`. The repo’s pnpm config selects that version automatically for `pnpm run dev`. Build the current documentation inputs first:
+Use the Node.js version in `.node-version` and run `npm ci` in this repository. With sibling core and hosted checkouts, build their documentation before starting the website:
 
 ```sh
 cd ../pagescms
@@ -30,7 +30,7 @@ Set `PAGESCMS_REFERENCE_DIR` and `PAGESCMS_HOSTED_REFERENCE_DIR` to use other ex
 - Pro badges in search derive from `plan: pro`. `availability: hosted` alone never grants a Pro badge.
 - RDS owns the docs layout, search, syntax highlighting, copy controls, TOC, Markdown exports, and `llms-full.txt`. A small website `llms.txt` endpoint also includes availability metadata. The unlisted compact reference has its own Astro route and Markdown endpoint.
 
-Do not edit generated inputs. This repository no longer uses Eleventy, Nunjucks, or Alpine.
+Edit the source page in its owning repository. Rebuilding the website alone picks up only the most recently generated reference artifacts.
 
 ## Documentation navigation
 
@@ -56,8 +56,6 @@ Tests cover artifact validation, source ownership, navigation merging, page meta
 
 ## Publishing
 
-The beta site builds to static files in `dist/` and deploys to the `website` Worker in the Pages CMS account. Build both reference artifacts first, then run `npm run build:staging`, `npm run check:build`, and `npx wrangler@4 deploy --config wrangler.jsonc`. The staging build sets `PUBLIC_APP_URL` to `https://app.pages-cms.workers.dev`; the default build uses `https://app.pagescms.org`. No application secrets are required for the website build. CI needs access to matching core and hosted reference artifacts using the paths described above.
-
-The site uses ReallySimpleDocs 1.4.3 and Basecoat 1.2.1 with their standard styles, plus the website's theme and layout customizations.
+The beta site builds to static files in `dist/` and deploys to the `staging-website` Worker in the Pages CMS account. Build both reference artifacts first, then run `npm run build:staging`, `npm run check:build`, and `npx wrangler@4 deploy --config wrangler.jsonc`. The staging build sets `PUBLIC_APP_URL` to `https://staging-app.pages-cms.workers.dev`; the default build uses `https://app.pagescms.org`. No application secrets are required for the website build. CI needs access to matching core and hosted reference artifacts using the paths described above.
 
 Coordinate publication with the hosted feature rollout. Verify the production project Billing screen before advertising a specific Pro price, and have the service owner review the updated privacy and terms pages. Preserve the previous static deployment for rollback.

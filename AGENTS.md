@@ -131,7 +131,8 @@ Applies to the homepage, pricing, help, compare and legal pages (`src/pages`, `s
 - Structured data comes from `src/lib/structured-data.js` via the `structuredData` prop. Only describe what the page visibly says: no invented ratings, reviews or counts. FAQ JSON-LD must mirror the questions rendered on the page; keep the `SoftwareApplication` offers in sync with `/pricing/`.
 - New compare pages add an entry in `src/content/comparisons.json`, including a unique `description`.
 - Social images: marketing pages all use the brand card `public/assets/social-card.png`. Docs pages get a generated card (green, logo, "Docs › Group › Submenu" trail from `src/lib/docs-trail.js`, title, description) from `src/pages/og/docs/[...slug].png.ts`, wired through RSD's `site.pageSocialImage` in `astro.config.mjs`.
-- Redirect every moved URL in `astro.config.mjs`; redirected and preview pages stay out of the sitemap.
+- Redirect every moved URL in `astro.config.mjs`; the build writes them to `dist/_redirects` as 301s for Cloudflare. Redirected and preview pages stay out of the sitemap. `scripts/indexed-urls.txt` lists URLs Google has indexed; `check:build` fails if one stops resolving.
+- Search and AI-search strategy, the page plan and the backlog are in [MARKETING.md](MARKETING.md).
 - After changes, run `npm run build` and validate the JSON-LD of a changed page (e.g. with the Rich Results Test or Schema.org validator).
 
 ### Design

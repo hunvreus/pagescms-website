@@ -21,14 +21,15 @@ interface Props {
 }
 const { name, logo, invertLogo, description, subtitle, ours, theirs, rows, rowSources, scope, reviewed, slug, faqs } = Astro.props;
 const structuredData = [
-  breadcrumbs([['Home', '/'], [`Pages CMS vs ${name}`, `/compare/${slug}/`]]),
+  breadcrumbs([['Home', '/'], ['Compare', '/compare/'], [`Pages CMS vs ${name}`, `/compare/${slug}/`]]),
   ...(faqs.length ? [faqPage(faqs)] : []),
 ];
 const link = 'underline decoration-muted-foreground/30 underline-offset-4 transition-colors hover:decoration-foreground';
 ---
-<MarketingPage title={`Pages CMS vs ${name}`} fullTitle description={description} fullWidth bottomPadding={false} {structuredData}>
+<MarketingPage title={`${name} alternative: Pages CMS vs ${name}`} fullTitle description={description} fullWidth bottomPadding={false} {structuredData}>
   <div class="mx-auto max-w-5xl">
     <header class="mx-auto max-w-3xl text-center">
+      <p class="mb-4 text-sm font-medium text-muted-foreground"><a href="/compare/" class={link}>Compare</a> · {name} alternative</p>
       <h1 class="text-4xl font-medium leading-[1.1] tracking-tight sm:text-5xl">Pages CMS vs {name}</h1>
       <p class="mt-4 text-lg text-muted-foreground">{subtitle}</p>
     </header>

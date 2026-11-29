@@ -8,7 +8,6 @@ const structuredData = [
   { '@type': 'TechArticle', headline: title, description, url: new URL(path, origin).href, publisher: { '@id': `${origin}/#organization` } },
 ];
 ---
-<link rel="canonical" href={new URL(Astro.url.pathname.replace(/\/?$/, '/'), Astro.site)} />
 <meta property="og:image:alt" content={title} />
 <script type="application/ld+json" set:html={toJsonLd(structuredData)} />
 <style is:inline set:html={hugeiconStyles()} />

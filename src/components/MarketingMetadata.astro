@@ -17,7 +17,7 @@ const {
   structuredData = [],
 } = Astro.props;
 const url = new URL(Astro.url.pathname.replace(/\/?$/, '/'), Astro.site);
-const image = new URL('/assets/social-card.png', Astro.site);
+const image = new URL('/assets/social-card.png', import.meta.env.PUBLIC_WEBSITE_URL || Astro.site);
 ---
 <title>{title}</title>
 <meta name="description" content={description} />
@@ -35,4 +35,5 @@ const image = new URL('/assets/social-card.png', Astro.site);
 <meta property="og:image:alt" content={imageAlt} />
 <meta property="og:locale" content="en_US" />
 <meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:image" content={image} />
 {structuredData.length > 0 && <script type="application/ld+json" set:html={toJsonLd(structuredData)} />}

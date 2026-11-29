@@ -1,0 +1,30 @@
+---
+import { hugeicon } from '../lib/hugeicons.js';
+import { setupPrompt } from '../lib/setup-prompt.js';
+const Copy = hugeicon('copy');
+const Check = hugeicon('check');
+---
+<section class="mx-auto mt-20 max-w-3xl sm:mt-32" aria-labelledby="agent-setup">
+  <h2 id="agent-setup" class="text-center text-3xl font-medium leading-tight tracking-tight sm:text-4xl">Or let your coding agent set it up.</h2>
+  <p class="mx-auto mt-4 max-w-xl text-center text-base leading-relaxed text-muted-foreground">Paste this into Claude Code, Cursor or Codex in your site’s repository. It writes the <code>.pages.yml</code> that tells Pages CMS what to edit.</p>
+  <div class="relative mt-8 rounded-xl border bg-muted/40 p-5 pr-14">
+    <p id="setup-prompt-text" class="font-mono text-sm leading-6">{setupPrompt}</p>
+    <button type="button" class="btn absolute right-3 top-3" data-variant="ghost" data-size="icon" aria-label="Copy prompt" data-setup-prompt-copy>
+      <span data-icon-copy set:html={Copy} /><span data-icon-check class="hidden" set:html={Check} />
+    </button>
+    <p class="sr-only" role="status" aria-live="polite" data-setup-prompt-status></p>
+  </div>
+</section>
+<script is:inline>
+  document.querySelector('[data-setup-prompt-copy]')?.addEventListener('click', async (event) => {
+    const button = event.currentTarget;
+    await navigator.clipboard.writeText(document.getElementById('setup-prompt-text').textContent.trim());
+    button.querySelector('[data-icon-copy]').classList.add('hidden');
+    button.querySelector('[data-icon-check]').classList.remove('hidden');
+    document.querySelector('[data-setup-prompt-status]').textContent = 'Prompt copied';
+    setTimeout(() => {
+      button.querySelector('[data-icon-copy]').classList.remove('hidden');
+      button.querySelector('[data-icon-check]').classList.add('hidden');
+    }, 2000);
+  });
+</script>

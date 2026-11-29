@@ -4,8 +4,10 @@ import { docUrl } from '../src/lib/menu.js';
 import { readArtifact } from './sync-docs.mjs';
 const core = readArtifact(process.env.PAGESCMS_REFERENCE_DIR || '../pagescms/public/reference', { hosted: false });
 const hosted = readArtifact(process.env.PAGESCMS_HOSTED_REFERENCE_DIR || '../pagescms-hosted/public/reference', { hosted: true });
+const docCards = new Map();
 for (const [path] of [...core.files, ...hosted.files]) {
   const slug = path.replace(/^docs\//, '').replace(/\.md$/, '');
+  docCards.set(docUrl(slug), `/og/docs/${slug}.png`);
   assert.ok(existsSync(`dist${docUrl(slug)}index.html`), `Missing HTML: ${slug}`);
   assert.ok(existsSync(`dist/docs/${slug}.md`), `Missing Markdown: ${slug}`);
 }
@@ -16,7 +18,7 @@ assert.ok(sidebar);
 assert.doesNotMatch(sidebar, /class="badge[" ]/);
 assert.doesNotMatch(paid, /{%|{{/);
 assert.match(paid, /data-icon="hugeicons-info"/);
-assert.match(paid, /<section class="text-inherit"><p>Only available with a <a href="\/pricing\/"[^>]*>Pro subscription<\/a> on <a href="https:\/\/app\.(?:pages-cms\.workers\.dev|pagescms\.org)\/"[^>]*>hosted Pages CMS<\/a>\.<\/p><\/section><\/div>/);
+assert.match(paid, /<section class="text-inherit"><p>Only available with a <a href="\/pricing\/"[^>]*>Pro subscription<\/a> on <a href="https:\/\/(?:staging-app\.pages-cms\.workers\.dev|app\.pagescms\.org)\/"[^>]*>hosted Pages CMS<\/a>\.<\/p><\/section><\/div>/);
 assert.match(paid, /data-icon="hugeicons-(?:copy|search|panel-left)"/);
 assert.doesNotMatch(paid.replace(/<button\b[^>]*\bdata-copy(?:="")?[^>]*>[\s\S]*?<\/button>/g, ''), /<svg[^>]*class="[^"]*lucide/);
 const cloudDescription = 'Store project media in an S3-compatible bucket instead of your GitHub repository.';
@@ -24,7 +26,7 @@ assert.ok(paid.includes(`name="description" content="${cloudDescription}"`));
 assert.ok(!paid.slice(paid.indexOf('<body')).includes(cloudDescription));
 const free = readFileSync('dist/docs/billing/index.html', 'utf8');
 assert.doesNotMatch(free, /Only available with a Pro subscription on hosted Pages CMS/);
-assert.match(free, /<a href="https:\/\/app\.(?:pages-cms\.workers\.dev|pagescms\.org)\/"[^>]*>hosted Pages CMS<\/a>/);
+assert.match(free, /<a href="https:\/\/(?:staging-app\.pages-cms\.workers\.dev|app\.pagescms\.org)\/"[^>]*>hosted Pages CMS<\/a>/);
 assert.match(free, /<section class="text-inherit"><p>Only available on <a [^>]*>hosted Pages CMS<\/a>\.<\/p><\/section>/);
 
 const index = JSON.parse(readFileSync('dist/docs/search-index.json', 'utf8'));
@@ -44,14 +46,28 @@ assert.match(readFileSync('dist/llms-full.txt', 'utf8').replace(/<[^>]*>/g, ''),
 assert.match(readFileSync('dist/llms.txt', 'utf8'), /guides\/cloud-storage/);
 assert.match(readFileSync('dist/llms.txt', 'utf8'), /Only available with a Pro subscription on hosted Pages CMS/);
 assert.equal((readFileSync('dist/docs/reference/index.html', 'utf8').match(/<h1(?:\s|>)/g) || []).length, 1);
-// Every documentation redirect must land on a built page and, when present, an existing anchor.
-const redirects = Object.fromEntries([...readFileSync('astro.config.mjs', 'utf8').matchAll(/^\s*'(\/docs\/[^']*)': '([^']+)',$/gm)].map(match => [match[1], match[2]]));
-assert.ok(Object.keys(redirects).length > 20, 'Documentation redirects were not found');
-for (const [from, to] of Object.entries(redirects)) {
-  assert.ok(readFileSync(`dist${from}index.html`, 'utf8').includes(to), `Missing redirect: ${from}`);
+// Every redirect is a real 301 in _redirects and lands on a built page or file
+// (and, when present, an existing anchor).
+const redirects = new Map(readFileSync('dist/_redirects', 'utf8').trim().split('\n').map(line => {
+  const [from, to, status] = line.split(' ');
+  assert.match(status, to.startsWith('http') ? /^302$/ : /^301$/, line);
+  return [from, to];
+}));
+assert.ok(redirects.size > 40, 'Redirects were not generated');
+const resolves = (to) => {
   const [path, fragment] = to.split('#');
-  const target = readFileSync(`dist${path}index.html`, 'utf8');
-  if (fragment) assert.ok(target.includes(`id="${fragment}"`), `Missing redirect anchor: ${to}`);
+  if (/\.\w+$/.test(path)) return existsSync(`dist${path}`);
+  const output = `dist${path.replace(/\/$/, '')}/index.html`;
+  if (!existsSync(output)) return false;
+  const html = readFileSync(output, 'utf8');
+  return !/http-equiv="refresh"/.test(html) && (!fragment || html.includes(`id="${fragment}"`));
+};
+for (const [from, to] of redirects) {
+  if (!to.startsWith('http')) assert.ok(resolves(to), `Broken redirect: ${from} -> ${to}`);
+}
+// URLs Google indexed or the pre-3.0 site linked (scripts/indexed-urls.txt) must still resolve.
+for (const url of readFileSync('scripts/indexed-urls.txt', 'utf8').split('\n').filter(line => line && !line.startsWith('#'))) {
+  assert.ok(redirects.has(url) || resolves(url), `Indexed URL no longer resolves: ${url}`);
 }
 // Check local page and fragment links, including old redirect destinations.
 let checked = 0;
@@ -71,6 +87,9 @@ console.log(`Verified ${core.files.size + hosted.files.size} docs, search, Pro m
 
 // The sitemap should list canonical HTML pages, excluding redirects and previews.
 const origin = 'https://pagescms.org';
+const imageOrigin = paid.includes('href="https://staging-app.pages-cms.workers.dev/"')
+  ? 'https://staging-website.pages-cms.workers.dev'
+  : origin;
 const sitemapIndex = readFileSync('dist/sitemap-index.xml', 'utf8');
 assert.equal(readFileSync('dist/sitemap.xml', 'utf8'), sitemapIndex);
 const locations = (xml) => Array.from(xml.matchAll(/<loc>([^<]+)<\/loc>/g), match => new URL(match[1]));
@@ -87,8 +106,16 @@ for (const url of urls) {
   assert.equal(url.origin, origin);
   const html = readFileSync(`dist${url.pathname}index.html`, 'utf8');
   assert.ok(html.includes(`rel="canonical" href="${url.href}"`), `Incorrect canonical: ${url.pathname}`);
+  assert.equal((html.match(/rel="canonical"/g) || []).length, 1, `Duplicate canonical: ${url.pathname}`);
+  const imagePath = docCards.get(url.pathname) || '/assets/social-card.png';
+  for (const attribute of ['property="og:image"', 'name="twitter:image"']) {
+    assert.ok(html.includes(`${attribute} content="${imageOrigin}${imagePath}"`), `Incorrect ${attribute} on ${url.pathname}`);
+  }
+  const png = readFileSync(`dist${imagePath}`);
+  assert.equal(png.subarray(0, 8).toString('hex'), '89504e470d0a1a0a', imagePath);
+  assert.deepEqual([png.readUInt32BE(16), png.readUInt32BE(20)], [1200, 630], imagePath);
   assert.doesNotMatch(html, /name="robots" content="[^"]*noindex|http-equiv="refresh"/i, url.pathname);
 }
 for (const path of ['/', '/pricing/', '/privacy/', '/terms/', '/docs/', '/compare/decap/']) assert.ok(paths.has(path), path);
-for (const path of ['/chat/', '/tos/', '/home-full-app/', ...Object.keys(redirects)]) assert.ok(!paths.has(path), path);
+for (const path of ['/chat/', '/tos/', '/home-full-app/', ...redirects.keys()]) assert.ok(!paths.has(path), path);
 console.log(`Verified ${paths.size} canonical sitemap pages.`);

@@ -3,11 +3,24 @@ import { appUrl } from '../lib/app-url.js';
 import { hugeicon } from '../lib/hugeicons.js';
 const ArrowRight = hugeicon('arrow-right');
 import MarketingMetadata from './MarketingMetadata.astro';
-import { organization, website, softwareApplication } from '../lib/structured-data.js';
+import { organization, website, softwareApplication, faqPage } from '../lib/structured-data.js';
+import FAQ from './FAQ.astro';
+import SetupPrompt from './SetupPrompt.astro';
 import SiteHeader from './SiteHeader.astro';
 import AcmeAppDemo from './AcmeAppDemo.astro';
 interface Props { fullApp?: boolean }
 const { fullApp = false } = Astro.props;
+// Facts AI answers repeat about us. Keep in sync with /pricing/ and MARKETING.md.
+const faqs = [
+  { question: 'What is Pages CMS?', answer: 'Pages CMS is an open-source, Git-based CMS for websites whose content lives in a GitHub repository. Editors get forms, rich text and a media library; every save is a commit to your Markdown, YAML, JSON or TOML files. There is no database or content API.' },
+  { question: 'Is Pages CMS free?', answer: 'Yes. The hosted Free plan has no time limit, and the MIT-licensed core can be self-hosted. Pro costs US$29 per project per month and adds custom roles, granular permissions, cloud storage and higher API, MCP and AI allowances.' },
+  { question: 'Which frameworks does it work with?', answer: 'Any site that reads its content from files in the repository, including Astro, Hugo, Jekyll, Eleventy, Next.js, Nuxt, SvelteKit and Docusaurus. Pages CMS edits the files; your build and hosting stay the same.' },
+  { question: 'Does it work with GitLab or Bitbucket?', answer: 'Not yet. Pages CMS works with GitHub repositories today. GitLab and Forgejo support are planned.' },
+  { question: 'Do editors need a GitHub account?', answer: 'No. You can invite collaborators by email. Free includes basic collaboration; Pro adds custom roles and granular access controls.' },
+  { question: 'How do I set it up?', answer: 'Sign in with GitHub, pick a repository and describe its content in a .pages.yml file. Hosted Pages CMS can generate that file from your content, or import an existing Decap or Sveltia configuration.' },
+  { question: 'Can AI assistants edit my content?', answer: 'Yes, on hosted Pages CMS. Connect Claude, ChatGPT, Cursor or another MCP client to the Pages CMS MCP server, or use the REST API. Assistants act with your permissions and every change is a commit.' },
+  { question: 'Can I self-host Pages CMS?', answer: 'Yes. The open-source edition runs on Vercel, Netlify, Cloudflare or any Node.js server. Hosted features such as Pro roles, cloud storage, AI setup and the REST API and MCP server are not included.' },
+];
 import CommunityLogos from './CommunityLogos.astro';
 import RepositoryFeature from './RepositoryFeature.astro';
 import SocialProof from './SocialProof.astro';
@@ -20,10 +33,10 @@ import SiteFooter from './SiteFooter.astro';
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <MarketingMetadata
-      title="Pages CMS | Open-source, Git-based CMS for GitHub"
+      title="Pages CMS | Open-source Git-based CMS for static sites"
       description="Edit the Markdown, YAML and JSON already in your GitHub repository. No database, no content API, no migration: every save is a commit. Free and open source."
       noindex={fullApp}
-      structuredData={[organization(), website(), softwareApplication()]}
+      structuredData={[organization(), website(), softwareApplication(), faqPage(faqs)]}
     />
     <script is:inline>
       try {
@@ -49,6 +62,8 @@ import SiteFooter from './SiteFooter.astro';
       <CommunityLogos />
       <RepositoryFeature />
       <SocialProof />
+      <SetupPrompt />
+      <section class="mx-auto mt-20 max-w-3xl sm:mt-32" aria-labelledby="homepage-questions"><h2 id="homepage-questions" class="mb-10 text-center text-3xl font-medium leading-tight tracking-tight sm:text-4xl">Questions people ask.</h2><FAQ items={faqs} label="Questions about Pages CMS" /></section>
       <ClosingCTA />
     </main>
     <SiteFooter />
