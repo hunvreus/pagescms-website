@@ -1,4 +1,5 @@
 ---
+import LanguageSuggestion from './LanguageSuggestion.astro';
 import { siteCopy } from '../lib/site-copy';
 import { appUrl } from '../lib/app-url.js';
 import { hugeicon } from '../lib/hugeicons.js';
@@ -62,6 +63,7 @@ const groups = [
   </div>
 
 </footer>
+{page && <LanguageSuggestion {locale} {page} />}
 <script>
   import 'basecoat-css/basecoat';
   import 'basecoat-css/dropdown-menu';

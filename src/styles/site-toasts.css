@@ -11,6 +11,11 @@
 }
 
 @media (max-width: 600px) {
+  /* Keep toast buttons reachable above Astro’s local development toolbar. */
+  body:has(astro-dev-toolbar) .site-toaster[data-sonner-toaster][data-y-position='bottom'] {
+    bottom: 4.5rem;
+  }
+
   .site-toaster[data-sonner-toaster][data-x-position='right'] {
     left: auto;
     right: var(--mobile-offset-right);

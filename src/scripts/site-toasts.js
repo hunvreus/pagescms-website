@@ -43,13 +43,14 @@ export function dismissLanguageToast() {
 }
 
 export function showLanguageToast(code, suggestion, onAccept, onDismiss) {
-  const buttons = createElement('div', { lang: code, className: 'mt-2 flex flex-wrap gap-2' },
+  const buttonClass = 'btn h-auto min-h-7 min-w-0 justify-center py-1 text-center whitespace-normal';
+  const buttons = createElement('div', { lang: code, className: 'mt-2 grid grid-cols-2 gap-2' },
     createElement('a', {
-      className: 'btn', 'data-size': 'sm', href: suggestion.href + location.search + location.hash,
+      className: buttonClass, 'data-size': 'sm', href: suggestion.href + location.search + location.hash,
       onClick: onAccept,
     }, suggestion.link),
     createElement('button', {
-      type: 'button', className: 'btn', 'data-size': 'sm', 'data-variant': 'ghost',
+      type: 'button', className: buttonClass, 'data-size': 'sm', 'data-variant': 'ghost',
       onClick: () => {
         onDismiss();
         dismissLanguageToast();

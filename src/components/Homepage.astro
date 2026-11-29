@@ -10,7 +10,6 @@ import CommunityLogos from './CommunityLogos.astro';
 import RepositoryFeature from './RepositoryFeature.astro';
 import SocialProof from './SocialProof.astro';
 import ClosingCTA from './ClosingCTA.astro';
-import LanguageSuggestion from './LanguageSuggestion.astro';
 import SiteFooter from './SiteFooter.astro';
 
 const { home, locale, pricing, localize } = siteCopy(Astro.url.pathname);
@@ -39,7 +38,6 @@ const faqs = home.faqs;
   </head>
   <body class="relative isolate min-h-screen bg-background text-foreground font-sans antialiased">
     <SiteHeader />
-    {!fullApp && <LanguageSuggestion locale={locale} />}
     <main class="mx-auto w-[calc(100%-2.5rem)] max-w-6xl md:w-[calc(100%-6rem)]">
       <section class="pb-12 pt-10 text-center md:pt-24">
         <div class="min-w-0">

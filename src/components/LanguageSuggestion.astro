@@ -1,11 +1,11 @@
 ---
 import { languages, localePath } from '../lib/site-locales.js';
 import { siteCopy } from '../lib/site-copy';
-interface Props { locale: string }
-const { locale } = Astro.props;
+interface Props { locale: string; page: string }
+const { locale, page } = Astro.props;
 
 const suggestions = Object.fromEntries(languages.filter(({ code }) => code !== locale).map(({ code }) => {
-  const href = localePath(code, '/');
+  const href = localePath(code, page);
   const { home } = siteCopy(href);
   return [code, { message: home.languageSuggestion, link: home.languageSuggestionLink, dismiss: home.languageSuggestionDismiss, href }];
 }));
