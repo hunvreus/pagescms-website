@@ -1,12 +1,13 @@
 ---
 import { languages, localePath } from '../lib/site-locales.js';
 import { siteCopy } from '../lib/site-copy';
-import uiLabels from '../content/demo-ui.generated.json';
+interface Props { locale: string }
+const { locale } = Astro.props;
 
-const suggestions = Object.fromEntries(languages.filter(({ code }) => code !== 'en').map(({ code }) => {
+const suggestions = Object.fromEntries(languages.filter(({ code }) => code !== locale).map(({ code }) => {
   const href = localePath(code, '/');
   const { home } = siteCopy(href);
-  return [code, { message: home.languageSuggestion, link: home.languageSuggestionLink, close: uiLabels[code as keyof typeof uiLabels].Close, href }];
+  return [code, { message: home.languageSuggestion, link: home.languageSuggestionLink, dismiss: home.languageSuggestionDismiss, href }];
 }));
 ---
 <template data-suggestions={JSON.stringify(suggestions)}></template>

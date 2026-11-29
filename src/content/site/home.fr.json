@@ -136,6 +136,7 @@
     }
   ],
   "languageSuggestion": "Cette page est aussi disponible en français.",
+  "languageSuggestionDismiss": "Ignorer",
   "languageSuggestionLink": "Voir en français",
   "copyManually": "Sélectionnez et copiez la consigne de configuration."
 }

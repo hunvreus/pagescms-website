@@ -93,6 +93,7 @@ content:
     i18n: *translatedFile
     fields:
       - { name: languageSuggestion, label: Language suggestion, type: string }
+      - { name: languageSuggestionDismiss, label: Dismiss language suggestion, type: string }
       - { name: languageSuggestionLink, label: Language suggestion link, type: string }
       - { name: title, type: string }
       - { name: description, type: text }

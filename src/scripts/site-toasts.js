@@ -11,13 +11,10 @@ const container = document.createElement('div');
 document.body.append(container);
 const root = createRoot(container);
 
-let closeButtonAriaLabel;
-
 function renderToaster() {
   root.render(createElement(Toaster, {
     className: 'site-toaster',
     position: 'bottom-right',
-    toastOptions: { closeButtonAriaLabel },
     theme: document.documentElement.classList.contains('dark') ? 'dark' : 'light',
     icons: {
       success: createElement(HugeiconsIcon, { icon: CircleCheckIcon, className: 'size-4', 'aria-hidden': true }),
@@ -46,16 +43,23 @@ export function dismissLanguageToast() {
 }
 
 export function showLanguageToast(code, suggestion, onAccept, onDismiss) {
-  closeButtonAriaLabel = suggestion.close;
-  renderToaster();
+  const buttons = createElement('div', { lang: code, className: 'mt-2 flex flex-wrap gap-2' },
+    createElement('a', {
+      className: 'btn', 'data-size': 'sm', href: suggestion.href + location.search + location.hash,
+      onClick: onAccept,
+    }, suggestion.link),
+    createElement('button', {
+      type: 'button', className: 'btn', 'data-size': 'sm', 'data-variant': 'ghost',
+      onClick: () => {
+        onDismiss();
+        dismissLanguageToast();
+      },
+    }, suggestion.dismiss),
+  );
   toast(createElement('span', { lang: code }, suggestion.message), {
     id: languageToastId,
+    description: buttons,
     duration: Infinity,
-    closeButton: true,
-    action: {
-      label: createElement('span', { lang: code }, suggestion.link),
-      onClick: onAccept,
-    },
-    onDismiss,
+    dismissible: false,
   });
 }

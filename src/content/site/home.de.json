@@ -136,6 +136,7 @@
     }
   ],
   "languageSuggestion": "Diese Seite ist auch auf Deutsch verfügbar.",
+  "languageSuggestionDismiss": "Ausblenden",
   "languageSuggestionLink": "Auf Deutsch ansehen",
   "copyManually": "Markiere und kopiere den Setup-Prompt."
 }

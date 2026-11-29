@@ -136,6 +136,7 @@
     }
   ],
   "languageSuggestion": "此页面也有简体中文版。",
+  "languageSuggestionDismiss": "关闭",
   "languageSuggestionLink": "查看简体中文版",
   "copyManually": "请选择并复制配置提示词。"
 }

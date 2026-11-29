@@ -136,6 +136,7 @@
     }
   ],
   "languageSuggestion": "このページは日本語でもご覧いただけます。",
+  "languageSuggestionDismiss": "閉じる",
   "languageSuggestionLink": "日本語で見る",
   "copyManually": "設定プロンプトを選択してコピーしてください。"
 }

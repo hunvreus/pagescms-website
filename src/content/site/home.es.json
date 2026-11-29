@@ -136,6 +136,7 @@
     }
   ],
   "languageSuggestion": "Esta página también está disponible en español.",
+  "languageSuggestionDismiss": "Descartar",
   "languageSuggestionLink": "Ver en español",
   "copyManually": "Selecciona y copia el prompt de configuración."
 }

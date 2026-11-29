@@ -135,6 +135,7 @@
     }
   ],
   "languageSuggestion": "This page is also available in English.",
+  "languageSuggestionDismiss": "Dismiss",
   "languageSuggestionLink": "View in English",
   "copyManually": "Select and copy the setup prompt."
 }

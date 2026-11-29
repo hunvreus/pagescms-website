@@ -38,7 +38,6 @@ if (suggestionData) {
     const suggestion = suggestions[code];
     toasts.showLanguageToast(code, suggestion, () => {
       try { localStorage.setItem(storageKey, code); } catch {}
-      location.assign(suggestion.href + location.search + location.hash);
     }, () => {
       try { localStorage.setItem(dismissedKey, '1'); } catch {}
     });
