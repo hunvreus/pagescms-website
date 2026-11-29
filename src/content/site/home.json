@@ -1,0 +1,140 @@
+{
+  "title": "Pages CMS | Open-source Git-based CMS for static sites",
+  "description": "Edit the Markdown, YAML and JSON already in your GitHub repository. No database, no content API, no migration: every save is a commit. Free and open source.",
+  "heading": "Your repository is already a CMS.",
+  "intro": "Give your team an editor for the content and media you already have. No database, no content API, no migration. Every save is a commit.",
+  "questions": "Questions people ask.",
+  "faqLabel": "Questions about Pages CMS",
+  "repositoryHeading": "Easy for editors. Flexible for developers.",
+  "audienceHeading": "A CMS for everyone working on your site.",
+  "editorTitle": "An editor built around your content.",
+  "teamTitle": "Bring your team. Choose what they can do.",
+  "repositoryIntro": "Your team gets forms, rich text and a media library. Your repo keeps its Markdown, its build and its history.",
+  "editorText": "Structured fields, rich text, and reusable content blocks. Write, pick an image, and save it straight to your repository.",
+  "teamText": "Invite people by email. Use Pro roles to control access to content, media, branches, and actions.",
+  "stars": "Starred by developers at",
+  "profile": "{name} — developer profile",
+  "testimonialsTitle": "A little CMS. A lot of love.",
+  "testimonialsIntro": "Over 4,000 stars on GitHub, and the kind words keep coming.",
+  "originalPost": "Read {name}’s original post",
+  "setupTitle": "Or let your coding agent set it up.",
+  "setupText": "Paste this into Claude Code, Cursor or Codex in your site’s repository. It writes the {file} that tells Pages CMS what to edit.",
+  "copyPrompt": "Copy prompt",
+  "copied": "Prompt copied",
+  "prompt": "Read https://pagescms.org/docs/reference.md. Then inspect this repository, find where its content and media live, and write a .pages.yml at the root so editors can manage them in Pages CMS. Use only the fields and options documented there and keep existing files where they are. When you are done, tell me to commit .pages.yml and open https://app.pagescms.org to connect this repository.",
+  "features": {
+    "gallery": {
+      "title": "Media management",
+      "text": "Browse a gallery of images, upload new files, and choose the right asset without leaving your content."
+    },
+    "stack": {
+      "title": "Keep your stack",
+      "text": "Add an editor to Astro, Next.js, Hugo, Nuxt, and other file-based sites. Keep the build and deployment you already use."
+    },
+    "languages": {
+      "title": "Make room for every language",
+      "text": "Manage localized files and fields. Switch languages and see which translations still need your attention."
+    },
+    "activity": {
+      "title": "Everything stays in Git",
+      "text": "Your Markdown, YAML, JSON, and TOML stay in your repository. Every save becomes a commit in your existing workflow."
+    },
+    "assistant": {
+      "title": "Skip the blank configuration",
+      "text": "Generate a configuration from your repository with AI, or import your existing Decap / Netlify CMS setup."
+    },
+    "storage": {
+      "title": "Cloud storage",
+      "text": "Keep large media out of Git. Connect Amazon S3 or Cloudflare R2 with Pro."
+    },
+    "consent": {
+      "title": "API & MCP",
+      "text": "Give scripts and AI assistants scoped access to your content. Choose what they can do, and revoke access at any time."
+    },
+    "actions": {
+      "title": "Run your workflows",
+      "text": "Trigger configured GitHub workflows and webhooks from the CMS. Follow their progress and review previous runs."
+    },
+    "opensource": {
+      "title": "Free, open source, yours",
+      "text": "Start with free hosting or run the MIT-licensed core yourself. Keep your content and choose your infrastructure."
+    }
+  },
+  "audiences": {
+    "developers": {
+      "title": "For developers",
+      "text": "Define the editing experience in .pages.yml. Your content stays in the repository, ready for the framework and deployment you already use.",
+      "cta": "Read the quick start"
+    },
+    "editors": {
+      "title": "For editors",
+      "text": "Fill in forms built for your content: titles, dates, authors and toggles. Update the site without opening a code editor.",
+      "cta": "Sign up for free"
+    },
+    "teams": {
+      "title": "For teams",
+      "text": "Invite collaborators by email. Add Pro roles to control which content, media, and actions each person can access.",
+      "cta": "Explore collaboration"
+    }
+  },
+  "roadmap": [
+    {
+      "title": "GitLab & Forgejo",
+      "text": "Connect repositories hosted on GitLab or Forgejo. Give your team the same content editing experience while keeping your preferred Git platform."
+    },
+    {
+      "title": "Scheduled publishing",
+      "text": "Prepare posts and updates ahead of time, then choose when they go live. Keep your publishing calendar moving without being online for every release."
+    },
+    {
+      "title": "Live previews",
+      "text": "See how content changes will look on your site while you edit. Check the page in context before publishing your update."
+    },
+    {
+      "title": "GitHub Enterprise",
+      "text": "Connect repositories on your organization’s GitHub Enterprise instance. Keep content editing alongside your existing code, infrastructure, and access policies."
+    },
+    {
+      "title": "Team management",
+      "text": "Organize people into teams and manage shared access. Make it easier to bring colleagues into projects and keep membership up to date."
+    },
+    {
+      "title": "Build & deploy integrations",
+      "text": "Connect Cloudflare, Netlify, Next.js, and other build systems. Bring build status and deployment feedback into your content editing workflow."
+    }
+  ],
+  "faqs": [
+    {
+      "question": "What is Pages CMS?",
+      "answer": "Pages CMS is an open-source, Git-based CMS for websites whose content lives in a GitHub repository. Editors get forms, rich text and a media library; every save is a commit to your Markdown, YAML, JSON or TOML files. There is no database or content API."
+    },
+    {
+      "question": "Is Pages CMS free?",
+      "answer": "Yes. The hosted Free plan has no time limit, and the MIT-licensed core can be self-hosted. Pro costs US$29 per project per month and adds custom roles, granular permissions, cloud storage and higher API, MCP and AI allowances."
+    },
+    {
+      "question": "Which frameworks does it work with?",
+      "answer": "Any site that reads its content from files in the repository, including Astro, Hugo, Jekyll, Eleventy, Next.js, Nuxt, SvelteKit and Docusaurus. Pages CMS edits the files; your build and hosting stay the same."
+    },
+    {
+      "question": "Does it work with GitLab or Bitbucket?",
+      "answer": "Not yet. Pages CMS works with GitHub repositories today. GitLab and Forgejo support are planned."
+    },
+    {
+      "question": "Do editors need a GitHub account?",
+      "answer": "No. You can invite collaborators by email. Free includes basic collaboration; Pro adds custom roles and granular access controls."
+    },
+    {
+      "question": "How do I set it up?",
+      "answer": "Sign in with GitHub, pick a repository and describe its content in a .pages.yml file. Hosted Pages CMS can generate that file from your content, or import an existing Decap or Sveltia configuration."
+    },
+    {
+      "question": "Can AI assistants edit my content?",
+      "answer": "Yes, on hosted Pages CMS. Connect Claude, ChatGPT, Cursor or another MCP client to the Pages CMS MCP server, or use the REST API. Assistants act with your permissions and every change is a commit."
+    },
+    {
+      "question": "Can I self-host Pages CMS?",
+      "answer": "Yes. The open-source edition runs on Vercel, Netlify, Cloudflare or any Node.js server. Hosted features such as Pro roles, cloud storage, AI setup and the REST API and MCP server are not included."
+    }
+  ]
+}

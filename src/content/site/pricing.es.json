@@ -1,0 +1,105 @@
+{
+  "features": {
+    "fields": "Campos estructurados y texto enriquecido",
+    "media": "Archivos multimedia en tu repositorio Git",
+    "languages": "Contenido multilingüe",
+    "collaborators": "Colaboración básica",
+    "roles": "Roles personalizados y permisos detallados",
+    "branches": "Restricciones de acceso por rama",
+    "storage": "Almacenamiento multimedia externo",
+    "workflows": "Flujos de trabajo de GitHub y acciones con webhooks",
+    "integrations": "API REST y MCP",
+    "ai": "Generación de configuración con IA"
+  },
+  "monthlyAllowance": "Cuota mensual",
+  "higherAllowance": "Cuota mensual ampliada",
+  "freeGenerations": "3 por cuenta",
+  "proGenerations": "Sin límite total de generaciones",
+  "title": "Precios",
+  "description": "Empieza gratis con Pages CMS. Añade permisos detallados y almacenamiento en la nube con Pro, o aloja el núcleo de código abierto en tu infraestructura.",
+  "heading": "Empieza gratis.",
+  "subheading": "Crece a tu ritmo.",
+  "intro": "Un editor sencillo para tu proyecto, con planes fáciles de entender. Usa nuestro servicio alojado o instala Pages CMS por tu cuenta.",
+  "monthly": "Mensual",
+  "yearly": "Anual",
+  "billedYearly": "con facturación anual",
+  "install": "Lee la guía de instalación.",
+  "contact": "Escríbenos.",
+  "compare": "Comparar planes",
+  "feature": "Función",
+  "included": "Incluido",
+  "excluded": "No incluido",
+  "questions": "Preguntas frecuentes sobre los planes",
+  "selfHost": "¿Prefieres alojarlo tú?",
+  "custom": "¿Necesitas un despliegue a medida?",
+  "storageNote": "Conecta tu propia cuenta de almacenamiento. Tu proveedor factura el almacenamiento y el tráfico por separado.",
+  "creditNote": "Los proyectos comparten los créditos de Free. Se aplican límites de frecuencia.",
+  "period": "Periodo de facturación",
+  "plansLabel": "Planes",
+  "faqLabel": "Preguntas sobre precios",
+  "plans": {
+    "free": {
+      "cta": "Registrarse gratis",
+      "items": [
+        "Edición de contenido",
+        "Búsqueda",
+        "Archivos multimedia en Git",
+        "Historial de versiones",
+        "Cuotas para la API, MCP y la configuración con IA",
+        "Colaboración básica"
+      ],
+      "unit": "para siempre"
+    },
+    "pro": {
+      "cta": "Elegir Pro",
+      "items": [
+        "Todo lo incluido en Free",
+        "Roles personalizados de colaborador",
+        "Permisos por rama",
+        "Permisos por colección, archivo y biblioteca multimedia",
+        "Almacenamiento en la nube",
+        "Cuotas ampliadas para la API, MCP e IA"
+      ],
+      "unit": "por proyecto al mes"
+    },
+    "business": {
+      "cta": "Apuntarse a la lista de espera",
+      "items": [
+        "Todo lo incluido en Pro",
+        "Varios repositorios de clientes",
+        "Identidad visual del cliente",
+        "Facturación unificada"
+      ]
+    }
+  },
+  "faqs": [
+    {
+      "question": "¿Cuánto cuesta Pro?",
+      "answer": "Pro cuesta 29 USD por proyecto con facturación mensual, o 288 USD por proyecto al año (equivalente a 24 USD al mes)."
+    },
+    {
+      "question": "¿Qué se considera un proyecto?",
+      "answer": "Un proyecto es un repositorio de GitHub. Sus ramas y colaboradores comparten la misma suscripción Pro."
+    },
+    {
+      "question": "¿Los editores necesitan una cuenta de GitHub?",
+      "answer": "No. Puedes invitar a los colaboradores por correo electrónico. Free incluye colaboración básica y Pro añade roles personalizados y permisos detallados."
+    },
+    {
+      "question": "¿Qué ocurre si cancelo Pro?",
+      "answer": "El acceso de pago continúa hasta que finalice el periodo abonado. Después, el proyecto vuelve a Free. El contenido del repositorio y los archivos de tu almacenamiento siguen siendo tuyos."
+    },
+    {
+      "question": "¿Cómo funciona la configuración con IA?",
+      "answer": "Free incluye tres generaciones completadas por cuenta entre todos tus proyectos Free. Las importaciones compatibles no consumen créditos de IA. Los proyectos Pro no gastan créditos Free ni tienen un límite total de generaciones. Se aplican límites de frecuencia."
+    },
+    {
+      "question": "¿Son ilimitadas las solicitudes de API y MCP?",
+      "answer": "No. Las integraciones alojadas comparten una cuota mensual por repositorio y tienen límites de frecuencia. Pro ofrece una cuota mayor. La pantalla de uso indica el límite y la fecha de reinicio. La edición habitual no consume esta cuota."
+    },
+    {
+      "question": "¿El alojamiento propio incluye todas las funciones del servicio alojado?",
+      "answer": "Puedes instalar el núcleo con licencia MIT. Los roles Pro, el almacenamiento en la nube, el asistente de IA y las integraciones REST y MCP pertenecen al servicio alojado. Tú gestionas y pagas tu infraestructura."
+    }
+  ]
+}

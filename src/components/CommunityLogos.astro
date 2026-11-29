@@ -1,5 +1,8 @@
 ---
+import { siteCopy } from '../lib/site-copy';
 import companies from '../content/community-logos.json';
+
+const { home, shared } = siteCopy(Astro.url.pathname);
 // Individual stars and historical self-reported affiliations, not company customers.
 // Evidence: local Pages CMS Starshot snapshot of 2026-06-09.
 // Optical sizes: compact symbols need more height than wordmarks.
@@ -18,12 +21,12 @@ const sizes: Record<string,string> = {
   Salesforce: 'h-8 w-[46px]',
 };
 ---
-<section class="pb-24 pt-8 text-center sm:pb-36" aria-label="Community">
-  <p class="text-sm text-muted-foreground">Starred by developers at</p>
+<section class="pb-24 pt-8 text-center sm:pb-36" aria-label={shared.community}>
+  <p class="text-sm text-muted-foreground">{home.stars}</p>
   <div class="mt-9 overflow-hidden [mask-image:linear-gradient(to_right,transparent,black_8%,black_92%,transparent)] motion-reduce:overflow-x-auto">
     <div class="logo-track flex w-max">
       {[false,true].map(duplicate=><ul class:list={['flex shrink-0 items-center gap-12 pr-12 sm:gap-16 sm:pr-16',duplicate && 'motion-reduce:hidden']} aria-hidden={duplicate?'true':undefined}>
-        {companies.map(company=><li class="flex shrink-0 items-center justify-center"><a href={company.profile} tabindex={duplicate?-1:undefined} class="group inline-flex h-12 items-center justify-center" aria-label={`${company.name} — developer profile`}><img src={company.image} alt={company.name} class:list={['shrink-0 object-contain brightness-0 opacity-55 transition-opacity group-hover:opacity-90 dark:invert',sizes[company.name]]} loading="eager" decoding="async" /></a></li>)}
+        {companies.map(company=><li class="flex shrink-0 items-center justify-center"><a href={company.profile} tabindex={duplicate?-1:undefined} class="group inline-flex h-12 items-center justify-center" aria-label={home.profile.replace('{name}', company.name)}><img src={company.image} alt={company.name} class:list={['shrink-0 object-contain brightness-0 opacity-55 transition-opacity group-hover:opacity-90 dark:invert',sizes[company.name]]} loading="eager" decoding="async" /></a></li>)}
       </ul>)}
     </div>
   </div>

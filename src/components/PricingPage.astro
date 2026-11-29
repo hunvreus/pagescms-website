@@ -1,0 +1,81 @@
+---
+import { siteCopy } from '../lib/site-copy';
+import { appUrl } from '../lib/app-url.js';
+import MarketingPage from '../layouts/MarketingPage.astro';
+import ClosingCTA from '../components/ClosingCTA.astro';
+import { hugeicon } from '../lib/hugeicons.js';
+import FAQ from '../components/FAQ.astro';
+import { breadcrumbs, faqPage } from '../lib/structured-data.js';
+
+const { pricing, shared, localize } = siteCopy(Astro.url.pathname);
+const Check = hugeicon('check', 'mt-0.5 size-4 shrink-0');
+
+const plans = [
+  {name:'Free',price:'$0',href:appUrl,soon:false,...pricing.plans.free},
+  {name:'Pro',price:'$24',href:appUrl,soon:false,...pricing.plans.pro},
+  {name:'Business',unit:'',price:'',href:'mailto:contact@pagescms.org?subject=Business%20plan%20waitlist',soon:true,...pricing.plans.business},
+];
+const rows = [
+ [pricing.features.fields,'Included','Included'],
+ [pricing.features.media,'Included','Included'],
+ [pricing.features.languages,'Included','Included'],
+ [pricing.features.collaborators,'Included','Included'],
+ [pricing.features.roles,'','Included'],
+ [pricing.features.branches,'','Included'],
+ [pricing.features.storage,'','Included*'],
+ [pricing.features.workflows,'Included','Included'],
+ [pricing.features.integrations,pricing.monthlyAllowance,pricing.higherAllowance],
+ [pricing.features.ai,pricing.freeGenerations + '**',pricing.proGenerations + '**'],
+];
+const faqs = pricing.faqs;
+---
+<MarketingPage title={pricing.title} description={pricing.description} fullWidth bottomPadding={false} structuredData={[breadcrumbs([[shared.home, localize('/')], [pricing.title, localize('/pricing/')]]), faqPage(faqs)]}>
+  <header class="mx-auto max-w-3xl text-center"><h1 class="text-4xl font-medium leading-[1.1] tracking-tight sm:text-5xl">{pricing.heading}<br />{pricing.subheading}</h1><p class="mx-auto mt-6 max-w-xl text-base leading-relaxed text-muted-foreground">{pricing.intro}</p></header>
+  <fieldset class="mx-auto mt-12 flex h-8 w-fit items-center rounded-lg bg-muted p-[3px] text-sm font-medium text-muted-foreground sm:mt-16" aria-label={pricing.period}>
+    <label class="flex h-full cursor-pointer items-center rounded-md px-2 transition-colors has-checked:bg-background has-checked:text-foreground has-checked:shadow-sm has-focus-visible:outline-2 has-focus-visible:outline-ring"><input class="sr-only" type="radio" name="billing-period" value="month" />{pricing.monthly}</label>
+    <label class="flex h-full cursor-pointer items-center rounded-md px-2 transition-colors has-checked:bg-background has-checked:text-foreground has-checked:shadow-sm has-focus-visible:outline-2 has-focus-visible:outline-ring"><input class="sr-only" type="radio" name="billing-period" value="year" checked />{pricing.yearly}</label>
+  </fieldset>
+  <section class="mx-auto mt-4 grid max-w-5xl overflow-hidden rounded-xl border lg:grid-cols-3" aria-label={pricing.plansLabel}>
+    {plans.map((plan, index) => <article class:list={["flex min-w-0 flex-col p-6 sm:p-7", index > 0 && "border-t lg:border-t-0 lg:border-l"]}>
+      <h2 class="text-base font-medium">{plan.name}</h2>
+      <div class="mt-4 flex min-h-12 items-center">
+        <div class:list={['flex gap-2', plan.name === 'Pro' ? 'items-center' : 'items-baseline']}>
+          <span class:list={['text-4xl font-medium tracking-tight', plan.soon && 'text-muted-foreground']} data-pro-price={plan.name === 'Pro' ? '' : undefined}>{plan.soon ? shared.soon : plan.price}</span>
+          {plan.unit && <div class="text-xs text-muted-foreground"><p>{plan.unit}</p>{plan.name === 'Pro' && <p data-billing-detail data-yearly={pricing.billedYearly}>{pricing.billedYearly}</p>}</div>}
+        </div>
+      </div>
+      <a href={plan.href} class="btn mt-5 w-full" data-size="lg" data-variant={plan.name==='Pro'?undefined:'outline'}>{plan.cta}</a>
+      <ul class="mt-7 space-y-3">{plan.items.map(item => <li class="flex gap-3 text-sm leading-relaxed"><Fragment set:html={Check} /><span>{item}</span></li>)}</ul>
+    </article>)}
+  </section>
+  <div class="mx-auto mt-8 max-w-3xl space-y-2 text-center text-base leading-relaxed text-muted-foreground [&_a]:border-b [&_a]:border-muted-foreground/30 [&_a]:text-inherit [&_a]:no-underline [&_a]:transition-colors [&_a:hover]:border-foreground [&_a:hover]:text-foreground">
+    <p>{pricing.selfHost} <a href="/docs/self-hosting/">{pricing.install}</a></p>
+    <p>{pricing.custom} <a href="mailto:contact@pagescms.org">{pricing.contact}</a></p>
+  </div>
+  <section class="mx-auto mt-20 max-w-3xl sm:mt-32" aria-labelledby="plan-features">
+    <h2 id="plan-features" class="mx-auto max-w-3xl text-center text-3xl font-medium leading-tight tracking-tight sm:text-4xl">{pricing.compare}</h2>
+    <div class="table-container mt-8">
+      <table class="table table-fixed text-base [&_th]:py-3 [&_td]:py-3 [&_th]:px-3 [&_td]:px-3 [&_th:first-child]:pl-0 [&_th]:text-foreground [&_td]:text-foreground [&_sup]:text-[10px] [&_sup]:leading-none">
+        <thead><tr><th scope="col" class="w-[40%] text-left">{pricing.feature}</th><th scope="col" class="w-[30%] text-center">Free</th><th scope="col" class="w-[30%] text-center">Pro</th></tr></thead>
+        <tbody>{rows.map(row => <tr><th scope="row" class="text-left !whitespace-normal">{row[0]}{row.some(value => value.endsWith('**')) ? <sup>2</sup> : row.some(value => value.endsWith('*')) && <sup>1</sup>}</th>{row.slice(1).map(value => <td class="text-center align-middle !whitespace-normal">{value.startsWith('Included') ? <span class="mx-auto flex w-fit items-center gap-1"><Fragment set:html={hugeicon('check', 'size-4')} /><span class="sr-only">{pricing.included}</span></span> : value === '' ? <span class="sr-only">{pricing.excluded}</span> : value.replace(/\*+$/, '')}</td>)}</tr>)}</tbody>
+      </table>
+    </div>
+    <div class="mt-5 space-y-2 text-xs leading-relaxed text-muted-foreground [&_sup]:text-[10px] [&_sup]:leading-none"><p><sup>1</sup> {pricing.storageNote}</p><p><sup>2</sup> {pricing.creditNote}</p></div>
+
+  </section>
+  <section class="mx-auto mt-20 max-w-3xl pb-20 sm:mt-32 sm:pb-40" aria-labelledby="pricing-questions"><h2 id="pricing-questions" class="mb-10 text-center text-3xl font-medium leading-tight tracking-tight sm:text-4xl">{pricing.questions}</h2><FAQ items={faqs} label={pricing.faqLabel} /></section>
+  <ClosingCTA />
+</MarketingPage>
+<script>
+  document.querySelectorAll<HTMLInputElement>('input[name="billing-period"]').forEach((input) => {
+    input.addEventListener('change', () => {
+      const yearly = input.value === 'year';
+      const price = document.querySelector('[data-pro-price]');
+      const detail = document.querySelector<HTMLElement>('[data-billing-detail]');
+      if (price) price.textContent = yearly ? '$24' : '$29';
+      price?.parentElement?.classList.toggle('items-center', yearly);
+      price?.parentElement?.classList.toggle('items-baseline', !yearly);
+      if (detail) detail.textContent = yearly ? detail.dataset.yearly! : '';
+    });
+  });
+</script>

@@ -1,15 +1,17 @@
 ---
+import { siteCopy } from '../lib/site-copy';
 import { hugeicon } from '../lib/hugeicons.js';
-import { setupPrompt } from '../lib/setup-prompt.js';
+
+const { home } = siteCopy(Astro.url.pathname);
 const Copy = hugeicon('copy');
 const Check = hugeicon('check');
 ---
 <section class="mx-auto mt-20 max-w-3xl sm:mt-32" aria-labelledby="agent-setup">
-  <h2 id="agent-setup" class="text-center text-3xl font-medium leading-tight tracking-tight sm:text-4xl">Or let your coding agent set it up.</h2>
-  <p class="mx-auto mt-4 max-w-xl text-center text-base leading-relaxed text-muted-foreground">Paste this into Claude Code, Cursor or Codex in your site’s repository. It writes the <code>.pages.yml</code> that tells Pages CMS what to edit.</p>
+  <h2 id="agent-setup" class="text-center text-3xl font-medium leading-tight tracking-tight sm:text-4xl">{home.setupTitle}</h2>
+  <p class="mx-auto mt-4 max-w-xl text-center text-base leading-relaxed text-muted-foreground">{home.setupText.split('{file}').map((part, index) => <>{index > 0 && <code>.pages.yml</code>}{part}</>)}</p>
   <div class="relative mt-8 rounded-xl border bg-muted/40 p-5 pr-14">
-    <p id="setup-prompt-text" class="font-mono text-sm leading-6">{setupPrompt}</p>
-    <button type="button" class="btn absolute right-3 top-3" data-variant="ghost" data-size="icon" aria-label="Copy prompt" data-setup-prompt-copy>
+    <p id="setup-prompt-text" class="font-mono text-sm leading-6">{home.prompt}</p>
+    <button type="button" class="btn absolute right-3 top-3" data-variant="ghost" data-size="icon" aria-label={home.copyPrompt} data-setup-prompt-copy data-copied={home.copied}>
       <span data-icon-copy set:html={Copy} /><span data-icon-check class="hidden" set:html={Check} />
     </button>
     <p class="sr-only" role="status" aria-live="polite" data-setup-prompt-status></p>
@@ -21,7 +23,7 @@ const Check = hugeicon('check');
     await navigator.clipboard.writeText(document.getElementById('setup-prompt-text').textContent.trim());
     button.querySelector('[data-icon-copy]').classList.add('hidden');
     button.querySelector('[data-icon-check]').classList.remove('hidden');
-    document.querySelector('[data-setup-prompt-status]').textContent = 'Prompt copied';
+    document.querySelector('[data-setup-prompt-status]').textContent = button.dataset.copied;
     setTimeout(() => {
       button.querySelector('[data-icon-copy]').classList.remove('hidden');
       button.querySelector('[data-icon-check]').classList.add('hidden');

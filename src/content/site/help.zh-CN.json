@@ -1,0 +1,25 @@
+{
+  "discord": {
+    "title": "在 Discord 提问",
+    "cta": "加入 Discord",
+    "description": "在公开的 Discord 社区获取 Pages CMS 安装、配置和使用方面的帮助。"
+  },
+  "bug": {
+    "title": "报告错误",
+    "cta": "提交问题",
+    "description": "请简要说明问题并提供复现步骤。请勿在公开报告中透露凭据或私有仓库的信息。"
+  },
+  "support": {
+    "title": "联系支持团队",
+    "cta": "发送邮件",
+    "description": "如有关于托管版账户、账单或访问权限的私人问题，请通过邮件联系我们。"
+  },
+  "docs": {
+    "title": "文档",
+    "cta": "阅读文档",
+    "description": "查看快速入门、配置参考和使用指南。"
+  },
+  "heading": "需要什么帮助？",
+  "title": "帮助",
+  "description": "获取 Pages CMS 使用帮助，报告错误，或联系托管版支持团队。"
+}

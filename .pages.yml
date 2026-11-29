@@ -2,11 +2,220 @@ media:
   input: public/media
   output: /media
 
+i18n:
+  default: en
+  locales:
+    - { code: en, label: English }
+    - { code: de, label: Deutsch }
+    - { code: ja, label: 日本語 }
+    - { code: fr, label: Français }
+    - { code: es, label: Español }
+    - { code: pt-BR, label: Português (Brasil) }
+    - { code: zh-CN, label: 简体中文 }
+
+components:
+  card:
+    type: object
+    fields:
+      - { name: title, type: string }
+      - { name: text, type: text }
+  faq:
+    type: object
+    fields:
+      - { name: question, type: string }
+      - { name: answer, type: text }
+  audience:
+    type: object
+    fields:
+      - { name: title, type: string }
+      - { name: text, type: text }
+      - { name: cta, label: Button label, type: string }
+  supportOption:
+    type: object
+    fields:
+      - { name: title, type: string }
+      - { name: cta, label: Button label, type: string }
+      - { name: description, type: text }
+
 content:
-  - name: landing
-    label: Landing page
+  - name: shared
+    label: Header, footer and calls to action
     type: file
-    path: src/pages/index.astro
-    format: code
+    path: src/content/site/shared.json
+    i18n: &translatedFile
+      scheme: files
+      path: { type: filename, position: suffix, default: omit }
+    fields:
+      - { name: home, type: string }
+      - { name: mainNav, type: string }
+      - { name: mobileNav, type: string }
+      - { name: openMenu, type: string }
+      - { name: features, type: string }
+      - { name: pricing, type: string }
+      - { name: docs, type: string }
+      - { name: community, type: string }
+      - { name: login, type: string }
+      - { name: signup, type: string }
+      - { name: closeMenu, type: string }
+      - { name: start, type: string }
+      - { name: quick, type: string }
+      - { name: selfHost, type: string }
+      - { name: documentation, type: string }
+      - { name: config, type: string }
+      - { name: fields, type: string }
+      - { name: media, type: string }
+      - { name: localization, type: string }
+      - { name: actions, type: string }
+      - { name: project, type: string }
+      - { name: releases, type: string }
+      - { name: discussions, type: string }
+      - { name: help, type: string }
+      - { name: report, type: string }
+      - { name: contribute, type: string }
+      - { name: compare, type: string }
+      - { name: comparisons, type: string }
+      - { name: tagline, type: text }
+      - { name: legal, type: string }
+      - { name: dark, type: string }
+      - { name: theme, type: string }
+      - { name: privacy, type: string }
+      - { name: terms, type: string }
+      - { name: language, type: string }
+      - { name: ctaFirst, type: string }
+      - { name: ctaLast, type: string }
+      - { name: signupFree, type: string }
+      - { name: readDocs, type: string }
+      - { name: soon, type: string }
+
+  - name: home
+    label: Home page
+    type: file
+    path: src/content/site/home.json
+    i18n: *translatedFile
+    fields:
+      - { name: title, type: string }
+      - { name: description, type: text }
+      - { name: heading, type: string }
+      - { name: intro, type: text }
+      - { name: questions, type: string }
+      - { name: faqLabel, type: string }
+      - { name: repositoryHeading, type: string }
+      - { name: audienceHeading, type: string }
+      - { name: editorTitle, type: string }
+      - { name: teamTitle, type: string }
+      - { name: repositoryIntro, type: text }
+      - { name: editorText, type: text }
+      - { name: teamText, type: text }
+      - { name: stars, type: string }
+      - { name: profile, type: string }
+      - { name: testimonialsTitle, type: string }
+      - { name: testimonialsIntro, type: string }
+      - { name: originalPost, type: string }
+      - { name: setupTitle, type: string }
+      - { name: setupText, type: text }
+      - { name: copyPrompt, type: string }
+      - { name: copied, type: string }
+      - { name: prompt, type: text }
+      - name: features
+        type: object
+        fields:
+          - { name: gallery, component: card }
+          - { name: stack, component: card }
+          - { name: languages, component: card }
+          - { name: activity, component: card }
+          - { name: assistant, component: card }
+          - { name: storage, component: card }
+          - { name: consent, component: card }
+          - { name: actions, component: card }
+          - { name: opensource, component: card }
+      - name: audiences
+        type: object
+        fields:
+          - { name: developers, component: audience }
+          - { name: editors, component: audience }
+          - { name: teams, component: audience }
+      - { name: roadmap, component: card, list: true }
+      - { name: faqs, component: faq, list: true }
+
+  - name: pricing
+    label: Pricing
+    type: file
+    path: src/content/site/pricing.json
+    i18n: *translatedFile
+    fields:
+      - name: features
+        type: object
+        fields:
+          - { name: fields, type: string }
+          - { name: media, type: string }
+          - { name: languages, type: string }
+          - { name: collaborators, type: string }
+          - { name: roles, type: string }
+          - { name: branches, type: string }
+          - { name: storage, type: string }
+          - { name: workflows, type: string }
+          - { name: integrations, type: string }
+          - { name: ai, type: string }
+      - { name: monthlyAllowance, type: string }
+      - { name: higherAllowance, type: string }
+      - { name: freeGenerations, type: string }
+      - { name: proGenerations, type: string }
+      - { name: title, type: string }
+      - { name: description, type: text }
+      - { name: heading, type: string }
+      - { name: subheading, type: string }
+      - { name: intro, type: text }
+      - { name: monthly, type: string }
+      - { name: yearly, type: string }
+      - { name: billedYearly, type: string }
+      - { name: install, type: string }
+      - { name: contact, type: string }
+      - { name: compare, type: string }
+      - { name: feature, type: string }
+      - { name: included, type: string }
+      - { name: excluded, type: string }
+      - { name: questions, type: string }
+      - { name: selfHost, type: string }
+      - { name: custom, type: string }
+      - { name: storageNote, type: text }
+      - { name: creditNote, type: string }
+      - { name: period, type: string }
+      - { name: plansLabel, type: string }
+      - { name: faqLabel, type: string }
+      - name: plans
+        type: object
+        fields:
+          - name: free
+            type: object
+            fields:
+              - { name: cta, type: string }
+              - { name: items, type: string, list: true }
+              - { name: unit, type: string }
+          - name: pro
+            type: object
+            fields:
+              - { name: cta, type: string }
+              - { name: items, type: string, list: true }
+              - { name: unit, type: string }
+          - name: business
+            type: object
+            fields:
+              - { name: cta, type: string }
+              - { name: items, type: string, list: true }
+      - { name: faqs, component: faq, list: true }
+
+  - name: help
+    label: Help
+    type: file
+    path: src/content/site/help.json
+    i18n: *translatedFile
+    fields:
+      - { name: discord, component: supportOption }
+      - { name: bug, component: supportOption }
+      - { name: support, component: supportOption }
+      - { name: docs, component: supportOption }
+      - { name: heading, type: string }
+      - { name: title, type: string }
+      - { name: description, type: string }
 
 # Documentation and navigation are generated from product-owned release artifacts.

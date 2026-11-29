@@ -1,0 +1,105 @@
+{
+  "features": {
+    "fields": "Champs structurés et texte enrichi",
+    "media": "Médias dans votre dépôt Git",
+    "languages": "Contenu multilingue",
+    "collaborators": "Collaboration de base",
+    "roles": "Rôles personnalisés et permissions détaillées",
+    "branches": "Restrictions d’accès aux branches",
+    "storage": "Stockage externe des médias",
+    "workflows": "Workflows GitHub et actions par webhook",
+    "integrations": "API REST et MCP",
+    "ai": "Générations de configuration par IA"
+  },
+  "monthlyAllowance": "Quota mensuel",
+  "higherAllowance": "Quota mensuel supérieur",
+  "freeGenerations": "3 par compte",
+  "proGenerations": "Aucun plafond total",
+  "title": "Tarifs",
+  "description": "Démarrez gratuitement avec Pages CMS. Passez à Pro pour affiner les permissions et utiliser le stockage cloud, ou hébergez vous-même le cœur open source.",
+  "heading": "Commencez gratuitement.",
+  "subheading": "Évoluez à votre rythme.",
+  "intro": "Un éditeur simple pour votre projet, avec des tarifs clairs. Utilisez notre service hébergé ou hébergez Pages CMS vous-même.",
+  "monthly": "Mensuel",
+  "yearly": "Annuel",
+  "billedYearly": "facturé à l’année",
+  "install": "Lire le guide d’installation.",
+  "contact": "Contactez-nous.",
+  "compare": "Comparer les offres",
+  "feature": "Fonctionnalité",
+  "included": "Inclus",
+  "excluded": "Non inclus",
+  "questions": "Vos questions sur les offres",
+  "selfHost": "Vous préférez l’auto-hébergement ?",
+  "custom": "Besoin d’un déploiement sur mesure ?",
+  "storageNote": "Utilisez votre propre compte de stockage. Votre fournisseur facture le stockage et la bande passante séparément.",
+  "creditNote": "Les crédits Free sont partagés entre projets. Des limites de fréquence s’appliquent.",
+  "period": "Période de facturation",
+  "plansLabel": "Offres",
+  "faqLabel": "Questions sur les tarifs",
+  "plans": {
+    "free": {
+      "cta": "S’inscrire gratuitement",
+      "items": [
+        "Édition de contenu",
+        "Recherche",
+        "Médias dans Git",
+        "Historique des versions",
+        "Quotas pour l’API, MCP et la configuration par IA",
+        "Collaboration de base"
+      ],
+      "unit": "sans limite de durée"
+    },
+    "pro": {
+      "cta": "Choisir Pro",
+      "items": [
+        "Tout le contenu de Free",
+        "Rôles personnalisés",
+        "Permissions par branche",
+        "Permissions par collection, fichier et média",
+        "Stockage cloud",
+        "Quotas supérieurs pour l’API, MCP et l’IA"
+      ],
+      "unit": "par projet et par mois"
+    },
+    "business": {
+      "cta": "Rejoindre la liste d’attente",
+      "items": [
+        "Tout le contenu de Pro",
+        "Plusieurs dépôts clients",
+        "Personnalisation aux couleurs du client",
+        "Facturation groupée"
+      ]
+    }
+  },
+  "faqs": [
+    {
+      "question": "Combien coûte Pro ?",
+      "answer": "Pro coûte 29 $ US par projet en facturation mensuelle, ou 288 $ US par projet à l’année, soit 24 $ US par mois."
+    },
+    {
+      "question": "Qu’est-ce qu’un projet ?",
+      "answer": "Un projet correspond à un dépôt GitHub. Ses branches et ses collaborateurs partagent le même abonnement Pro."
+    },
+    {
+      "question": "Les rédacteurs ont-ils besoin d’un compte GitHub ?",
+      "answer": "Non. Invitez-les par e-mail. Free comprend les fonctions de collaboration de base. Pro ajoute les rôles personnalisés et les permissions détaillées."
+    },
+    {
+      "question": "Que se passe-t-il si je résilie Pro ?",
+      "answer": "L’accès payant se poursuit jusqu’à la fin de la période réglée, puis le projet repasse à Free. Le contenu du dépôt et les fichiers de votre espace de stockage vous appartiennent toujours."
+    },
+    {
+      "question": "Comment fonctionne la configuration par IA ?",
+      "answer": "Free inclut trois générations réussies par compte, tous projets Free confondus. Importer une configuration compatible ne consomme aucun crédit. Les projets Pro ne consomment pas les crédits Free et n’ont pas de plafond total de générations. Des limites de fréquence s’appliquent."
+    },
+    {
+      "question": "Les requêtes API et MCP sont-elles illimitées ?",
+      "answer": "Non. Les intégrations hébergées partagent un quota mensuel par dépôt, avec des limites de fréquence. Le quota est plus élevé en Pro. La page d’utilisation du projet indique votre limite et la date de réinitialisation. L’usage normal de l’éditeur ne compte pas dans ce quota."
+    },
+    {
+      "question": "L’auto-hébergement inclut-il toutes les fonctions du service hébergé ?",
+      "answer": "Vous disposez du cœur sous licence MIT. Les rôles Pro, le stockage cloud, l’assistant IA et les intégrations REST et MCP sont propres au service hébergé. Vous gérez et financez votre infrastructure."
+    }
+  ]
+}

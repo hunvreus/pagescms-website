@@ -1,5 +1,7 @@
 ---
 import { toJsonLd } from '../lib/structured-data.js';
+import { siteRoute, languages, localePath } from '../lib/site-locales.js';
+const { language, page } = siteRoute(Astro.url.pathname);
 interface Props {
   title: string;
   description: string;
@@ -22,6 +24,10 @@ const image = new URL('/assets/social-card.png', import.meta.env.PUBLIC_WEBSITE_
 <title>{title}</title>
 <meta name="description" content={description} />
 {noindex ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={url} />}
+{page && !noindex && <>
+  {languages.map(({ code }) => <link rel="alternate" hreflang={code} href={new URL(localePath(code, page), Astro.site)} />)}
+  <link rel="alternate" hreflang="x-default" href={new URL(page, Astro.site)} />
+</>}
 <link rel="icon" href="/assets/favicon.svg" />
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png" />
 <meta property="og:type" content={type} />
@@ -33,7 +39,7 @@ const image = new URL('/assets/social-card.png', import.meta.env.PUBLIC_WEBSITE_
 <meta property="og:image:width" content="1200" />
 <meta property="og:image:height" content="630" />
 <meta property="og:image:alt" content={imageAlt} />
-<meta property="og:locale" content="en_US" />
+<meta property="og:locale" content={language.og} />
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:image" content={image} />
 {structuredData.length > 0 && <script type="application/ld+json" set:html={toJsonLd(structuredData)} />}

@@ -1,0 +1,105 @@
+{
+  "features": {
+    "fields": "Structured fields and rich text",
+    "media": "Media in your Git repository",
+    "languages": "Multilingual content",
+    "collaborators": "Basic collaborators",
+    "roles": "Custom roles and granular permissions",
+    "branches": "Branch access restrictions",
+    "storage": "External cloud media storage",
+    "workflows": "GitHub workflow and webhook actions",
+    "integrations": "REST API & MCP",
+    "ai": "AI configuration generations"
+  },
+  "monthlyAllowance": "Monthly allowance",
+  "higherAllowance": "Higher monthly allowance",
+  "freeGenerations": "3 per account",
+  "proGenerations": "No total generation cap",
+  "title": "Pricing",
+  "description": "Start free with Pages CMS. Add granular permissions and cloud storage with Pro, or self-host the open-source core.",
+  "heading": "Start free.",
+  "subheading": "Grow on your terms.",
+  "intro": "A simple editor for your project, without a complicated plan. Use our hosted service or run Pages CMS yourself.",
+  "monthly": "Monthly",
+  "yearly": "Yearly",
+  "billedYearly": "billed yearly",
+  "install": "Read the installation guide.",
+  "contact": "Contact us.",
+  "compare": "Compare plans",
+  "feature": "Feature",
+  "included": "Included",
+  "excluded": "Not included",
+  "questions": "A few things worth knowing.",
+  "selfHost": "Prefer to self-host?",
+  "custom": "Need a custom deployment?",
+  "storageNote": "Bring your own storage account. Your provider bills storage and bandwidth separately.",
+  "creditNote": "Free credits are shared across projects. Rate limits apply.",
+  "period": "Billing period",
+  "plansLabel": "Plans",
+  "faqLabel": "Pricing questions",
+  "plans": {
+    "free": {
+      "cta": "Sign up for free",
+      "items": [
+        "Content editing",
+        "Search",
+        "Git media",
+        "Version history",
+        "API, MCP and AI setup allowances",
+        "Basic collaborators"
+      ],
+      "unit": "forever"
+    },
+    "pro": {
+      "cta": "Get Pro",
+      "items": [
+        "Everything in Free",
+        "Custom collaborator roles",
+        "Branch permissions",
+        "Collection, file and media permissions",
+        "Cloud storage",
+        "Higher API, MCP and AI allowances"
+      ],
+      "unit": "per project/month"
+    },
+    "business": {
+      "cta": "Join the waitlist",
+      "items": [
+        "Everything in Pro",
+        "Multiple client repositories",
+        "Client branding",
+        "Consolidated billing"
+      ]
+    }
+  },
+  "faqs": [
+    {
+      "question": "How much does Pro cost?",
+      "answer": "Pro costs US$29 per project billed monthly, or US$288 per project billed yearly (equivalent to US$24 per month)."
+    },
+    {
+      "question": "What counts as a project?",
+      "answer": "One project is one GitHub repository. Its branches and collaborators share the same Pro subscription."
+    },
+    {
+      "question": "Do editors need a GitHub account?",
+      "answer": "No. You can invite collaborators by email. Free includes basic collaboration; Pro adds custom roles and granular access controls."
+    },
+    {
+      "question": "What happens when I cancel Pro?",
+      "answer": "Paid access continues until the end of the paid period, then the project returns to Free. Your repository content and files in your own storage remain yours."
+    },
+    {
+      "question": "How does AI setup work?",
+      "answer": "Free includes three successful AI configuration generations per account across Free projects. Supported configuration imports do not consume AI credits. Pro projects do not consume the Free credits and have no total generation cap. Rate limits still apply."
+    },
+    {
+      "question": "Are API and MCP requests unlimited?",
+      "answer": "No. Hosted integrations have a shared monthly allowance per repository, plus rate limits. Pro has a higher allowance. Your project’s usage screen shows its current limit and reset date. Normal editor activity does not use this allowance."
+    },
+    {
+      "question": "Does self-hosting include every hosted feature?",
+      "answer": "Self-hosting gives you the MIT-licensed core. Hosted Pro roles and cloud storage, the hosted AI assistant, and hosted REST/MCP integrations belong to the hosted service. You operate and pay for your own infrastructure."
+    }
+  ]
+}

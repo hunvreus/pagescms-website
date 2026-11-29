@@ -1,0 +1,140 @@
+{
+  "title": "Pages CMS | 静的サイトのための Git ベースのオープンソース CMS",
+  "description": "GitHub リポジトリにある Markdown、YAML、JSON を直接編集。データベースやコンテンツ API、移行作業は不要です。保存するたびにコミットされる無料のオープンソース CMS です。",
+  "heading": "あなたのリポジトリが、そのまま CMS に。",
+  "intro": "既存のコンテンツやメディアをチームで編集できます。データベースもコンテンツ API も移行も不要。保存するたびにコミットされます。",
+  "questions": "よくある質問",
+  "faqLabel": "Pages CMS についての質問",
+  "repositoryHeading": "編集者には使いやすく、開発者には柔軟に。",
+  "audienceHeading": "サイトに関わるすべての人のための CMS。",
+  "editorTitle": "コンテンツに合わせたエディター。",
+  "teamTitle": "チームを招待し、一人ひとりに合った権限を。",
+  "repositoryIntro": "チームはフォーム、リッチテキスト、メディアライブラリを使えます。Markdown、ビルド、履歴はリポジトリに残ります。",
+  "editorText": "構造化フィールドやリッチテキスト、再利用できるブロックで執筆。画像を選び、リポジトリに直接保存できます。",
+  "teamText": "メールで招待し、Pro ロールでコンテンツ、メディア、ブランチ、アクションへのアクセスを管理できます。",
+  "stars": "これらの企業の開発者が GitHub でスターを付けています",
+  "profile": "{name} の開発者プロフィール",
+  "testimonialsTitle": "小さな CMS に届いた、たくさんの声。",
+  "testimonialsIntro": "GitHub で4,000以上のスターを獲得。利用者からの声も届いています。",
+  "originalPost": "{name} の元の投稿を読む",
+  "setupTitle": "コーディングエージェントに設定を任せることもできます。",
+  "setupText": "サイトのリポジトリで Claude Code、Cursor または Codex に以下を貼り付けると、Pages CMS の編集対象を定義する {file} が作成されます。",
+  "copyPrompt": "プロンプトをコピー",
+  "copied": "コピーしました",
+  "prompt": "https://pagescms.org/docs/reference.md を読んでください。このリポジトリ内のコンテンツとメディアの場所を調べ、編集者が Pages CMS で管理できるよう、ルートに .pages.yml を作成してください。記載されているフィールドとオプションだけを使い、既存のファイルは移動しないでください。完了したら .pages.yml をコミットし、https://app.pagescms.org でリポジトリを接続するよう案内してください。",
+  "features": {
+    "gallery": {
+      "title": "メディア管理",
+      "text": "執筆中に画像を一覧表示し、新しいファイルをアップロードして、使用する素材を選べます。"
+    },
+    "stack": {
+      "title": "既存の技術構成を活用",
+      "text": "Astro、Next.js、Hugo、Nuxt など、ファイルベースのサイトにエディターを追加。ビルドとデプロイは今までどおりです。"
+    },
+    "languages": {
+      "title": "複数の言語を管理",
+      "text": "言語別のファイルやフィールドを管理できます。表示言語を切り替え、対応が必要な翻訳を確認できます。"
+    },
+    "activity": {
+      "title": "すべてを Git で管理",
+      "text": "Markdown、YAML、JSON、TOML はリポジトリに保存されます。編集内容の保存は既存のワークフローでのコミットになります。"
+    },
+    "assistant": {
+      "title": "設定をゼロから書かずに開始",
+      "text": "リポジトリから AI で設定を生成することも、既存の Decap / Netlify CMS の設定をインポートすることもできます。"
+    },
+    "storage": {
+      "title": "クラウドストレージ",
+      "text": "大きなメディアは Git の外に保存。Pro で Amazon S3 や Cloudflare R2 を接続できます。"
+    },
+    "consent": {
+      "title": "API と MCP",
+      "text": "スクリプトや AI アシスタントのアクセス範囲を選べます。権限はいつでも取り消せます。"
+    },
+    "actions": {
+      "title": "ワークフローを実行",
+      "text": "設定済みの GitHub ワークフローや Webhook を CMS から実行し、進捗と過去の実行結果を確認できます。"
+    },
+    "opensource": {
+      "title": "無料のオープンソース",
+      "text": "無料のホスト版を使うか、MIT ライセンスのコアを自分で運用できます。コンテンツを手元に保ち、インフラを選べます。"
+    }
+  },
+  "audiences": {
+    "developers": {
+      "title": "開発者向け",
+      "text": ".pages.yml で編集画面を定義します。コンテンツはリポジトリに残り、既存のフレームワークとデプロイを使えます。",
+      "cta": "クイックスタートを読む"
+    },
+    "editors": {
+      "title": "編集者向け",
+      "text": "タイトル、日付、著者、スイッチなどの記事に合ったフォームで編集。コードエディターを開かずにサイトを更新できます。",
+      "cta": "無料で登録"
+    },
+    "teams": {
+      "title": "チーム向け",
+      "text": "メールで共同編集者を招待。Pro ロールを使えば、各メンバーが利用できるコンテンツ、メディア、アクションを設定できます。",
+      "cta": "共同編集について"
+    }
+  },
+  "roadmap": [
+    {
+      "title": "GitLab と Forgejo",
+      "text": "GitLab や Forgejo 上のリポジトリを接続。使い慣れた Git プラットフォームで同じ編集機能を利用できます。"
+    },
+    {
+      "title": "予約公開",
+      "text": "記事や更新を事前に用意し、公開日時を指定。公開時にオンラインで待機する必要がありません。"
+    },
+    {
+      "title": "ライブプレビュー",
+      "text": "編集中に変更がサイトでどう見えるかを確認し、公開前にページ全体をチェックできます。"
+    },
+    {
+      "title": "GitHub Enterprise",
+      "text": "組織の GitHub Enterprise にあるリポジトリを接続。既存のコード、インフラ、アクセスポリシーと一緒にコンテンツを管理できます。"
+    },
+    {
+      "title": "チーム管理",
+      "text": "メンバーをチームにまとめてアクセスを管理。プロジェクトへの追加やメンバーの更新がしやすくなります。"
+    },
+    {
+      "title": "ビルド・デプロイ連携",
+      "text": "Cloudflare、Netlify、Next.js などを接続。編集画面でビルド状況やデプロイ結果を確認できます。"
+    }
+  ],
+  "faqs": [
+    {
+      "question": "Pages CMS とは何ですか？",
+      "answer": "Pages CMS は GitHub リポジトリにコンテンツを置くサイト向けの、Git ベースのオープンソース CMS です。フォーム、リッチテキスト、メディアライブラリで編集でき、保存内容は Markdown、YAML、JSON、TOML ファイルへのコミットになります。データベースやコンテンツ API は不要です。"
+    },
+    {
+      "question": "Pages CMS は無料ですか？",
+      "answer": "はい。ホスト版の Free に利用期限はありません。MIT ライセンスのコアはセルフホストできます。Pro は1プロジェクト月額29米ドルで、カスタムロール、詳細な権限、クラウドストレージ、より大きい API・MCP・AI 利用枠を提供します。"
+    },
+    {
+      "question": "どのフレームワークに対応していますか？",
+      "answer": "Astro、Hugo、Jekyll、Eleventy、Next.js、Nuxt、SvelteKit、Docusaurus など、リポジトリのファイルからコンテンツを読むサイトに対応します。Pages CMS はファイルを編集し、ビルドとホスティングはそのままです。"
+    },
+    {
+      "question": "GitLab や Bitbucket は使えますか？",
+      "answer": "現在は GitHub リポジトリに対応しています。GitLab と Forgejo にも対応予定です。"
+    },
+    {
+      "question": "編集者に GitHub アカウントは必要ですか？",
+      "answer": "いいえ。メールで共同編集者を招待できます。Free は基本的な共同編集に対応し、Pro ではカスタムロールや詳細なアクセス制御も使えます。"
+    },
+    {
+      "question": "どのように設定しますか？",
+      "answer": "GitHub でサインインし、リポジトリを選び、.pages.yml でコンテンツを定義します。ホスト版では既存のコンテンツから設定を生成したり、Decap や Sveltia の設定をインポートしたりできます。"
+    },
+    {
+      "question": "AI アシスタントでも編集できますか？",
+      "answer": "はい。ホスト版では Claude、ChatGPT、Cursor などの MCP クライアントを MCP サーバーに接続するか、REST API を使えます。アシスタントはあなたの権限で操作し、変更はすべてコミットされます。"
+    },
+    {
+      "question": "Pages CMS をセルフホストできますか？",
+      "answer": "はい。オープンソース版は Vercel、Netlify、Cloudflare、Node.js サーバーで動作します。Pro ロール、クラウドストレージ、AI 設定生成、REST API、MCP サーバーはホスト版専用です。"
+    }
+  ]
+}

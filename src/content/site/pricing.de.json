@@ -1,0 +1,105 @@
+{
+  "features": {
+    "fields": "Strukturierte Felder und Rich Text",
+    "media": "Medien im Git-Repository",
+    "languages": "Mehrsprachige Inhalte",
+    "collaborators": "Einfache Zusammenarbeit",
+    "roles": "Eigene Rollen und detaillierte Berechtigungen",
+    "branches": "Zugriffsbeschränkungen für Branches",
+    "storage": "Externer Cloud-Speicher für Medien",
+    "workflows": "GitHub-Workflows und Webhook-Aktionen",
+    "integrations": "REST-API und MCP",
+    "ai": "KI-generierte Konfigurationen"
+  },
+  "monthlyAllowance": "Monatliches Kontingent",
+  "higherAllowance": "Höheres monatliches Kontingent",
+  "freeGenerations": "3 pro Konto",
+  "proGenerations": "Keine Gesamtobergrenze",
+  "title": "Preise",
+  "description": "Starte kostenlos mit Pages CMS. Pro bietet detaillierte Berechtigungen und Cloud-Speicher. Den quelloffenen Kern kannst du auch selbst hosten.",
+  "heading": "Kostenlos starten.",
+  "subheading": "Im eigenen Tempo wachsen.",
+  "intro": "Ein einfacher Editor für dein Projekt mit übersichtlichen Tarifen. Nutze unseren Dienst oder hoste Pages CMS selbst.",
+  "monthly": "Monatlich",
+  "yearly": "Jährlich",
+  "billedYearly": "jährlich abgerechnet",
+  "install": "Zur Installationsanleitung.",
+  "contact": "Kontaktiere uns.",
+  "compare": "Tarife vergleichen",
+  "feature": "Funktion",
+  "included": "Enthalten",
+  "excluded": "Nicht enthalten",
+  "questions": "Häufige Fragen zu den Tarifen.",
+  "selfHost": "Lieber selbst hosten?",
+  "custom": "Brauchst du eine individuelle Bereitstellung?",
+  "storageNote": "Verwende dein eigenes Speicherkonto. Speicher und Datenverkehr rechnet dein Anbieter separat ab.",
+  "creditNote": "Free-Guthaben gilt projektübergreifend. Es gelten Anfragelimits.",
+  "period": "Abrechnungszeitraum",
+  "plansLabel": "Tarife",
+  "faqLabel": "Fragen zu den Preisen",
+  "plans": {
+    "free": {
+      "cta": "Kostenlos registrieren",
+      "items": [
+        "Inhalte bearbeiten",
+        "Suche",
+        "Medien in Git",
+        "Versionsverlauf",
+        "Kontingente für API, MCP und KI-Einrichtung",
+        "Einfache Zusammenarbeit"
+      ],
+      "unit": "dauerhaft"
+    },
+    "pro": {
+      "cta": "Pro wählen",
+      "items": [
+        "Alles aus Free",
+        "Eigene Rollen für Mitwirkende",
+        "Branch-Berechtigungen",
+        "Rechte für Sammlungen, Dateien und Medien",
+        "Cloud-Speicher",
+        "Höhere API-, MCP- und KI-Kontingente"
+      ],
+      "unit": "pro Projekt und Monat"
+    },
+    "business": {
+      "cta": "Auf die Warteliste",
+      "items": [
+        "Alles aus Pro",
+        "Mehrere Kunden-Repositories",
+        "Branding für Kunden",
+        "Gemeinsame Abrechnung"
+      ]
+    }
+  },
+  "faqs": [
+    {
+      "question": "Wie viel kostet Pro?",
+      "answer": "Pro kostet bei monatlicher Abrechnung 29 USD pro Projekt. Bei jährlicher Abrechnung sind es 288 USD pro Projekt, also 24 USD pro Monat."
+    },
+    {
+      "question": "Was zählt als Projekt?",
+      "answer": "Ein Projekt entspricht einem GitHub-Repository. Alle Branches und Mitwirkenden teilen sich das Pro-Abo."
+    },
+    {
+      "question": "Braucht die Redaktion ein GitHub-Konto?",
+      "answer": "Nein. Lade Mitwirkende per E-Mail ein. Free bietet einfache Zusammenarbeit, Pro zusätzlich eigene Rollen und detaillierte Zugriffsrechte."
+    },
+    {
+      "question": "Was passiert, wenn ich Pro kündige?",
+      "answer": "Der bezahlte Zugriff läuft bis zum Ende des Abrechnungszeitraums. Danach wechselt das Projekt zu Free. Die Inhalte im Repository und die Dateien in deinem Speicher gehören weiterhin dir."
+    },
+    {
+      "question": "Wie funktioniert die KI-Einrichtung?",
+      "answer": "Für alle Free-Projekte zusammen gibt es pro Konto drei erfolgreiche KI-Generierungen. Der Import unterstützter Konfigurationen verbraucht kein Guthaben. Bei Pro gibt es keine Gesamtobergrenze, und dein Free-Guthaben bleibt erhalten. Es gelten Anfragelimits."
+    },
+    {
+      "question": "Sind API- und MCP-Anfragen unbegrenzt?",
+      "answer": "Nein. Gehostete Integrationen teilen sich pro Repository ein monatliches Kontingent. Zusätzlich gelten Anfragelimits. Pro hat ein höheres Kontingent. In der Nutzungsübersicht siehst du das Limit und wann es zurückgesetzt wird. Normales Bearbeiten im CMS zählt nicht mit."
+    },
+    {
+      "question": "Sind beim Selbsthosting alle gehosteten Funktionen dabei?",
+      "answer": "Du erhältst den Kern unter MIT-Lizenz. Pro-Rollen, Cloud-Speicher, KI-Assistent und REST-/MCP-Integrationen gehören zum gehosteten Dienst. Deine eigene Infrastruktur betreibst und bezahlst du selbst."
+    }
+  ]
+}

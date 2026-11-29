@@ -1,0 +1,140 @@
+{
+  "title": "Pages CMS | 基于 Git 的开源静态网站 CMS",
+  "description": "直接编辑 GitHub 仓库中的 Markdown、YAML 和 JSON 文件。无需数据库、内容 API 或迁移，每次保存都是一次提交。免费且开源。",
+  "heading": "你的仓库本身就是 CMS。",
+  "intro": "让团队用编辑器管理已有的内容和媒体。无需数据库、内容 API 或迁移。每次保存都是一次提交。",
+  "questions": "常见问题",
+  "faqLabel": "关于 Pages CMS 的问题",
+  "repositoryHeading": "编辑上手简单，开发灵活自由。",
+  "audienceHeading": "为网站团队里的每个人而设计。",
+  "editorTitle": "让编辑器适应你的内容。",
+  "teamTitle": "邀请成员，自由分配权限。",
+  "repositoryIntro": "团队可以使用表单、富文本和媒体库。Markdown 文件、构建流程和历史记录都保留在仓库中。",
+  "editorText": "使用结构化字段、富文本和可复用的内容块来写作。选好图片，直接保存到仓库。",
+  "teamText": "通过电子邮件邀请成员。使用 Pro 角色控制内容、媒体、分支和操作的访问权限。",
+  "stars": "来自这些公司的开发者在 GitHub 上为我们点了星",
+  "profile": "{name} 的开发者主页",
+  "testimonialsTitle": "小小的 CMS，收获了许多喜爱。",
+  "testimonialsIntro": "GitHub 星标已超过 4,000 个，用户的好评还在陆续到来。",
+  "originalPost": "阅读 {name} 的原帖",
+  "setupTitle": "也可以交给编程助手来配置。",
+  "setupText": "在网站仓库中，将以下提示词粘贴到 Claude Code、Cursor 或 Codex。它会编写 {file}，告诉 Pages CMS 哪些内容可编辑。",
+  "copyPrompt": "复制提示词",
+  "copied": "提示词已复制",
+  "prompt": "请阅读 https://pagescms.org/docs/reference.md。检查此仓库，找到内容和媒体的存放位置，并在根目录编写 .pages.yml，让编辑人员能在 Pages CMS 中管理它们。只使用文档中列出的字段和选项，保留现有文件的位置。完成后，请提醒我提交 .pages.yml 并打开 https://app.pagescms.org 连接此仓库。",
+  "features": {
+    "gallery": {
+      "title": "媒体管理",
+      "text": "浏览图库，上传新文件，直接在编辑内容时选择合适的素材。"
+    },
+    "stack": {
+      "title": "保留现有技术栈",
+      "text": "为 Astro、Next.js、Hugo、Nuxt 等基于文件的网站添加编辑器，沿用现有的构建和部署流程。"
+    },
+    "languages": {
+      "title": "支持多种语言",
+      "text": "管理本地化文件和字段。切换语言即可查看哪些翻译仍需处理。"
+    },
+    "activity": {
+      "title": "一切都在 Git 中",
+      "text": "Markdown、YAML、JSON 和 TOML 文件都保留在仓库中。每次保存都会在现有工作流中产生一次提交。"
+    },
+    "assistant": {
+      "title": "不必从零编写配置",
+      "text": "让 AI 根据仓库生成配置，或导入已有的 Decap / Netlify CMS 配置。"
+    },
+    "storage": {
+      "title": "云存储",
+      "text": "将大型媒体文件存放在 Git 之外。Pro 可连接 Amazon S3 或 Cloudflare R2。"
+    },
+    "consent": {
+      "title": "API 和 MCP",
+      "text": "按需为脚本和 AI 助手授予内容访问权限。你可以决定它们能做什么，并随时撤销权限。"
+    },
+    "actions": {
+      "title": "运行工作流",
+      "text": "从 CMS 触发已配置的 GitHub 工作流和 Webhook，跟踪进度并查看历史运行记录。"
+    },
+    "opensource": {
+      "title": "免费开源，自主掌控",
+      "text": "使用免费托管服务，或自行运行 MIT 许可的核心版。内容归你，基础设施由你选择。"
+    }
+  },
+  "audiences": {
+    "developers": {
+      "title": "面向开发者",
+      "text": "在 .pages.yml 中定义编辑界面。内容留在仓库中，继续使用现有框架和部署流程。",
+      "cta": "阅读快速入门"
+    },
+    "editors": {
+      "title": "面向编辑人员",
+      "text": "在专为内容设计的表单中填写标题、日期、作者，设置开关。无需打开代码编辑器即可更新网站。",
+      "cta": "免费注册"
+    },
+    "teams": {
+      "title": "面向团队",
+      "text": "通过邮件邀请协作者。使用 Pro 角色控制每位成员可以访问的内容、媒体及操作。",
+      "cta": "了解协作功能"
+    }
+  },
+  "roadmap": [
+    {
+      "title": "GitLab 和 Forgejo",
+      "text": "连接托管在 GitLab 或 Forgejo 的仓库，让团队在偏好的 Git 平台上获得同样的编辑体验。"
+    },
+    {
+      "title": "定时发布",
+      "text": "提前准备文章和更新，选择上线时间。按计划发布，无需每次守在电脑前。"
+    },
+    {
+      "title": "实时预览",
+      "text": "边编辑边查看内容在网站上的效果。在发布前检查整个页面。"
+    },
+    {
+      "title": "GitHub Enterprise",
+      "text": "连接组织的 GitHub Enterprise 实例上的仓库，在现有代码、基础设施和访问策略下管理内容。"
+    },
+    {
+      "title": "团队管理",
+      "text": "将成员分组并管理共享权限，方便同事加入项目，也方便更新成员名单。"
+    },
+    {
+      "title": "构建与部署集成",
+      "text": "连接 Cloudflare、Netlify、Next.js 等构建系统，在编辑内容时查看构建状态和部署反馈。"
+    }
+  ],
+  "faqs": [
+    {
+      "question": "什么是 Pages CMS？",
+      "answer": "Pages CMS 是基于 Git 的开源 CMS，适用于将内容存放在 GitHub 仓库中的网站。编辑人员可使用表单、富文本和媒体库，每次保存都会提交到 Markdown、YAML、JSON 或 TOML 文件。无需数据库或内容 API。"
+    },
+    {
+      "question": "Pages CMS 免费吗？",
+      "answer": "是的。托管版 Free 套餐没有时间限制，你也可以自行部署 MIT 许可的核心版。Pro 每个项目每月 29 美元，提供自定义角色、细粒度权限、云存储及更高的 API、MCP 和 AI 额度。"
+    },
+    {
+      "question": "支持哪些框架？",
+      "answer": "任何从仓库文件读取内容的网站都适用，包括 Astro、Hugo、Jekyll、Eleventy、Next.js、Nuxt、SvelteKit 和 Docusaurus。Pages CMS 编辑文件，现有构建和托管方式不变。"
+    },
+    {
+      "question": "支持 GitLab 或 Bitbucket 吗？",
+      "answer": "暂不支持。目前支持 GitHub 仓库，已计划支持 GitLab 和 Forgejo。"
+    },
+    {
+      "question": "编辑人员需要 GitHub 账户吗？",
+      "answer": "不需要。你可以通过电子邮件邀请协作者。Free 提供基础协作，Pro 还提供自定义角色和细粒度访问控制。"
+    },
+    {
+      "question": "如何配置？",
+      "answer": "使用 GitHub 登录，选择仓库并在 .pages.yml 中描述内容。托管版可以根据已有内容生成此文件，也可以导入 Decap 或 Sveltia 配置。"
+    },
+    {
+      "question": "AI 助手能编辑我的内容吗？",
+      "answer": "托管版支持。将 Claude、ChatGPT、Cursor 或其他 MCP 客户端连接到 Pages CMS 的 MCP 服务器，或使用 REST API。助手以你的权限操作，每次更改都会产生一次提交。"
+    },
+    {
+      "question": "可以自行部署 Pages CMS 吗？",
+      "answer": "可以。开源版可以运行在 Vercel、Netlify、Cloudflare 或任何 Node.js 服务器上。Pro 角色、云存储、AI 配置、REST API 和 MCP 服务器属于托管服务。"
+    }
+  ]
+}

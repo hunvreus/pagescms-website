@@ -2,6 +2,8 @@
 import MarketingMetadata from '../components/MarketingMetadata.astro';
 import SiteHeader from '../components/SiteHeader.astro';
 import SiteFooter from '../components/SiteFooter.astro';
+import { siteRoute } from '../lib/site-locales.js';
+const { language } = siteRoute(Astro.url.pathname);
 interface Props {
   title: string;
   /** Use `title` as-is instead of appending the site name (e.g. when it already contains "Pages CMS"). */
@@ -18,7 +20,7 @@ const { title, fullTitle = false, description, wide = false, fullWidth = false, 
 const pageTitle = fullTitle ? title : `${title} | Pages CMS`;
 ---
 <!doctype html>
-<html lang="en">
+<html lang={language.code}>
   <head>
     <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
     <MarketingMetadata title={pageTitle} {description} {noindex} {structuredData} />

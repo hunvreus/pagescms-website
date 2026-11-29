@@ -1,0 +1,140 @@
+{
+  "title": "Pages CMS | CMS Git open source pour sites statiques",
+  "description": "Modifiez les fichiers Markdown, YAML et JSON de votre dépôt GitHub. Sans base de données, API de contenu ni migration. Chaque enregistrement crée un commit.",
+  "heading": "Votre dépôt est déjà un CMS.",
+  "intro": "Donnez à votre équipe un éditeur pour ses contenus et ses médias. Sans base de données, API de contenu ni migration. Chaque enregistrement crée un commit.",
+  "questions": "Questions fréquentes",
+  "faqLabel": "Questions sur Pages CMS",
+  "repositoryHeading": "Simple pour la rédaction. Flexible pour le développement.",
+  "audienceHeading": "Un CMS pour toute l’équipe du site.",
+  "editorTitle": "Un éditeur conçu pour vos contenus.",
+  "teamTitle": "Invitez votre équipe et définissez ses droits.",
+  "repositoryIntro": "Votre équipe dispose de formulaires, de texte enrichi et d’une médiathèque. Votre dépôt conserve son Markdown, sa compilation et son historique.",
+  "editorText": "Rédigez avec des champs structurés, du texte enrichi et des blocs réutilisables. Choisissez une image et enregistrez le tout dans le dépôt.",
+  "teamText": "Invitez vos collègues par e-mail. Avec les rôles Pro, gérez leur accès aux contenus, médias, branches et actions.",
+  "stars": "Des développeurs de ces entreprises nous ont attribué une étoile",
+  "profile": "{name} — profil du développeur",
+  "testimonialsTitle": "Un petit CMS très apprécié.",
+  "testimonialsIntro": "Plus de 4 000 étoiles sur GitHub, et les témoignages continuent d’arriver.",
+  "originalPost": "Lire la publication originale de {name}",
+  "setupTitle": "Ou confiez la configuration à votre agent de développement.",
+  "setupText": "Dans le dépôt de votre site, collez cette consigne dans Claude Code, Cursor ou Codex. L’agent crée le fichier {file} qui indique à Pages CMS quoi modifier.",
+  "copyPrompt": "Copier la consigne",
+  "copied": "Consigne copiée",
+  "prompt": "Lis https://pagescms.org/docs/reference.md. Examine ensuite ce dépôt, repère les contenus et les médias, puis crée à la racine un fichier .pages.yml pour que l’équipe puisse les gérer dans Pages CMS. Utilise uniquement les champs et options documentés et laisse les fichiers existants à leur emplacement. Une fois terminé, invite-moi à créer un commit avec .pages.yml et à ouvrir https://app.pagescms.org pour connecter ce dépôt.",
+  "features": {
+    "gallery": {
+      "title": "Gestion des médias",
+      "text": "Parcourez les images, ajoutez des fichiers et choisissez le bon média sans quitter votre contenu."
+    },
+    "stack": {
+      "title": "Gardez vos outils",
+      "text": "Ajoutez un éditeur à Astro, Next.js, Hugo, Nuxt et aux autres sites reposant sur des fichiers. Gardez votre processus de compilation et de déploiement."
+    },
+    "languages": {
+      "title": "Une place pour chaque langue",
+      "text": "Gérez vos fichiers et champs traduits. Passez d’une langue à l’autre pour voir quelles traductions restent à faire."
+    },
+    "activity": {
+      "title": "Tout reste dans Git",
+      "text": "Vos fichiers Markdown, YAML, JSON et TOML restent dans le dépôt. Chaque enregistrement crée un commit dans votre processus habituel."
+    },
+    "assistant": {
+      "title": "Partez de l’existant",
+      "text": "Générez une configuration par IA à partir du dépôt ou importez votre configuration Decap / Netlify CMS."
+    },
+    "storage": {
+      "title": "Stockage cloud",
+      "text": "Conservez vos médias volumineux hors de Git. Avec Pro, connectez Amazon S3 ou Cloudflare R2."
+    },
+    "consent": {
+      "title": "API et MCP",
+      "text": "Accordez aux scripts et assistants IA un accès limité aux contenus. Choisissez leurs droits et révoquez-les à tout moment."
+    },
+    "actions": {
+      "title": "Lancez vos workflows",
+      "text": "Déclenchez les workflows GitHub et webhooks configurés depuis le CMS. Suivez leur progression et consultez les exécutions passées."
+    },
+    "opensource": {
+      "title": "Gratuit et open source",
+      "text": "Utilisez l’hébergement gratuit ou exploitez vous-même le cœur sous licence MIT. Vous gardez vos contenus et choisissez votre infrastructure."
+    }
+  },
+  "audiences": {
+    "developers": {
+      "title": "Pour le développement",
+      "text": "Définissez l’interface de rédaction dans .pages.yml. Le contenu reste dans le dépôt, prêt pour votre framework et votre déploiement habituels.",
+      "cta": "Lire le démarrage rapide"
+    },
+    "editors": {
+      "title": "Pour la rédaction",
+      "text": "Renseignez titres, dates, auteurs et options dans des formulaires adaptés au contenu. Mettez le site à jour sans ouvrir un éditeur de code.",
+      "cta": "S’inscrire gratuitement"
+    },
+    "teams": {
+      "title": "Pour les équipes",
+      "text": "Invitez des collaborateurs par e-mail. Les rôles Pro définissent les contenus, médias et actions accessibles à chacun.",
+      "cta": "Découvrir la collaboration"
+    }
+  },
+  "roadmap": [
+    {
+      "title": "GitLab et Forgejo",
+      "text": "Connectez des dépôts hébergés sur GitLab ou Forgejo. Votre équipe profite du même éditeur sur sa plateforme Git habituelle."
+    },
+    {
+      "title": "Publication programmée",
+      "text": "Préparez vos articles et mises à jour à l’avance, puis choisissez leur date de publication. Inutile d’être en ligne à chaque sortie."
+    },
+    {
+      "title": "Aperçus en direct",
+      "text": "Visualisez les modifications sur votre site pendant la rédaction. Vérifiez la page en contexte avant de publier."
+    },
+    {
+      "title": "GitHub Enterprise",
+      "text": "Connectez les dépôts de votre instance GitHub Enterprise. La rédaction s’intègre à votre code, à votre infrastructure et à vos règles d’accès."
+    },
+    {
+      "title": "Gestion des équipes",
+      "text": "Regroupez les personnes en équipes et gérez les accès partagés. Ajoutez des collègues aux projets et tenez les groupes à jour."
+    },
+    {
+      "title": "Intégrations de compilation et de déploiement",
+      "text": "Connectez Cloudflare, Netlify, Next.js ou d’autres systèmes. Suivez compilations et déploiements depuis votre environnement de rédaction."
+    }
+  ],
+  "faqs": [
+    {
+      "question": "Qu’est-ce que Pages CMS ?",
+      "answer": "Pages CMS est un CMS Git open source pour les sites dont les contenus se trouvent dans un dépôt GitHub. Les rédacteurs disposent de formulaires, de texte enrichi et d’une médiathèque. Chaque enregistrement crée un commit dans les fichiers Markdown, YAML, JSON ou TOML. Aucune base de données ni API de contenu n’est nécessaire."
+    },
+    {
+      "question": "Pages CMS est-il gratuit ?",
+      "answer": "Oui. L’offre hébergée Free est sans limite de durée, et le cœur sous licence MIT peut être auto-hébergé. Pro coûte 29 $ US par projet et par mois et ajoute rôles personnalisés, permissions détaillées, stockage cloud et quotas supérieurs pour l’API, MCP et l’IA."
+    },
+    {
+      "question": "Quels frameworks sont compatibles ?",
+      "answer": "Tout site qui lit son contenu dans les fichiers du dépôt, notamment Astro, Hugo, Jekyll, Eleventy, Next.js, Nuxt, SvelteKit et Docusaurus. Pages CMS modifie les fichiers. Vous gardez la compilation et l’hébergement existants."
+    },
+    {
+      "question": "GitLab ou Bitbucket sont-ils pris en charge ?",
+      "answer": "Pas encore. Pages CMS fonctionne actuellement avec GitHub. La prise en charge de GitLab et Forgejo est prévue."
+    },
+    {
+      "question": "Les rédacteurs ont-ils besoin d’un compte GitHub ?",
+      "answer": "Non. Invitez-les par e-mail. Free comprend la collaboration de base. Pro ajoute les rôles personnalisés et les permissions détaillées."
+    },
+    {
+      "question": "Comment démarrer ?",
+      "answer": "Connectez-vous avec GitHub, choisissez un dépôt et décrivez son contenu dans .pages.yml. Le service hébergé peut générer ce fichier à partir du contenu ou importer une configuration Decap ou Sveltia."
+    },
+    {
+      "question": "Les assistants IA peuvent-ils modifier mon contenu ?",
+      "answer": "Oui, sur le service hébergé. Connectez Claude, ChatGPT, Cursor ou un autre client MCP au serveur MCP de Pages CMS, ou utilisez l’API REST. Les assistants agissent avec vos permissions et chaque modification crée un commit."
+    },
+    {
+      "question": "Puis-je héberger Pages CMS moi-même ?",
+      "answer": "Oui. L’édition open source fonctionne sur Vercel, Netlify, Cloudflare et les serveurs Node.js. Les rôles Pro, le stockage cloud, la configuration par IA, l’API REST et le serveur MCP sont réservés au service hébergé."
+    }
+  ]
+}

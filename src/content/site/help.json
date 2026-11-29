@@ -1,0 +1,25 @@
+{
+  "discord": {
+    "title": "Ask on Discord",
+    "cta": "Join Discord",
+    "description": "Get help with setup, configuration, or using Pages CMS in our public Discord community."
+  },
+  "bug": {
+    "title": "Report a bug",
+    "cta": "Open an issue",
+    "description": "Include a short description and steps to reproduce. Keep credentials and private repository details out of public reports."
+  },
+  "support": {
+    "title": "Contact support",
+    "cta": "Email support",
+    "description": "Email us about private account, billing, or access issues on hosted Pages CMS."
+  },
+  "docs": {
+    "title": "Documentation",
+    "cta": "Read the documentation",
+    "description": "Find the quick start, configuration reference, and guides."
+  },
+  "heading": "How can we help?",
+  "title": "Help",
+  "description": "Get help with Pages CMS, report a bug, or contact hosted support."
+}

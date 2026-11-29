@@ -1,25 +1,17 @@
 ---
+import { siteCopy } from '../lib/site-copy';
 import { appUrl } from '../lib/app-url.js';
-import upcomingFeatures from '../content/upcoming-features.json';
 import RepositoryPreview from './RepositoryPreview.astro';
 import ConfigurationPreview from './ConfigurationPreview.astro';
-const features = [
-  { title: 'Media management', text: 'Browse a gallery of images, upload new files, and choose the right asset without leaving your content.', preview: 'gallery' },
-  { title: 'Keep your stack', text: 'Add an editor to Astro, Next.js, Hugo, Nuxt, and other file-based sites. Keep the build and deployment you already use.', preview: 'stack' },
-  { title: 'Make room for every language', text: 'Manage localized files and fields. Switch languages and see which translations still need your attention.', preview: 'languages' },
-  { title: 'Everything stays in Git', text: 'Your Markdown, YAML, JSON, and TOML stay in your repository. Every save becomes a commit in your existing workflow.', preview: 'activity' },
-  { title: 'Skip the blank configuration', text: 'Generate a configuration from your repository with AI, or import your existing Decap / Netlify CMS setup.', preview: 'assistant' },
-  { title: 'Cloud storage', text: 'Keep large media out of Git. Connect Amazon S3 or Cloudflare R2 with Pro.', preview: 'storage', pro: true },
-  { title: 'API & MCP', text: 'Give scripts and AI assistants scoped access to your content. Choose what they can do, and revoke access at any time.', preview: 'consent' },
-  { title: 'Run your workflows', text: 'Trigger configured GitHub workflows and webhooks from the CMS. Follow their progress and review previous runs.', preview: 'actions' },
-  { title: 'Free, open source, yours', text: 'Start with free hosting or run the MIT-licensed core yourself. Keep your content and choose your infrastructure.', preview: 'opensource' },
-];
+
+const { home, shared } = siteCopy(Astro.url.pathname);
+const features = Object.entries(home.features).map(([preview, copy]) => ({ ...copy, preview }));
 const audiences = [
-  {role:'Developers',summary:'Your stack. Your files. Your workflow.',title:'Add a CMS. Keep your project.',text:'Define the editing experience in .pages.yml. Your content stays in the repository, ready for the framework and deployment you already use.',link:'/docs/quick-start/',cta:'Read the quick start',preview:'activity'},
-  {role:'Editors',summary:'An editor you can get straight to work in.',title:'Focus on the next story.',text:'Fill in forms built for your content: titles, dates, authors and toggles. Update the site without opening a code editor.',link:appUrl,cta:'Sign up for free',preview:'form'},
-  {role:'Teams',summary:'The right access for each person.',title:'Make room for your whole team.',text:'Invite collaborators by email. Add Pro roles to control which content, media, and actions each person can access.',link:'/docs/guides/collaborators/',cta:'Explore collaboration',preview:'permissions'},
+  { ...home.audiences.developers, link: '/docs/quick-start/', preview: 'activity' },
+  { ...home.audiences.editors, link: appUrl, preview: 'form' },
+  { ...home.audiences.teams, link: '/docs/guides/collaborators/', preview: 'permissions' },
 ];
-const roadmap = upcomingFeatures.filter(feature => ['GitLab & Forgejo','GitHub Enterprise','Team management','Scheduled publishing','Live previews','Build & deploy integrations'].includes(feature.title));
+const roadmap = home.roadmap;
 
 const dividers = (index: number) => [
   index > 0 && 'border-t',
@@ -29,19 +21,19 @@ const dividers = (index: number) => [
 ];
 ---
 <section class="pb-20 sm:pb-32" aria-labelledby="repository-heading">
-  <h2 id="repository-heading" class="mx-auto max-w-3xl text-center text-3xl font-medium leading-tight tracking-tight sm:text-4xl">Easy for editors. Flexible for developers.</h2>
-  <p class="mx-auto mt-5 max-w-xl text-center text-base leading-relaxed text-muted-foreground">Your team gets forms, rich text and a media library. Your repo keeps its Markdown, its build and its history.</p>
+  <h2 id="repository-heading" class="mx-auto max-w-3xl text-center text-3xl font-medium leading-tight tracking-tight sm:text-4xl">{home.repositoryHeading}</h2>
+  <p class="mx-auto mt-5 max-w-xl text-center text-base leading-relaxed text-muted-foreground">{home.repositoryIntro}</p>
   <div class="mt-12 overflow-hidden rounded-xl border bg-background sm:mt-16"><div class="grid sm:grid-cols-2 sm:[--feature-inset:2rem] lg:grid-cols-6">
-    <article class:list={["flex min-w-0 flex-col overflow-hidden lg:col-span-3", dividers(0)]}><div class="p-6 pb-2 sm:p-8 sm:pb-3"><h3 class="text-xl font-medium leading-tight tracking-tight">An editor built around your content.</h3><p class="mt-3 text-sm leading-relaxed text-muted-foreground">Structured fields, rich text, and reusable content blocks. Write, pick an image, and save it straight to your repository.</p></div><div class="mt-auto"><RepositoryPreview kind="editor" embedded large /></div></article>
-    <article class:list={["flex min-w-0 flex-col overflow-hidden lg:col-span-3", dividers(1)]}><div class="p-6 pb-2 sm:p-8 sm:pb-3"><h3 class="text-xl font-medium leading-tight tracking-tight">Bring your team. Choose what they can do.</h3><p class="mt-3 text-sm leading-relaxed text-muted-foreground">Invite people by email. Use Pro roles to control access to content, media, branches, and actions.</p></div><div class="mt-auto"><RepositoryPreview kind="collaborators" embedded large /></div></article>
-    {features.map((feature, index) => <article class:list={["flex min-w-0 flex-col overflow-hidden lg:col-span-2", dividers(index + 2)]}><div class="p-6 pb-1 sm:p-8 sm:pb-1"><div class="flex items-center gap-2"><h3 class="text-base font-medium">{feature.title}</h3>{'pro' in feature && feature.pro && <span class="badge border-transparent bg-ring/15 text-ring">Pro</span>}</div><p class="mt-3 text-sm leading-relaxed text-muted-foreground">{feature.text}</p></div><div class="mt-auto"><RepositoryPreview kind={feature.preview} embedded /></div></article>)}
-    {roadmap.map((feature, index) => <article class:list={["min-w-0 p-6 sm:p-8 sm:last:col-span-2 lg:col-span-2 lg:last:col-span-2", dividers(index + 2 + features.length)]}><div class="flex items-center gap-2"><h3 class="font-medium">{feature.title}</h3><span class="badge" data-variant="secondary">Soon</span></div><p class="mt-3 text-sm leading-relaxed text-muted-foreground">{feature.text}</p></article>)}
+    <article class:list={["flex min-w-0 flex-col overflow-hidden lg:col-span-3", dividers(0)]}><div class="p-6 pb-2 sm:p-8 sm:pb-3"><h3 class="text-xl font-medium leading-tight tracking-tight">{home.editorTitle}</h3><p class="mt-3 text-sm leading-relaxed text-muted-foreground">{home.editorText}</p></div><div class="mt-auto"><RepositoryPreview kind="editor" embedded large /></div></article>
+    <article class:list={["flex min-w-0 flex-col overflow-hidden lg:col-span-3", dividers(1)]}><div class="p-6 pb-2 sm:p-8 sm:pb-3"><h3 class="text-xl font-medium leading-tight tracking-tight">{home.teamTitle}</h3><p class="mt-3 text-sm leading-relaxed text-muted-foreground">{home.teamText}</p></div><div class="mt-auto"><RepositoryPreview kind="collaborators" embedded large /></div></article>
+    {features.map((feature, index) => <article class:list={["flex min-w-0 flex-col overflow-hidden lg:col-span-2", dividers(index + 2)]}><div class="p-6 pb-1 sm:p-8 sm:pb-1"><div class="flex items-center gap-2"><h3 class="text-base font-medium">{feature.title}</h3>{feature.preview === 'storage' && <span class="badge border-transparent bg-ring/15 text-ring">Pro</span>}</div><p class="mt-3 text-sm leading-relaxed text-muted-foreground">{feature.text}</p></div><div class="mt-auto"><RepositoryPreview kind={feature.preview} embedded /></div></article>)}
+    {roadmap.map((feature, index) => <article class:list={["min-w-0 p-6 sm:p-8 sm:last:col-span-2 lg:col-span-2 lg:last:col-span-2", dividers(index + 2 + features.length)]}><div class="flex items-center gap-2"><h3 class="font-medium">{feature.title}</h3><span class="badge" data-variant="secondary">{shared.soon}</span></div><p class="mt-3 text-sm leading-relaxed text-muted-foreground">{feature.text}</p></article>)}
   </div></div>
 </section>
 <section class="pb-20 sm:pb-32" aria-labelledby="audience-heading">
-  <h2 id="audience-heading" class="mx-auto max-w-3xl text-center text-3xl font-medium leading-tight tracking-tight sm:text-4xl">A CMS for everyone working on your site.</h2>
+  <h2 id="audience-heading" class="mx-auto max-w-3xl text-center text-3xl font-medium leading-tight tracking-tight sm:text-4xl">{home.audienceHeading}</h2>
   <div class="mt-12 grid overflow-hidden rounded-xl border sm:mt-16 md:grid-cols-3">
-    {audiences.map((audience,index)=><article class="flex min-w-0 flex-col border-b last:border-0 md:border-b-0 md:border-r"><div class="flex flex-1 flex-col p-6"><h3 class="text-lg font-medium">For {audience.role.toLowerCase()}</h3><p class="mt-3 text-sm leading-relaxed text-muted-foreground">{audience.text}</p><div class="mt-auto pt-5"><a href={audience.link} class="btn" data-size="lg" data-variant="outline">{audience.cta}</a></div></div>
+    {audiences.map((audience,index)=><article class="flex min-w-0 flex-col border-b last:border-0 md:border-b-0 md:border-r"><div class="flex flex-1 flex-col p-6"><h3 class="text-lg font-medium">{audience.title}</h3><p class="mt-3 text-sm leading-relaxed text-muted-foreground">{audience.text}</p><div class="mt-auto pt-5"><a href={audience.link} class="btn" data-size="lg" data-variant="outline">{audience.cta}</a></div></div>
     {index===0 ? <div class="h-60 overflow-hidden px-6 py-5 sm:py-6 [mask-image:linear-gradient(to_bottom,black_75%,transparent),linear-gradient(to_right,black_85%,transparent)] [mask-composite:intersect]"><ConfigurationPreview /></div> : <RepositoryPreview kind={audience.preview} embedded />}
     </article>)}
   </div>

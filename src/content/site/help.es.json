@@ -1,0 +1,25 @@
+{
+  "discord": {
+    "title": "Preguntar en Discord",
+    "cta": "Unirse a Discord",
+    "description": "Nuestra comunidad pública en Discord te ayuda a configurar y usar Pages CMS."
+  },
+  "bug": {
+    "title": "Informar de un error",
+    "cta": "Abrir una incidencia",
+    "description": "Describe el error y los pasos para reproducirlo. Evita publicar credenciales o datos de repositorios privados."
+  },
+  "support": {
+    "title": "Contactar con soporte",
+    "cta": "Escribir a soporte",
+    "description": "Envíanos un correo para consultas privadas sobre tu cuenta, facturación o acceso al servicio alojado."
+  },
+  "docs": {
+    "title": "Documentación",
+    "cta": "Leer la documentación",
+    "description": "Consulta el inicio rápido, la referencia de configuración y las guías."
+  },
+  "heading": "¿Cómo podemos ayudarte?",
+  "title": "Ayuda",
+  "description": "Resuelve dudas sobre Pages CMS, informa de un error o contacta con el soporte del servicio alojado."
+}

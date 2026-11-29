@@ -1,0 +1,25 @@
+{
+  "discord": {
+    "title": "Auf Discord fragen",
+    "cta": "Discord beitreten",
+    "description": "In unserer öffentlichen Discord-Community bekommst du Hilfe bei der Einrichtung, Konfiguration und Nutzung von Pages CMS."
+  },
+  "bug": {
+    "title": "Fehler melden",
+    "cta": "Issue erstellen",
+    "description": "Beschreibe den Fehler und wie er sich reproduzieren lässt. Poste keine Zugangsdaten oder privaten Repository-Details."
+  },
+  "support": {
+    "title": "Support kontaktieren",
+    "cta": "E-Mail schreiben",
+    "description": "Schreib uns bei privaten Fragen zu Konto, Abrechnung oder Zugriff auf das gehostete Pages CMS."
+  },
+  "docs": {
+    "title": "Dokumentation",
+    "cta": "Dokumentation lesen",
+    "description": "Hier findest du den Schnellstart, die Konfigurationsreferenz und Anleitungen."
+  },
+  "heading": "Wie können wir helfen?",
+  "title": "Hilfe",
+  "description": "Hol dir Hilfe zu Pages CMS, melde einen Fehler oder kontaktiere den Support für den gehosteten Dienst."
+}

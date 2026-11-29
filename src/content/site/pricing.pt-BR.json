@@ -1,0 +1,105 @@
+{
+  "features": {
+    "fields": "Campos estruturados e texto rico",
+    "media": "Mídia no seu repositório Git",
+    "languages": "Conteúdo multilíngue",
+    "collaborators": "Colaboração básica",
+    "roles": "Funções personalizadas e permissões detalhadas",
+    "branches": "Restrições de acesso por branch",
+    "storage": "Armazenamento externo de mídia",
+    "workflows": "Workflows do GitHub e ações por webhook",
+    "integrations": "API REST e MCP",
+    "ai": "Gerações de configuração com IA"
+  },
+  "monthlyAllowance": "Cota mensal",
+  "higherAllowance": "Cota mensal ampliada",
+  "freeGenerations": "3 por conta",
+  "proGenerations": "Sem limite total de gerações",
+  "title": "Preços",
+  "description": "Comece a usar o Pages CMS de graça. Tenha permissões detalhadas e armazenamento em nuvem com o Pro ou hospede você mesmo o núcleo de código aberto.",
+  "heading": "Comece de graça.",
+  "subheading": "Cresça no seu ritmo.",
+  "intro": "Um editor simples para seu projeto, com planos fáceis de entender. Use nosso serviço hospedado ou hospede o Pages CMS por conta própria.",
+  "monthly": "Mensal",
+  "yearly": "Anual",
+  "billedYearly": "com cobrança anual",
+  "install": "Leia o guia de instalação.",
+  "contact": "Fale com a gente.",
+  "compare": "Compare os planos",
+  "feature": "Recurso",
+  "included": "Incluído",
+  "excluded": "Não incluído",
+  "questions": "Dúvidas sobre os planos",
+  "selfHost": "Prefere hospedagem própria?",
+  "custom": "Precisa de uma implantação personalizada?",
+  "storageNote": "Use sua própria conta de armazenamento. O provedor cobra pelo armazenamento e pelo tráfego separadamente.",
+  "creditNote": "Os projetos compartilham os créditos do plano Free. Há limites de frequência.",
+  "period": "Período de cobrança",
+  "plansLabel": "Planos",
+  "faqLabel": "Dúvidas sobre preços",
+  "plans": {
+    "free": {
+      "cta": "Criar conta grátis",
+      "items": [
+        "Edição de conteúdo",
+        "Busca",
+        "Mídia no Git",
+        "Histórico de versões",
+        "Cotas de API, MCP e configuração com IA",
+        "Colaboração básica"
+      ],
+      "unit": "por tempo ilimitado"
+    },
+    "pro": {
+      "cta": "Assinar o Pro",
+      "items": [
+        "Tudo do Free",
+        "Funções personalizadas para colaboradores",
+        "Permissões por branch",
+        "Permissões por coleção, arquivo e mídia",
+        "Armazenamento em nuvem",
+        "Cotas maiores de API, MCP e IA"
+      ],
+      "unit": "por projeto por mês"
+    },
+    "business": {
+      "cta": "Entrar na lista de espera",
+      "items": [
+        "Tudo do Pro",
+        "Vários repositórios de clientes",
+        "Identidade visual do cliente",
+        "Cobrança unificada"
+      ]
+    }
+  },
+  "faqs": [
+    {
+      "question": "Quanto custa o Pro?",
+      "answer": "O Pro custa US$ 29 por projeto na cobrança mensal ou US$ 288 por projeto na cobrança anual, o equivalente a US$ 24 por mês."
+    },
+    {
+      "question": "O que conta como projeto?",
+      "answer": "Cada repositório do GitHub é um projeto. As branches e os colaboradores compartilham a mesma assinatura Pro."
+    },
+    {
+      "question": "Quem edita precisa de uma conta no GitHub?",
+      "answer": "Não. Você pode convidar colaboradores por e-mail. O Free inclui colaboração básica. O Pro acrescenta funções personalizadas e controles de acesso detalhados."
+    },
+    {
+      "question": "O que acontece se eu cancelar o Pro?",
+      "answer": "O acesso pago continua até o fim do período contratado. Depois, o projeto volta para o Free. O conteúdo do repositório e os arquivos no seu armazenamento continuam sendo seus."
+    },
+    {
+      "question": "Como funciona a configuração com IA?",
+      "answer": "O Free inclui três gerações bem-sucedidas por conta, somando todos os projetos Free. Importações compatíveis não gastam créditos. Projetos Pro não consomem créditos Free nem têm limite total de gerações. Há limites de frequência."
+    },
+    {
+      "question": "As requisições de API e MCP são ilimitadas?",
+      "answer": "Não. As integrações hospedadas compartilham uma cota mensal por repositório e têm limites de frequência. O Pro tem uma cota maior. A tela de uso do projeto mostra o limite e a data de renovação. A atividade normal do editor não consome essa cota."
+    },
+    {
+      "question": "A hospedagem própria inclui todos os recursos do serviço hospedado?",
+      "answer": "Você recebe o núcleo sob licença MIT. As funções Pro, o armazenamento em nuvem, o assistente de IA e as integrações REST e MCP fazem parte do serviço hospedado. Na hospedagem própria, você opera e paga sua infraestrutura."
+    }
+  ]
+}

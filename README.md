@@ -42,7 +42,7 @@ External links, same-page anchors, downloads, Markdown/JSON endpoints, and links
 
 `src/styles/theme.css` uses Inter and JetBrains Mono, neutral light/dark surfaces and primary controls, green focus ring, sidebar colors, and radii. Basecoat controls retain their default styling. RDS uses its Nova style with website-specific sidebar/header slots. The brand icon retains its green light/dark variants.
 
-Configure site identity and redirects in `astro.config.mjs`. Edit the homepage in `src/components/Homepage.astro`.
+Configure site identity and redirects in `astro.config.mjs`. Edit home, pricing, help, and shared navigation copy in Pages CMS or in `src/content/site/`. English uses the unsuffixed JSON files. Other languages use suffixes such as `.ja.json` and `.pt-BR.json`. The footer switches to the same page in the selected language. On English-only pages it links to each translated homepage.
 
 ## Validation
 

@@ -1,0 +1,14 @@
+---
+import Homepage from '../../components/Homepage.astro';
+import HelpPage from '../../components/HelpPage.astro';
+import PricingPage from '../../components/PricingPage.astro';
+import { languages, translatedPages } from '../../lib/site-locales.js';
+
+export function getStaticPaths() {
+  return languages.filter(({ code }) => code !== 'en').flatMap(({ code }) =>
+    translatedPages.map(path => ({ params: { locale: code.toLowerCase(), page: path.split('/')[1] || undefined } }))
+  );
+}
+const Page = Astro.params.page === 'pricing' ? PricingPage : Astro.params.page === 'help' ? HelpPage : Homepage;
+---
+<Page />

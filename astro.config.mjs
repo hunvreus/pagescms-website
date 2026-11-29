@@ -1,6 +1,7 @@
 import { existsSync } from 'node:fs';
 import { copyFile, readdir, writeFile } from 'node:fs/promises';
 import { defineConfig } from 'astro/config';
+import { languages } from './src/lib/site-locales.js';
 import sitemap from '@astrojs/sitemap';
 import pagesCmsDocs from './src/integrations/docs.mjs';
 
@@ -83,11 +84,14 @@ async function redirectsFile(dir) {
   return `${[...new Set(lines)].join('\n')}\n`;
 }
 
+const localeCodes = languages.map(({ code }) => code.toLowerCase());
 export default defineConfig({
+  i18n: { defaultLocale: 'en', locales: localeCodes, routing: { prefixDefaultLocale: false } },
   site: canonicalOrigin,
   trailingSlash: 'ignore',
   redirects,
   integrations: [sitemap({
+    i18n: { defaultLocale: 'en', locales: Object.fromEntries(languages.map(({ code }) => [code.toLowerCase(), code])) },
     filter: (url) => {
       const path = new URL(url).pathname;
       return !path.startsWith('/og/') && !['/404', '/404/', '/404.html', '/home-full-app/'].includes(path) && !Object.hasOwn(redirects, path);

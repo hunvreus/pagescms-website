@@ -1,0 +1,105 @@
+{
+  "features": {
+    "fields": "结构化字段和富文本",
+    "media": "Git 仓库中的媒体",
+    "languages": "多语言内容",
+    "collaborators": "基础协作",
+    "roles": "自定义角色和细粒度权限",
+    "branches": "分支访问限制",
+    "storage": "外部云媒体存储",
+    "workflows": "GitHub 工作流和 Webhook 操作",
+    "integrations": "REST API 和 MCP",
+    "ai": "AI 配置生成"
+  },
+  "monthlyAllowance": "每月额度",
+  "higherAllowance": "更高的每月额度",
+  "freeGenerations": "每个账户 3 次",
+  "proGenerations": "无累计生成次数上限",
+  "title": "价格",
+  "description": "免费开始使用 Pages CMS。升级 Pro 可使用细粒度权限和云存储，也可自行部署开源核心版。",
+  "heading": "免费起步。",
+  "subheading": "按需升级。",
+  "intro": "为项目选一个简单的编辑器和清晰的套餐。你可以使用托管服务，也可以自行部署 Pages CMS。",
+  "monthly": "按月",
+  "yearly": "按年",
+  "billedYearly": "按年计费",
+  "install": "阅读安装指南。",
+  "contact": "联系我们。",
+  "compare": "套餐对比",
+  "feature": "功能",
+  "included": "已包含",
+  "excluded": "未包含",
+  "questions": "有关套餐的常见问题",
+  "selfHost": "想自行部署？",
+  "custom": "需要定制部署？",
+  "storageNote": "请使用自己的存储账户。存储和带宽由服务商另行收费。",
+  "creditNote": "Free 额度由多个项目共享。仍有请求频率限制。",
+  "period": "计费周期",
+  "plansLabel": "套餐",
+  "faqLabel": "价格相关问题",
+  "plans": {
+    "free": {
+      "cta": "免费注册",
+      "items": [
+        "内容编辑",
+        "搜索",
+        "Git 媒体管理",
+        "版本历史",
+        "API、MCP 和 AI 配置额度",
+        "基础协作"
+      ],
+      "unit": "永久免费"
+    },
+    "pro": {
+      "cta": "选择 Pro",
+      "items": [
+        "Free 套餐的全部功能",
+        "自定义协作者角色",
+        "分支权限",
+        "集合、文件和媒体权限",
+        "云存储",
+        "更高的 API、MCP 和 AI 额度"
+      ],
+      "unit": "每个项目每月"
+    },
+    "business": {
+      "cta": "加入等候名单",
+      "items": [
+        "Pro 套餐的全部功能",
+        "多个客户仓库",
+        "客户品牌定制",
+        "合并账单"
+      ]
+    }
+  },
+  "faqs": [
+    {
+      "question": "Pro 如何收费？",
+      "answer": "每个项目按月付费为 29 美元，按年付费为 288 美元，折合每月 24 美元。"
+    },
+    {
+      "question": "如何界定一个项目？",
+      "answer": "一个 GitHub 仓库就是一个项目。其分支和协作者共用同一个 Pro 订阅。"
+    },
+    {
+      "question": "编辑人员需要 GitHub 账户吗？",
+      "answer": "不需要。你可以通过电子邮件邀请协作者。Free 提供基础协作，Pro 还提供自定义角色和细粒度访问控制。"
+    },
+    {
+      "question": "取消 Pro 后会怎样？",
+      "answer": "付费功能可用至已付费周期结束，随后项目转为 Free。仓库中的内容和你自己存储空间中的文件仍归你所有。"
+    },
+    {
+      "question": "AI 配置如何使用？",
+      "answer": "每个账户的所有 Free 项目合计可成功生成三次配置。导入支持的配置不会消耗 AI 额度。Pro 项目不消耗 Free 额度，也没有累计生成次数上限。请求频率仍有限制。"
+    },
+    {
+      "question": "API 和 MCP 可以无限调用吗？",
+      "answer": "不可以。托管版集成按仓库共享每月额度，并有请求频率限制。Pro 的月度额度更高。项目的用量页面会显示当前上限和重置日期。常规编辑操作不占用此额度。"
+    },
+    {
+      "question": "自行部署是否包含所有托管版功能？",
+      "answer": "自行部署提供 MIT 许可的开源核心。Pro 角色、云存储、AI 助手、REST 和 MCP 集成属于托管服务。自行部署的基础设施由你运营并承担费用。"
+    }
+  ]
+}

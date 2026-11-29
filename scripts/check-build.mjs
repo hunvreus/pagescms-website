@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { existsSync, readFileSync } from 'node:fs';
 import { docUrl } from '../src/lib/menu.js';
-import { readArtifact } from './sync-docs.mjs';
+import { languages, localePath, translatedPages } from '../src/lib/site-locales.js';import { readArtifact } from './sync-docs.mjs';
 const core = readArtifact(process.env.PAGESCMS_REFERENCE_DIR || '../pagescms/public/reference', { hosted: false });
 const hosted = readArtifact(process.env.PAGESCMS_HOSTED_REFERENCE_DIR || '../pagescms-hosted/public/reference', { hosted: true });
 const docCards = new Map();
@@ -119,3 +119,19 @@ for (const url of urls) {
 for (const path of ['/', '/pricing/', '/privacy/', '/terms/', '/docs/', '/compare/decap/']) assert.ok(paths.has(path), path);
 for (const path of ['/chat/', '/tos/', '/home-full-app/', ...redirects.keys()]) assert.ok(!paths.has(path), path);
 console.log(`Verified ${paths.size} canonical sitemap pages.`);
+
+// Every language switch and search alternate should land on a built translation of the same page.
+for (const page of translatedPages) {
+  for (const lang of languages) {
+    const path = localePath(lang.code, page);
+    assert.ok(paths.has(path), path);
+    const html = readFileSync(`dist${path}index.html`, 'utf8');
+    assert.ok(html.includes(`<html lang="${lang.code}">`), path);
+    for (const { code } of languages) {
+      const alternate = localePath(code, page);
+      assert.ok(html.includes(`hreflang="${code}" href="${origin}${alternate}"`), path);
+      assert.ok(html.includes(`href="${alternate}" lang="${code}" hreflang="${code}"`), path);
+    }
+    assert.ok(html.includes(`hreflang="x-default" href="${origin}${page}"`), path);
+  }
+}
