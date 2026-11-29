@@ -7,20 +7,18 @@ document.querySelectorAll<HTMLAnchorElement>('a[data-language]').forEach(link =>
   });
 });
 
-// Fragments are only available in the browser. Keep the section and query
-// when the footer switches languages, including after an in-page navigation.
-function syncFooterLinks() {
-  const { base, language } = siteRoute(location.pathname);
-  document.querySelectorAll<HTMLAnchorElement>('footer a[data-language]').forEach(link => {
-    const code = link.dataset.language!;
-    link.href = localePath(code, base) + location.search + location.hash;
-    if (code === language.code) link.setAttribute('aria-current', 'page');
-    else link.removeAttribute('aria-current');
-  });
-}
-syncFooterLinks();
-window.addEventListener('hashchange', syncFooterLinks);
-window.addEventListener('pageshow', syncFooterLinks);
+const picker = document.querySelector<HTMLElement & { refresh?: () => void }>('[data-language-picker]');
+picker?.addEventListener('change', event => {
+  const code = (event as CustomEvent<{ value: string }>).detail.value;
+  const { base } = siteRoute(location.pathname);
+  try { localStorage.setItem(storageKey, code); } catch {}
+  location.assign(localePath(code, base) + location.search + location.hash);
+});
+window.addEventListener('pageshow', event => {
+  if (!event.persisted || !picker) return;
+  picker.querySelector('input')!.value = siteRoute(location.pathname).language.code;
+  picker.refresh?.();
+});
 
 const toast = document.querySelector<HTMLElement>('[data-suggestions]');
 if (toast) {

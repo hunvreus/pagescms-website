@@ -1,6 +1,4 @@
 ---
-import basecoatRuntime from 'basecoat-css/basecoat?url';
-import accordionScript from 'basecoat-css/accordion?url';
 interface Props { items: { question: string; answer: string }[]; label: string }
 const { items, label } = Astro.props;
 ---
@@ -10,5 +8,7 @@ const { items, label } = Astro.props;
     <section><p class="pb-3 text-base leading-relaxed text-foreground">{answer}</p></section>
   </details>)}
 </section>
-<script is:inline src={basecoatRuntime}></script>
-<script is:inline src={accordionScript}></script>
+<script>
+  import 'basecoat-css/basecoat';
+  import 'basecoat-css/accordion';
+</script>

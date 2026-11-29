@@ -15,8 +15,8 @@ const groups = [
 ];
 ---
 <footer lang={locale} data-site-nav class="mx-auto w-[calc(100%-2.5rem)] max-w-6xl border-t pb-8 pt-12 md:w-[calc(100%-6rem)]">
-  <div class="grid grid-cols-2 gap-x-6 gap-y-10 sm:grid-cols-3 lg:grid-cols-[1.3fr_repeat(4,minmax(0,1fr))] lg:gap-x-8">
-    <div class="min-w-0">
+  <div class="grid grid-cols-2 gap-x-6 gap-y-10 sm:grid-cols-4 lg:grid-cols-[1.3fr_repeat(4,minmax(0,1fr))] lg:gap-x-8">
+    <div class="col-span-full min-w-0 lg:col-span-1">
       <a href={localize("/")} class="inline-flex items-center gap-2 text-sm font-semibold" aria-label={shared.home}><img src="/assets/favicon.svg" alt="" width="20" height="20" class="size-5" /><span>Pages CMS</span></a>
       <p class="mt-4 max-w-xs text-sm leading-relaxed text-muted-foreground">{shared.tagline}</p>
     </div>
@@ -25,25 +25,30 @@ const groups = [
       <ul class="mt-2 text-sm leading-relaxed sm:mt-4 sm:space-y-3 sm:text-xs text-muted-foreground">{group.links.map(([label, href]) => <li><a href={localize(href)} class="block py-2.5 transition-colors hover:text-foreground sm:inline sm:py-0">{label}</a></li>)}</ul>
     </nav>)}
   </div>
-  <div class="mt-12 flex flex-wrap items-center gap-x-6 gap-y-3 text-xs text-muted-foreground">
-    <p>© {year} Pages CMS</p>
-    <nav class="flex gap-5" aria-label={shared.legal}><a href="/privacy/" class="transition-colors hover:text-foreground">{shared.privacy}</a><a href="/terms/" class="transition-colors hover:text-foreground">{shared.terms}</a></nav>
-    <div class="ml-auto flex items-center gap-1">
-      <details data-language-picker class="relative">
-        <summary class="btn cursor-pointer list-none text-muted-foreground hover:text-foreground focus-visible:text-foreground [&::-webkit-details-marker]:hidden" data-variant="ghost" data-size="sm" aria-label={`${shared.language} · ${currentLanguage.name}`} title={shared.language}>
-          {currentLanguage.name}
+  <div class="mt-8 flex flex-col items-start gap-3 border-t pt-4 text-xs text-muted-foreground sm:mt-12 sm:flex-row sm:items-center sm:gap-x-6">
+    <div class="flex flex-wrap items-center gap-x-5 gap-y-2">
+      <p>© {year} Pages CMS</p>
+      <nav class="flex gap-5" aria-label={shared.legal}><a href="/privacy/" class="transition-colors hover:text-foreground">{shared.privacy}</a><a href="/terms/" class="transition-colors hover:text-foreground">{shared.terms}</a></nav>
+    </div>
+    <div class="order-first -ms-2 flex items-center gap-1 sm:order-last sm:ms-auto">
+      <div class="select not-data-[select-initialized]:hidden!" data-language-picker>
+        <button type="button" class="btn border-transparent bg-transparent text-xs font-normal text-muted-foreground hover:bg-accent hover:text-foreground dark:bg-transparent dark:hover:bg-accent" data-size="sm" data-variant="ghost" role="combobox" aria-label={shared.language} aria-haspopup="listbox" aria-expanded="false" aria-controls="footer-languages">
+          <Fragment set:html={hugeicon('globe', 'size-4')} />
+          <span>{currentLanguage.name}</span>
           <Fragment set:html={hugeicon('chevron-down', 'size-3.5')} />
-        </summary>
-        <nav aria-label={shared.language} class="absolute right-0 bottom-full z-50 mb-1 min-w-40 rounded-lg border bg-popover p-1 text-sm text-popover-foreground shadow-md">
-          {languages.map(language => (
-            <a href={localePath(language.code, base)} lang={language.code} hreflang={page ? language.code : undefined} aria-current={locale === language.code ? 'page' : undefined} data-language={language.code}
-              class="group flex items-center justify-between gap-3 rounded-md px-2 py-1.5 hover:bg-accent focus-visible:bg-accent">
-              {language.name}
-              <Fragment set:html={hugeicon('check', 'hidden size-4 group-aria-[current=page]:block')} />
-            </a>
-          ))}
+        </button>
+        <div data-popover data-side="top" data-align="start" aria-hidden="true" class="sm:start-auto! sm:end-0!">
+          <div role="listbox" id="footer-languages" aria-label={shared.language}>
+            {languages.map(language => <div role="option" id={`footer-language-${language.code}`} lang={language.code} data-value={language.code} aria-selected={language.code === locale}>{language.name}</div>)}
+          </div>
+        </div>
+        <input type="hidden" value={locale} />
+      </div>
+      <noscript>
+        <nav aria-label={shared.language} class="flex flex-wrap gap-2">
+          {languages.map(language => <a href={localePath(language.code, base)} lang={language.code} hreflang={page ? language.code : undefined} aria-current={locale === language.code ? 'page' : undefined}>{language.name}</a>)}
         </nav>
-      </details>
+      </noscript>
       <button type="button" data-footer-theme class="btn text-muted-foreground hover:text-foreground focus-visible:text-foreground" data-variant="ghost" data-size="icon-sm" aria-label={shared.dark} title={shared.theme} aria-pressed="false">
         <Fragment set:html={hugeicon('moon', 'size-4 dark:hidden')} />
         <Fragment set:html={hugeicon('sun', 'hidden size-4 dark:block')} />
@@ -53,20 +58,9 @@ const groups = [
 
 </footer>
 <script>
+  import 'basecoat-css/basecoat';
+  import 'basecoat-css/select';
   import '../scripts/site-language';
-  const picker = document.querySelector<HTMLDetailsElement>('[data-language-picker]')!;
-  document.addEventListener('pointerdown', event => {
-    if (event.target instanceof Node && !picker.contains(event.target)) picker.open = false;
-  });
-  picker.addEventListener('focusout', event => {
-    if (event.relatedTarget instanceof Node && !picker.contains(event.relatedTarget)) picker.open = false;
-  });
-  picker.addEventListener('keydown', event => {
-    if (event.key === 'Escape' && picker.open) {
-      picker.open = false;
-      picker.querySelector('summary')!.focus();
-    }
-  });
   const button = document.querySelector<HTMLButtonElement>('[data-footer-theme]');
   const root = document.documentElement;
 
