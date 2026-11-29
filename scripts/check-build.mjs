@@ -2,7 +2,8 @@ import assert from 'node:assert/strict';
 import { JSDOM } from 'jsdom';
 import { existsSync, readFileSync } from 'node:fs';
 import { docUrl } from '../src/lib/menu.js';
-import { languages, localePath, translatedPages } from '../src/lib/site-locales.js';import { readArtifact } from './sync-docs.mjs';
+import { languages, localePath, translatedPages } from '../src/lib/site-locales.js';
+import { readArtifact } from './sync-docs.mjs';
 const core = readArtifact(process.env.PAGESCMS_REFERENCE_DIR || '../pagescms/public/reference', { hosted: false });
 const hosted = readArtifact(process.env.PAGESCMS_HOSTED_REFERENCE_DIR || '../pagescms-hosted/public/reference', { hosted: true });
 const docCards = new Map();
@@ -152,5 +153,17 @@ for (const page of translatedPages) {
       assert.ok(html.includes(`href="${alternate}" lang="${code}" hreflang="${code}"`), path);
     }
     assert.ok(html.includes(`hreflang="x-default" href="${origin}${page}"`), path);
+  }
+}
+
+// Language switches on English-only pages serve the original content at the selected prefix.
+for (const base of [...paths].filter(path => ['/terms/', '/privacy/'].includes(path) || path.startsWith('/compare/'))) {
+  for (const { code } of languages.filter(language => language.code !== 'en')) {
+    const localized = localePath(code, base);
+    const html = readFileSync(`dist${localized}index.html`, 'utf8');
+    assert.ok(!paths.has(localized), localized);
+    assert.ok(html.includes(`rel="canonical" href="${origin}${base}"`), localized);
+    assert.ok(html.includes('<html lang="en">'), localized);
+    assert.ok(html.includes(`href="${localized}" lang="${code}" aria-current="page"`), localized);
   }
 }

@@ -7,6 +7,21 @@ document.querySelectorAll<HTMLAnchorElement>('a[data-language]').forEach(link =>
   });
 });
 
+// Fragments are only available in the browser. Keep the section and query
+// when the footer switches languages, including after an in-page navigation.
+function syncFooterLinks() {
+  const { base, language } = siteRoute(location.pathname);
+  document.querySelectorAll<HTMLAnchorElement>('footer a[data-language]').forEach(link => {
+    const code = link.dataset.language!;
+    link.href = localePath(code, base) + location.search + location.hash;
+    if (code === language.code) link.setAttribute('aria-current', 'page');
+    else link.removeAttribute('aria-current');
+  });
+}
+syncFooterLinks();
+window.addEventListener('hashchange', syncFooterLinks);
+window.addEventListener('pageshow', syncFooterLinks);
+
 const toast = document.querySelector<HTMLElement>('[data-suggestions]');
 if (toast) {
   const dismissedKey = 'pagescms-site-language-dismissed';
@@ -43,9 +58,11 @@ if (toast) {
 
 // A direct visit always honors the URL. When leaving an English-only page,
 // point shared navigation back to the visitor's explicit language choice.
-if (!siteRoute(location.pathname).page) {
+const route = siteRoute(location.pathname);
+if (!route.page) {
   let preferred: string | null = null;
   try { preferred = localStorage.getItem(storageKey); } catch {}
+  if (route.language.code !== 'en') preferred = route.language.code;
   if (preferred && preferred !== 'en' && languages.some(({ code }) => code === preferred)) {
     document.querySelectorAll<HTMLAnchorElement>('[data-site-nav] a[href], a[data-site-nav]').forEach(link => {
       const url = new URL(link.href);

@@ -3,12 +3,19 @@ import Homepage from '../../components/Homepage.astro';
 import HelpPage from '../../components/HelpPage.astro';
 import PricingPage from '../../components/PricingPage.astro';
 import { languages, translatedPages } from '../../lib/site-locales.js';
+import comparisons from '../../content/comparisons.json';
 
 export function getStaticPaths() {
+  const paths = [
+    ...translatedPages, '/terms/', '/privacy/', '/compare/', '/home-full-app/',
+    ...comparisons.map(({ slug }) => `/compare/${slug}/`),
+  ];
   return languages.filter(({ code }) => code !== 'en').flatMap(({ code }) =>
-    translatedPages.map(path => ({ params: { locale: code.toLowerCase(), page: path.split('/')[1] || undefined } }))
+    paths.map(path => ({ params: { locale: code.toLowerCase(), page: path.slice(1, -1) || undefined }, props: { path } }))
   );
 }
+const { path } = Astro.props;
+if (!translatedPages.includes(path)) return Astro.rewrite(path);
 const Page = Astro.params.page === 'pricing' ? PricingPage : Astro.params.page === 'help' ? HelpPage : Homepage;
 ---
 <Page />

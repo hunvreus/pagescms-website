@@ -1,7 +1,7 @@
 import { existsSync } from 'node:fs';
 import { copyFile, readdir, writeFile } from 'node:fs/promises';
 import { defineConfig } from 'astro/config';
-import { languages } from './src/lib/site-locales.js';
+import { languages, siteRoute } from './src/lib/site-locales.js';
 import sitemap from '@astrojs/sitemap';
 import pagesCmsDocs from './src/integrations/docs.mjs';
 
@@ -94,6 +94,8 @@ export default defineConfig({
     i18n: { defaultLocale: 'en', locales: Object.fromEntries(languages.map(({ code }) => [code.toLowerCase(), code])) },
     filter: (url) => {
       const path = new URL(url).pathname;
+      const { language, page } = siteRoute(path);
+      if (language.code !== 'en' && !page) return false;
       return !path.startsWith('/og/') && !['/404', '/404/', '/404.html', '/home-full-app/'].includes(path) && !Object.hasOwn(redirects, path);
     },
   }), {

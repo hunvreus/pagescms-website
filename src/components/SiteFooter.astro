@@ -2,9 +2,10 @@
 import { siteCopy } from '../lib/site-copy';
 import { appUrl } from '../lib/app-url.js';
 import { hugeicon } from '../lib/hugeicons.js';
-import { languages, localePath } from '../lib/site-locales.js';
+import { languages, localePath, siteRoute } from '../lib/site-locales.js';
 
-const { shared, localize, locale, page } = siteCopy(Astro.url.pathname);
+const { shared, localize, locale, page } = siteCopy(Astro.originPathname);
+const { base } = siteRoute(Astro.originPathname);
 const year = new Date().getFullYear();
 const groups = [
   { title: shared.start, links: [[shared.pricing, '/pricing/'], [shared.signup, appUrl], [shared.quick, '/docs/quick-start/'], [shared.selfHost, '/docs/self-hosting/']] },
@@ -13,7 +14,7 @@ const groups = [
   { title: shared.compare, links: [['Decap CMS', '/compare/decap/'], ['Sveltia CMS', '/compare/sveltia/'], ['TinaCMS', '/compare/tina/'], ['Sanity', '/compare/sanity/'], ['Contentful', '/compare/contentful/'], ['WordPress', '/compare/wordpress/'], [shared.comparisons, '/compare/']] },
 ];
 ---
-<footer data-site-nav class="mx-auto w-[calc(100%-2.5rem)] max-w-6xl border-t pb-8 pt-12 md:w-[calc(100%-6rem)]">
+<footer lang={locale} data-site-nav class="mx-auto w-[calc(100%-2.5rem)] max-w-6xl border-t pb-8 pt-12 md:w-[calc(100%-6rem)]">
   <div class="grid grid-cols-2 gap-x-6 gap-y-10 sm:grid-cols-3 lg:grid-cols-[1.3fr_repeat(5,minmax(0,1fr))] lg:gap-x-8">
     <div class="min-w-0">
       <a href={localize("/")} class="inline-flex items-center gap-2 text-sm font-semibold" aria-label={shared.home}><img src="/assets/favicon.svg" alt="" width="20" height="20" class="size-5" /><span>Pages CMS</span></a>
@@ -26,7 +27,7 @@ const groups = [
     <nav aria-labelledby="footer-language">
       <h2 id="footer-language" class="text-sm font-medium">{shared.language}</h2>
       <ul class="mt-2 text-sm leading-relaxed sm:mt-4 sm:space-y-3 sm:text-xs text-muted-foreground">
-        {languages.map(language => <li><a href={localePath(language.code, page ?? '/')} lang={language.code} hreflang={language.code} aria-current={page && locale === language.code ? 'page' : undefined} data-language={language.code} class="block py-2.5 hover:text-foreground aria-[current=page]:font-medium aria-[current=page]:text-foreground sm:inline sm:py-0">{language.name}</a></li>)}
+        {languages.map(language => <li><a href={localePath(language.code, base)} lang={language.code} hreflang={page ? language.code : undefined} aria-current={locale === language.code ? 'page' : undefined} data-language={language.code} class="block py-2.5 hover:text-foreground aria-[current=page]:font-medium aria-[current=page]:text-foreground sm:inline sm:py-0">{language.name}</a></li>)}
       </ul>
     </nav>
   </div>

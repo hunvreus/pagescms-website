@@ -19,7 +19,7 @@ export function siteRoute(pathname) {
   const prefix = path.split('/')[1];
   const language = languages.find(({ code }) => code.toLowerCase() === prefix) ?? languages[0];
   const base = language.code === 'en' ? path : path.slice(prefix.length + 1);
-  return { language, page: translatedPages.includes(base) ? base : undefined };
+  return { language, base, page: translatedPages.includes(base) ? base : undefined };
 }
 
 export function browserLocale(preferences) {
