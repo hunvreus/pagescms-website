@@ -5,7 +5,7 @@ import { hugeicon } from '../lib/hugeicons.js';
 import { languages, localePath, siteRoute } from '../lib/site-locales.js';
 
 const { shared, localize, locale, page } = siteCopy(Astro.originPathname);
-const { base } = siteRoute(Astro.originPathname);
+const { base, language: currentLanguage } = siteRoute(Astro.originPathname);
 const year = new Date().getFullYear();
 const groups = [
   { title: shared.start, links: [[shared.pricing, '/pricing/'], [shared.signup, appUrl], [shared.quick, '/docs/quick-start/'], [shared.selfHost, '/docs/self-hosting/']] },
@@ -30,8 +30,9 @@ const groups = [
     <nav class="flex gap-5" aria-label={shared.legal}><a href="/privacy/" class="transition-colors hover:text-foreground">{shared.privacy}</a><a href="/terms/" class="transition-colors hover:text-foreground">{shared.terms}</a></nav>
     <div class="ml-auto flex items-center gap-1">
       <details data-language-picker class="relative">
-        <summary class="btn cursor-pointer list-none [&::-webkit-details-marker]:hidden" data-variant="ghost" data-size="icon-sm" aria-label={shared.language} title={shared.language}>
-          <Fragment set:html={hugeicon('globe', 'size-4')} />
+        <summary class="btn cursor-pointer list-none text-muted-foreground hover:text-foreground focus-visible:text-foreground [&::-webkit-details-marker]:hidden" data-variant="ghost" data-size="sm" aria-label={`${shared.language} · ${currentLanguage.name}`} title={shared.language}>
+          {currentLanguage.name}
+          <Fragment set:html={hugeicon('chevron-down', 'size-3.5')} />
         </summary>
         <nav aria-label={shared.language} class="absolute right-0 bottom-full z-50 mb-1 min-w-40 rounded-lg border bg-popover p-1 text-sm text-popover-foreground shadow-md">
           {languages.map(language => (
@@ -43,7 +44,7 @@ const groups = [
           ))}
         </nav>
       </details>
-      <button type="button" data-footer-theme class="btn" data-variant="ghost" data-size="icon-sm" aria-label={shared.dark} title={shared.theme} aria-pressed="false">
+      <button type="button" data-footer-theme class="btn text-muted-foreground hover:text-foreground focus-visible:text-foreground" data-variant="ghost" data-size="icon-sm" aria-label={shared.dark} title={shared.theme} aria-pressed="false">
         <Fragment set:html={hugeicon('moon', 'size-4 dark:hidden')} />
         <Fragment set:html={hugeicon('sun', 'hidden size-4 dark:block')} />
       </button>

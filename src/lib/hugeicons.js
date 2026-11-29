@@ -25,7 +25,6 @@ import DemoLayoutDashboardIcon from '@hugeicons/core-free-icons/LayoutDashboardI
 import Play from '@hugeicons/core-free-icons/PlayIcon';
 import Search from '@hugeicons/core-free-icons/Search01Icon';
 import ArrowUpRight from '@hugeicons/core-free-icons/ArrowUpRight01Icon';
-import Globe from '@hugeicons/core-free-icons/Globe02Icon';
 import Moon from '@hugeicons/core-free-icons/Moon02Icon';
 import Sun from '@hugeicons/core-free-icons/Sun03Icon';
 import ArrowLeft from '@hugeicons/core-free-icons/ArrowLeft02Icon';
@@ -66,7 +65,7 @@ const icons = {
   'code': DemoCodeIcon,
   'billing': DemoCreditCardIcon,
 
-  play: Play, search: Search, 'arrow-up-right': ArrowUpRight, moon: Moon, sun: Sun, globe: Globe,
+  play: Play, search: Search, 'arrow-up-right': ArrowUpRight, moon: Moon, sun: Sun,
   'arrow-left': ArrowLeft, 'arrow-right': ArrowRight, check: Check, copy: Copy,
   'panel-left': PanelLeft, 'chevron-down': ChevronDown, 'loader-circle': Loader,
   info: Info, star: Star, menu: Menu, close: Close,
