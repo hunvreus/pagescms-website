@@ -1,0 +1,40 @@
+---
+import { hugeicon } from '../lib/hugeicons.js';
+import { appUrl } from '../lib/app-url.js';
+import { siteCopy } from '../lib/site-copy';
+import { setupPrompt } from '../lib/setup-prompt.js';
+
+const { locale, home, shared } = siteCopy(Astro.url.pathname);
+const prompt = locale === 'en' ? setupPrompt : home.prompt;
+---
+<form action="/docs/quick-start/#set-up-with-a-coding-agent" data-setup-actions data-copied={home.copied}>
+  <div class="flex flex-wrap justify-center gap-2">
+    <a href={appUrl} class="btn" data-size="lg">{shared.signupFree}<Fragment set:html={hugeicon('arrow-right')} /></a>
+    <button type="submit" class="btn" data-size="lg" data-variant="outline"><Fragment set:html={hugeicon('copy')} />{home.copyPrompt}</button>
+  </div>
+  <p role="status" class="mt-2 text-sm text-muted-foreground empty:hidden"></p>
+  <label hidden class="mx-auto mt-3 block max-w-xl text-left text-sm" data-manual-copy>
+    {home.copyManually}
+    <textarea readonly rows="5" class="textarea mt-2 w-full">{prompt}</textarea>
+  </label>
+</form>
+<script>
+  document.querySelectorAll<HTMLFormElement>('form[data-setup-actions]').forEach(form => {
+    const manual = form.querySelector<HTMLLabelElement>('[data-manual-copy]')!;
+    const prompt = manual.querySelector('textarea')!;
+    const status = form.querySelector<HTMLElement>('[role="status"]')!;
+    form.addEventListener('submit', async event => {
+      event.preventDefault();
+      try {
+        await navigator.clipboard.writeText(prompt.value);
+        manual.hidden = true;
+        status.textContent = form.dataset.copied!;
+      } catch {
+        status.textContent = '';
+        manual.hidden = false;
+        prompt.focus();
+        prompt.select();
+      }
+    });
+  });
+</script>

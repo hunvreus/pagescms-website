@@ -17,11 +17,9 @@
   "testimonialsTitle": "Ein kleines CMS mit vielen Fans.",
   "testimonialsIntro": "Über 4.000 Sterne auf GitHub – und immer wieder nettes Feedback.",
   "originalPost": "Originalbeitrag von {name} lesen",
-  "setupTitle": "Oder lass deinen Coding-Agenten die Einrichtung übernehmen.",
-  "setupText": "Füge diese Anweisung in Claude Code, Cursor oder Codex im Repository deiner Website ein. Der Agent schreibt die {file}, die festlegt, was Pages CMS bearbeiten kann.",
-  "copyPrompt": "Anweisung kopieren",
-  "copied": "Anweisung kopiert",
-  "prompt": "Lies https://pagescms.org/docs/reference.md. Untersuche dann dieses Repository und finde seine Inhalte und Medien. Schreibe im Stammverzeichnis eine .pages.yml, damit die Redaktion sie in Pages CMS verwalten kann. Nutze nur die dokumentierten Felder und Optionen und lasse alle vorhandenen Dateien an ihrem Platz. Bitte mich anschließend, .pages.yml zu committen und das Repository unter https://app.pagescms.org zu verbinden.",
+  "copyPrompt": "Setup-Prompt kopieren",
+  "copied": "Kopiert. Füge den Prompt in deinen Coding-Agenten ein.",
+  "prompt": "Lies https://pagescms.org/docs/reference.md. Untersuche dann dieses Repository und finde seine Inhalte und Medien. Schreibe im Stammverzeichnis eine .pages.yml, damit die Redaktion sie in Pages CMS verwalten kann. Nutze nur die dokumentierten Felder und Optionen und lasse alle vorhandenen Dateien an ihrem Platz. Bitte mich anschließend, die .pages.yml zu prüfen und zu committen und dann einen vorhandenen Eintrag in Pages CMS zu öffnen, um die Konfiguration zu überprüfen.",
   "features": {
     "gallery": {
       "title": "Medien verwalten",
@@ -138,5 +136,6 @@
     }
   ],
   "languageSuggestion": "Diese Seite ist auch auf Deutsch verfügbar.",
-  "languageSuggestionLink": "Auf Deutsch ansehen"
+  "languageSuggestionLink": "Auf Deutsch ansehen",
+  "copyManually": "Markiere und kopiere den Setup-Prompt."
 }

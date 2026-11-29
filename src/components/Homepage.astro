@@ -1,11 +1,9 @@
 ---
+import SignupActions from './SignupActions.astro';
 import { siteCopy } from '../lib/site-copy';
-import { appUrl } from '../lib/app-url.js';
-import { hugeicon } from '../lib/hugeicons.js';
 import MarketingMetadata from './MarketingMetadata.astro';
 import { organization, website, softwareApplication, faqPage } from '../lib/structured-data.js';
 import FAQ from './FAQ.astro';
-import SetupPrompt from './SetupPrompt.astro';
 import SiteHeader from './SiteHeader.astro';
 import AcmeAppDemo from './AcmeAppDemo.astro';
 import CommunityLogos from './CommunityLogos.astro';
@@ -15,8 +13,7 @@ import ClosingCTA from './ClosingCTA.astro';
 import LanguageSuggestion from './LanguageSuggestion.astro';
 import SiteFooter from './SiteFooter.astro';
 
-const { home, shared, locale, pricing, localize } = siteCopy(Astro.url.pathname);
-const ArrowRight = hugeicon('arrow-right');
+const { home, locale, pricing, localize } = siteCopy(Astro.url.pathname);
 interface Props { fullApp?: boolean }
 const { fullApp = false } = Astro.props;
 // Facts AI answers repeat about us. Keep in sync with /pricing/ and MARKETING.md.
@@ -48,17 +45,13 @@ const faqs = home.faqs;
         <div class="min-w-0">
         <h1 class="mx-auto max-w-3xl text-4xl font-medium leading-[1.1] tracking-tight sm:text-5xl">{home.heading}</h1>
         <p class="mx-auto mt-6 max-w-xl text-base leading-relaxed text-muted-foreground">{home.intro}</p>
-        <div class="mt-6 flex flex-wrap justify-center gap-2">
-          <a href={appUrl} class="btn" data-size="lg">{shared.signupFree}<Fragment set:html={ArrowRight} /></a>
-          <a href="/docs/" class="btn" data-size="lg" data-variant="outline">{shared.readDocs}</a>
-        </div>
+        <div class="mt-6"><SignupActions /></div>
         </div>
         <AcmeAppDemo />
       </section>
       <CommunityLogos />
       <RepositoryFeature />
       <SocialProof />
-      <SetupPrompt />
       <section class="mx-auto mt-20 max-w-3xl sm:mt-32" aria-labelledby="homepage-questions"><h2 id="homepage-questions" class="mb-10 text-center text-3xl font-medium leading-tight tracking-tight sm:text-4xl">{home.questions}</h2><FAQ items={faqs} label={home.faqLabel} /></section>
       <ClosingCTA />
     </main>

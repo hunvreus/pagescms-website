@@ -17,11 +17,9 @@
   "testimonialsTitle": "小さな CMS に届いた、たくさんの声。",
   "testimonialsIntro": "GitHub で4,000以上のスターを獲得。利用者からの声も届いています。",
   "originalPost": "{name} の元の投稿を読む",
-  "setupTitle": "コーディングエージェントに設定を任せることもできます。",
-  "setupText": "サイトのリポジトリで Claude Code、Cursor または Codex に以下を貼り付けると、Pages CMS の編集対象を定義する {file} が作成されます。",
-  "copyPrompt": "プロンプトをコピー",
-  "copied": "コピーしました",
-  "prompt": "https://pagescms.org/docs/reference.md を読んでください。このリポジトリ内のコンテンツとメディアの場所を調べ、編集者が Pages CMS で管理できるよう、ルートに .pages.yml を作成してください。記載されているフィールドとオプションだけを使い、既存のファイルは移動しないでください。完了したら .pages.yml をコミットし、https://app.pagescms.org でリポジトリを接続するよう案内してください。",
+  "copyPrompt": "設定プロンプトをコピー",
+  "copied": "コピーしました。コーディングエージェントに貼り付けてください。",
+  "prompt": "https://pagescms.org/docs/reference.md を読んでください。このリポジトリ内のコンテンツとメディアの場所を調べ、編集者が Pages CMS で管理できるよう、ルートに .pages.yml を作成してください。記載されているフィールドとオプションだけを使い、既存のファイルは移動しないでください。完了したら、.pages.yml を確認してコミットし、Pages CMS で既存のエントリーを開いて設定を確認するよう案内してください。",
   "features": {
     "gallery": {
       "title": "メディア管理",
@@ -138,5 +136,6 @@
     }
   ],
   "languageSuggestion": "このページは日本語でもご覧いただけます。",
-  "languageSuggestionLink": "日本語で見る"
+  "languageSuggestionLink": "日本語で見る",
+  "copyManually": "設定プロンプトを選択してコピーしてください。"
 }

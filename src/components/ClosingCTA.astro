@@ -1,17 +1,12 @@
 ---
+import SignupActions from './SignupActions.astro';
 import { siteCopy } from '../lib/site-copy';
-import { appUrl } from '../lib/app-url.js';
-import { hugeicon } from '../lib/hugeicons.js';
 
 const { shared } = siteCopy(Astro.url.pathname);
-const ArrowRight = hugeicon('arrow-right');
 interface Props { title?: string }
 const { title } = Astro.props;
 ---
 <section class="mb-12 py-8 text-center sm:mb-24 sm:py-24" aria-labelledby="get-started-heading">
   <h2 id="get-started-heading" class="mx-auto max-w-3xl text-3xl font-medium leading-tight tracking-tight sm:text-4xl">{title ? title : <>{shared.ctaFirst}<br class="hidden sm:block" />{' '}{shared.ctaLast}</>}</h2>
-  <div class="mt-10 flex flex-wrap justify-center gap-2">
-    <a href={appUrl} class="btn" data-size="lg">{shared.signupFree}<Fragment set:html={ArrowRight} /></a>
-    <a href="/docs/" class="btn" data-size="lg" data-variant="outline">{shared.readDocs}</a>
-  </div>
+  <div class="mt-10"><SignupActions /></div>
 </section>

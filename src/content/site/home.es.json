@@ -17,11 +17,9 @@
   "testimonialsTitle": "Un pequeño CMS con muchos seguidores.",
   "testimonialsIntro": "Más de 4000 estrellas en GitHub, y siguen llegando comentarios.",
   "originalPost": "Leer la publicación original de {name}",
-  "setupTitle": "También puedes pedirle a tu agente de programación que lo configure.",
-  "setupText": "En el repositorio de tu sitio, pega esta instrucción en Claude Code, Cursor o Codex. Creará el archivo {file} que indica a Pages CMS qué se puede editar.",
-  "copyPrompt": "Copiar instrucción",
-  "copied": "Instrucción copiada",
-  "prompt": "Lee https://pagescms.org/docs/reference.md. Revisa este repositorio, localiza los contenidos y archivos multimedia y crea un archivo .pages.yml en la raíz para que el equipo pueda gestionarlos en Pages CMS. Utiliza solo los campos y opciones documentados y deja los archivos existentes donde están. Al terminar, pídeme que haga un commit de .pages.yml y abra https://app.pagescms.org para conectar el repositorio.",
+  "copyPrompt": "Copiar prompt de configuración",
+  "copied": "Copiado. Pégalo en tu agente de programación.",
+  "prompt": "Lee https://pagescms.org/docs/reference.md. Revisa este repositorio, localiza los contenidos y archivos multimedia y crea un archivo .pages.yml en la raíz para que el equipo pueda gestionarlos en Pages CMS. Utiliza solo los campos y opciones documentados y deja los archivos existentes donde están. Al terminar, pídeme que revise .pages.yml, haga un commit y abra una entrada existente en Pages CMS para comprobar la configuración.",
   "features": {
     "gallery": {
       "title": "Gestión multimedia",
@@ -138,5 +136,6 @@
     }
   ],
   "languageSuggestion": "Esta página también está disponible en español.",
-  "languageSuggestionLink": "Ver en español"
+  "languageSuggestionLink": "Ver en español",
+  "copyManually": "Selecciona y copia el prompt de configuración."
 }

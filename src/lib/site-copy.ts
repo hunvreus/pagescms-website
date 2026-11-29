@@ -4,7 +4,7 @@ import type home from '../content/site/home.json';
 import type pricing from '../content/site/pricing.json';
 import type help from '../content/site/help.json';
 
-type Catalogs = { shared: typeof shared; home: typeof home; pricing: typeof pricing; help: typeof help };
+type Catalogs = { shared: typeof shared; home: typeof home & { prompt?: string }; pricing: typeof pricing; help: typeof help };
 const catalogs = import.meta.glob('../content/site/*.json', { eager: true, import: 'default' });
 
 export function siteCopy(pathname: string) {

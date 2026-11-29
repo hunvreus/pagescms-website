@@ -22,7 +22,13 @@ for (const { code } of languages) {
   test('marketing copy and placeholders for ' + code, () => {
     for (const section of ['home', 'pricing', 'help', 'shared']) {
       const read = suffix => JSON.parse(readFileSync(new URL('../src/content/site/' + section + suffix + '.json', import.meta.url)));
-      checkCopy(read(''), read(code === 'en' ? '' : '.' + code), code + '.' + section);
+      const original = read('');
+      const translated = read(code === 'en' ? '' : '.' + code);
+      if (section === 'home' && code !== 'en') {
+        assert.ok(translated.prompt.includes('https://pagescms.org/docs/reference.md'), code);
+        delete translated.prompt;
+      }
+      checkCopy(original, translated, code + '.' + section);
     }
   });
 }

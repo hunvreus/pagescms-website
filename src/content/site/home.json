@@ -17,11 +17,8 @@
   "testimonialsTitle": "A little CMS. A lot of love.",
   "testimonialsIntro": "Over 4,000 stars on GitHub, and the kind words keep coming.",
   "originalPost": "Read {name}’s original post",
-  "setupTitle": "Or let your coding agent set it up.",
-  "setupText": "Paste this into Claude Code, Cursor or Codex in your site’s repository. It writes the {file} that tells Pages CMS what to edit.",
-  "copyPrompt": "Copy prompt",
-  "copied": "Prompt copied",
-  "prompt": "Read https://pagescms.org/docs/reference.md. Then inspect this repository, find where its content and media live, and write a .pages.yml at the root so editors can manage them in Pages CMS. Use only the fields and options documented there and keep existing files where they are. When you are done, tell me to commit .pages.yml and open https://app.pagescms.org to connect this repository.",
+  "copyPrompt": "Copy setup prompt",
+  "copied": "Copied. Paste it into your coding agent.",
   "features": {
     "gallery": {
       "title": "Media management",
@@ -138,5 +135,6 @@
     }
   ],
   "languageSuggestion": "This page is also available in English.",
-  "languageSuggestionLink": "View in English"
+  "languageSuggestionLink": "View in English",
+  "copyManually": "Select and copy the setup prompt."
 }

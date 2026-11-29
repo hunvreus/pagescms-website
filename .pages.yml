@@ -84,7 +84,6 @@ content:
       - { name: ctaFirst, type: string }
       - { name: ctaLast, type: string }
       - { name: signupFree, type: string }
-      - { name: readDocs, type: string }
       - { name: soon, type: string }
 
   - name: home
@@ -113,11 +112,10 @@ content:
       - { name: testimonialsTitle, type: string }
       - { name: testimonialsIntro, type: string }
       - { name: originalPost, type: string }
-      - { name: setupTitle, type: string }
-      - { name: setupText, type: text }
       - { name: copyPrompt, type: string }
       - { name: copied, type: string }
-      - { name: prompt, type: text }
+      - { name: copyManually, type: string }
+      - { name: prompt, label: Translated setup prompt (English comes from the OSS quick start), type: text }
       - name: features
         type: object
         fields:

@@ -17,11 +17,9 @@
   "testimonialsTitle": "Un petit CMS très apprécié.",
   "testimonialsIntro": "Plus de 4 000 étoiles sur GitHub, et les témoignages continuent d’arriver.",
   "originalPost": "Lire la publication originale de {name}",
-  "setupTitle": "Ou confiez la configuration à votre agent de développement.",
-  "setupText": "Dans le dépôt de votre site, collez cette consigne dans Claude Code, Cursor ou Codex. L’agent crée le fichier {file} qui indique à Pages CMS quoi modifier.",
-  "copyPrompt": "Copier la consigne",
-  "copied": "Consigne copiée",
-  "prompt": "Lis https://pagescms.org/docs/reference.md. Examine ensuite ce dépôt, repère les contenus et les médias, puis crée à la racine un fichier .pages.yml pour que l’équipe puisse les gérer dans Pages CMS. Utilise uniquement les champs et options documentés et laisse les fichiers existants à leur emplacement. Une fois terminé, invite-moi à créer un commit avec .pages.yml et à ouvrir https://app.pagescms.org pour connecter ce dépôt.",
+  "copyPrompt": "Copier la consigne de configuration",
+  "copied": "Consigne copiée. Collez-la dans votre agent de développement.",
+  "prompt": "Lis https://pagescms.org/docs/reference.md. Examine ensuite ce dépôt, repère les contenus et les médias, puis crée à la racine un fichier .pages.yml pour que l’équipe puisse les gérer dans Pages CMS. Utilise uniquement les champs et options documentés et laisse les fichiers existants à leur emplacement. Une fois terminé, invite-moi à vérifier .pages.yml, à créer un commit, puis à ouvrir une entrée existante dans Pages CMS pour vérifier la configuration.",
   "features": {
     "gallery": {
       "title": "Gestion des médias",
@@ -138,5 +136,6 @@
     }
   ],
   "languageSuggestion": "Cette page est aussi disponible en français.",
-  "languageSuggestionLink": "Voir en français"
+  "languageSuggestionLink": "Voir en français",
+  "copyManually": "Sélectionnez et copiez la consigne de configuration."
 }

@@ -17,11 +17,9 @@
   "testimonialsTitle": "小小的 CMS，收获了许多喜爱。",
   "testimonialsIntro": "GitHub 星标已超过 4,000 个，用户的好评还在陆续到来。",
   "originalPost": "阅读 {name} 的原帖",
-  "setupTitle": "也可以交给编程助手来配置。",
-  "setupText": "在网站仓库中，将以下提示词粘贴到 Claude Code、Cursor 或 Codex。它会编写 {file}，告诉 Pages CMS 哪些内容可编辑。",
-  "copyPrompt": "复制提示词",
-  "copied": "提示词已复制",
-  "prompt": "请阅读 https://pagescms.org/docs/reference.md。检查此仓库，找到内容和媒体的存放位置，并在根目录编写 .pages.yml，让编辑人员能在 Pages CMS 中管理它们。只使用文档中列出的字段和选项，保留现有文件的位置。完成后，请提醒我提交 .pages.yml 并打开 https://app.pagescms.org 连接此仓库。",
+  "copyPrompt": "复制配置提示词",
+  "copied": "已复制。请粘贴到你的编程助手中。",
+  "prompt": "请阅读 https://pagescms.org/docs/reference.md。检查此仓库，找到内容和媒体的存放位置，并在根目录编写 .pages.yml，让编辑人员能在 Pages CMS 中管理它们。只使用文档中列出的字段和选项，保留现有文件的位置。完成后，请提醒我检查并提交 .pages.yml，再到 Pages CMS 中打开一篇已有条目，确认配置正确。",
   "features": {
     "gallery": {
       "title": "媒体管理",
@@ -138,5 +136,6 @@
     }
   ],
   "languageSuggestion": "此页面也有简体中文版。",
-  "languageSuggestionLink": "查看简体中文版"
+  "languageSuggestionLink": "查看简体中文版",
+  "copyManually": "请选择并复制配置提示词。"
 }
