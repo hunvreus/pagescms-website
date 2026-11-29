@@ -50,7 +50,7 @@ export function showLanguageToast(code, suggestion, onAccept, onDismiss) {
       onClick: onAccept,
     }, suggestion.link),
     createElement('button', {
-      type: 'button', className: buttonClass, 'data-size': 'sm', 'data-variant': 'ghost',
+      type: 'button', className: buttonClass, 'data-size': 'sm', 'data-variant': 'outline',
       onClick: () => {
         onDismiss();
         dismissLanguageToast();
