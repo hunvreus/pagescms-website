@@ -1,9 +1,10 @@
 {
-  "name": "pagescms-website",
+  "name": "website",
   "account_id": "019a8d102aaba977c4a62ede7d8c6a7a",
   "compatibility_date": "2026-10-07",
   "workers_dev": true,
   "preview_urls": false,
+  "routes": [{ "pattern": "pagescms.org", "custom_domain": true }],
   "assets": {
     "directory": "./dist",
     "not_found_handling": "404-page"
