@@ -28,8 +28,11 @@
     "lunr": "2.3.9",
     "markdown-it": "15.0.3",
     "pofile": "1.1.4",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
     "reallysimpledocs": "1.4.3",
     "satori": "^0.63.2",
+    "sonner": "2.0.8",
     "tailwindcss": "^4.3.4"
   },
   "devDependencies": {

@@ -18,7 +18,7 @@
   "testimonialsIntro": "Más de 4000 estrellas en GitHub, y siguen llegando comentarios.",
   "originalPost": "Leer la publicación original de {name}",
   "copyPrompt": "Copiar prompt de configuración",
-  "copied": "Copiado. Pégalo en tu agente de programación.",
+  "copied": "Prompt de configuración copiado",
   "prompt": "Lee https://pagescms.org/docs/reference.md. Revisa este repositorio, localiza los contenidos y archivos multimedia y crea un archivo .pages.yml en la raíz para que el equipo pueda gestionarlos en Pages CMS. Utiliza solo los campos y opciones documentados y deja los archivos existentes donde están. Al terminar, pídeme que revise .pages.yml, haga un commit y abra una entrada existente en Pages CMS para comprobar la configuración.",
   "features": {
     "gallery": {

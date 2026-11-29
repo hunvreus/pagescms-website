@@ -18,7 +18,7 @@
   "testimonialsIntro": "Über 4.000 Sterne auf GitHub – und immer wieder nettes Feedback.",
   "originalPost": "Originalbeitrag von {name} lesen",
   "copyPrompt": "Setup-Prompt kopieren",
-  "copied": "Kopiert. Füge den Prompt in deinen Coding-Agenten ein.",
+  "copied": "Setup-Prompt kopiert",
   "prompt": "Lies https://pagescms.org/docs/reference.md. Untersuche dann dieses Repository und finde seine Inhalte und Medien. Schreibe im Stammverzeichnis eine .pages.yml, damit die Redaktion sie in Pages CMS verwalten kann. Nutze nur die dokumentierten Felder und Optionen und lasse alle vorhandenen Dateien an ihrem Platz. Bitte mich anschließend, die .pages.yml zu prüfen und zu committen und dann einen vorhandenen Eintrag in Pages CMS zu öffnen, um die Konfiguration zu überprüfen.",
   "features": {
     "gallery": {

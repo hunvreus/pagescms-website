@@ -18,7 +18,7 @@
   "testimonialsIntro": "Over 4,000 stars on GitHub, and the kind words keep coming.",
   "originalPost": "Read {name}’s original post",
   "copyPrompt": "Copy setup prompt",
-  "copied": "Copied. Paste it into your coding agent.",
+  "copied": "Setup prompt copied",
   "features": {
     "gallery": {
       "title": "Media management",

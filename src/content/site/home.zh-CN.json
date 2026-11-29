@@ -18,7 +18,7 @@
   "testimonialsIntro": "GitHub 星标已超过 4,000 个，用户的好评还在陆续到来。",
   "originalPost": "阅读 {name} 的原帖",
   "copyPrompt": "复制配置提示词",
-  "copied": "已复制。请粘贴到你的编程助手中。",
+  "copied": "已复制配置提示词",
   "prompt": "请阅读 https://pagescms.org/docs/reference.md。检查此仓库，找到内容和媒体的存放位置，并在根目录编写 .pages.yml，让编辑人员能在 Pages CMS 中管理它们。只使用文档中列出的字段和选项，保留现有文件的位置。完成后，请提醒我检查并提交 .pages.yml，再到 Pages CMS 中打开一篇已有条目，确认配置正确。",
   "features": {
     "gallery": {

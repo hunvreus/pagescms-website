@@ -18,7 +18,7 @@
   "testimonialsIntro": "Plus de 4 000 étoiles sur GitHub, et les témoignages continuent d’arriver.",
   "originalPost": "Lire la publication originale de {name}",
   "copyPrompt": "Copier la consigne de configuration",
-  "copied": "Consigne copiée. Collez-la dans votre agent de développement.",
+  "copied": "Consigne de configuration copiée",
   "prompt": "Lis https://pagescms.org/docs/reference.md. Examine ensuite ce dépôt, repère les contenus et les médias, puis crée à la racine un fichier .pages.yml pour que l’équipe puisse les gérer dans Pages CMS. Utilise uniquement les champs et options documentés et laisse les fichiers existants à leur emplacement. Une fois terminé, invite-moi à vérifier .pages.yml, à créer un commit, puis à ouvrir une entrée existante dans Pages CMS pour vérifier la configuration.",
   "features": {
     "gallery": {

@@ -18,7 +18,7 @@
   "testimonialsIntro": "GitHub で4,000以上のスターを獲得。利用者からの声も届いています。",
   "originalPost": "{name} の元の投稿を読む",
   "copyPrompt": "設定プロンプトをコピー",
-  "copied": "コピーしました。コーディングエージェントに貼り付けてください。",
+  "copied": "設定プロンプトをコピーしました",
   "prompt": "https://pagescms.org/docs/reference.md を読んでください。このリポジトリ内のコンテンツとメディアの場所を調べ、編集者が Pages CMS で管理できるよう、ルートに .pages.yml を作成してください。記載されているフィールドとオプションだけを使い、既存のファイルは移動しないでください。完了したら、.pages.yml を確認してコミットし、Pages CMS で既存のエントリーを開いて設定を確認するよう案内してください。",
   "features": {
     "gallery": {
