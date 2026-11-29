@@ -62,4 +62,7 @@ Tests cover artifact validation, source ownership, navigation merging, page meta
 
 The beta site builds to static files in `dist/` and deploys to the `staging-website` Worker in the Pages CMS account. Build both reference artifacts first, then run `npm run build:staging`, `npm run check:build`, and `npx wrangler@4 deploy --config wrangler.jsonc`. The staging build sets `PUBLIC_APP_URL` to `https://staging-app.pages-cms.workers.dev`; the default build uses `https://app.pagescms.org`. No application secrets are required for the website build. CI needs access to matching core and hosted reference artifacts using the paths described above.
 
+The production website uses `wrangler.production.jsonc` in the Pages CMS account. Run `npm run build` with the production app URL, verify with `npm run check:build`, then deploy with `npx wrangler@4 deploy --config wrangler.production.jsonc`. The preview is available at `https://pagescms-website.pages-cms.workers.dev`. Attach the apex custom domain during the domain handoff.
+
+
 Coordinate publication with the hosted feature rollout. Verify the production project Billing screen before advertising a specific Pro price, and have the service owner review the updated privacy and terms pages. Preserve the previous static deployment for rollback.
