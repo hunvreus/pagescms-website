@@ -6,6 +6,7 @@ import { languages, localePath, siteRoute } from '../lib/site-locales.js';
 
 const { shared, localize, locale, page } = siteCopy(Astro.originPathname);
 const { base, language: currentLanguage } = siteRoute(Astro.originPathname);
+const footerButton = 'btn text-muted-foreground hover:text-foreground focus-visible:text-foreground';
 const year = new Date().getFullYear();
 const groups = [
   { title: shared.start, links: [[shared.pricing, '/pricing/'], [shared.signup, appUrl], [shared.quick, '/docs/quick-start/'], [shared.selfHost, '/docs/self-hosting/']] },
@@ -31,25 +32,29 @@ const groups = [
       <nav class="flex gap-5" aria-label={shared.legal}><a href="/privacy/" class="transition-colors hover:text-foreground">{shared.privacy}</a><a href="/terms/" class="transition-colors hover:text-foreground">{shared.terms}</a></nav>
     </div>
     <div class="order-first -ms-2 flex items-center gap-1 sm:order-last sm:ms-auto">
-      <div class="select not-data-[select-initialized]:hidden!" data-language-picker>
-        <button type="button" class="btn border-transparent bg-transparent text-xs font-normal text-muted-foreground hover:bg-accent hover:text-foreground dark:bg-transparent dark:hover:bg-accent" data-size="sm" data-variant="ghost" role="combobox" aria-label={shared.language} aria-haspopup="listbox" aria-expanded="false" aria-controls="footer-languages">
+      <div class="dropdown-menu not-data-[dropdown-menu-initialized]:hidden!" data-language-picker>
+        <button type="button" class:list={[footerButton, "text-xs font-normal"]} data-size="sm" data-variant="ghost" aria-label={`${shared.language} · ${currentLanguage.name}`} aria-haspopup="menu" aria-expanded="false" aria-controls="footer-languages">
           <Fragment set:html={hugeicon('globe', 'size-4')} />
-          <span>{currentLanguage.name}</span>
+          {currentLanguage.name}
           <Fragment set:html={hugeicon('chevron-down', 'size-3.5')} />
         </button>
-        <div data-popover data-side="top" data-align="start" aria-hidden="true" class="sm:start-auto! sm:end-0!">
-          <div role="listbox" id="footer-languages" aria-label={shared.language}>
-            {languages.map(language => <div role="option" id={`footer-language-${language.code}`} lang={language.code} data-value={language.code} aria-selected={language.code === locale}>{language.name}</div>)}
+        <div data-popover data-side="top" data-align="start" aria-hidden="true" class="min-w-40 sm:start-auto! sm:end-0!">
+          <div role="menu" id="footer-languages" aria-label={shared.language}>
+            {languages.map(language => (
+              <a href={localePath(language.code, base)} lang={language.code} hreflang={page ? language.code : undefined} aria-current={locale === language.code ? 'page' : undefined} id={`footer-language-${language.code}`} data-language={language.code} role="menuitem" tabindex="-1" class="justify-between">
+                {language.name}
+                {locale === language.code && <Fragment set:html={hugeicon('check', 'size-4')} />}
+              </a>
+            ))}
           </div>
         </div>
-        <input type="hidden" value={locale} />
       </div>
       <noscript>
         <nav aria-label={shared.language} class="flex flex-wrap gap-2">
           {languages.map(language => <a href={localePath(language.code, base)} lang={language.code} hreflang={page ? language.code : undefined} aria-current={locale === language.code ? 'page' : undefined}>{language.name}</a>)}
         </nav>
       </noscript>
-      <button type="button" data-footer-theme class="btn text-muted-foreground hover:text-foreground focus-visible:text-foreground" data-variant="ghost" data-size="icon-sm" aria-label={shared.dark} title={shared.theme} aria-pressed="false">
+      <button type="button" data-footer-theme class={footerButton} data-variant="ghost" data-size="icon-sm" aria-label={shared.dark} title={shared.theme} aria-pressed="false">
         <Fragment set:html={hugeicon('moon', 'size-4 dark:hidden')} />
         <Fragment set:html={hugeicon('sun', 'hidden size-4 dark:block')} />
       </button>
@@ -59,7 +64,7 @@ const groups = [
 </footer>
 <script>
   import 'basecoat-css/basecoat';
-  import 'basecoat-css/select';
+  import 'basecoat-css/dropdown-menu';
   import '../scripts/site-language';
   const button = document.querySelector<HTMLButtonElement>('[data-footer-theme]');
   const root = document.documentElement;

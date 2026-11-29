@@ -2,7 +2,6 @@
 import { languages, localePath } from '../lib/site-locales.js';
 import { siteCopy } from '../lib/site-copy';
 import uiLabels from '../content/demo-ui.generated.json';
-import { hugeicon } from '../lib/hugeicons.js';
 
 const suggestions = Object.fromEntries(languages.filter(({ code }) => code !== 'en').map(({ code }) => {
   const href = localePath(code, '/');
@@ -10,10 +9,4 @@ const suggestions = Object.fromEntries(languages.filter(({ code }) => code !== '
   return [code, { message: home.languageSuggestion, link: home.languageSuggestionLink, close: uiLabels[code as keyof typeof uiLabels].Close, href }];
 }));
 ---
-<aside hidden data-suggestions={JSON.stringify(suggestions)} class="fixed inset-x-4 bottom-4 z-50 mx-auto w-fit max-w-[calc(100%-2rem)] items-start gap-3 rounded-xl border bg-popover py-2 pl-4 pr-2 text-sm text-popover-foreground shadow-lg sm:inset-x-auto sm:right-5 sm:bottom-5 [&:not([hidden])]:flex">
-  <div class="py-1">
-    <p role="status" data-suggestion-message></p>
-    <a data-suggestion-link data-language class="mt-0.5 inline-flex min-h-10 items-center font-medium underline underline-offset-4"></a>
-  </div>
-  <button type="button" data-suggestion-close class="btn shrink-0 size-10" data-size="icon" data-variant="ghost"><Fragment set:html={hugeicon('close', 'size-4')} /></button>
-</aside>
+<template data-suggestions={JSON.stringify(suggestions)}></template>

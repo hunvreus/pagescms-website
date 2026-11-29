@@ -1,9 +1,9 @@
 /* Match the compact bottom-right notifications in the Pages CMS app. */
-.toaster[data-sonner-toaster] {
+.site-toaster[data-sonner-toaster] {
   width: min(var(--width), calc(100vw - var(--offset-left) - var(--offset-right)));
 }
 
-.toaster[data-sonner-toaster] [data-sonner-toast][data-styled='true'] {
+.site-toaster[data-sonner-toaster] [data-sonner-toast][data-styled='true'] {
   left: auto;
   width: max-content;
   max-width: 100%;
@@ -11,7 +11,7 @@
 }
 
 @media (max-width: 600px) {
-  .toaster[data-sonner-toaster][data-x-position='right'] {
+  .site-toaster[data-sonner-toaster][data-x-position='right'] {
     left: auto;
     right: var(--mobile-offset-right);
     width: min(var(--width), calc(100vw - var(--mobile-offset-left) - var(--mobile-offset-right)));

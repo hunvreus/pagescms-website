@@ -44,7 +44,7 @@ const prompt = locale === 'en' ? setupPrompt : home.prompt;
       button.dataset.copied = '';
       clearTimeout(resetIcon);
       resetIcon = window.setTimeout(() => { delete button.dataset.copied; }, 1500);
-      const { showCopyToast } = await import('../scripts/copy-toast.js');
+      const { showCopyToast } = await import('../scripts/site-toasts.js');
       showCopyToast(form.dataset.copied!);
     });
   });

@@ -149,7 +149,7 @@ for (const page of translatedPages) {
     document.defaultView.close();
     for (const { code } of languages) {
       const alternate = localePath(code, page);
-      assert.ok(html.includes(`id="footer-language-${code}" lang="${code}" data-value="${code}"`), path);
+      assert.ok(html.includes(`id="footer-language-${code}" data-language="${code}" role="menuitem"`), path);
       assert.ok(html.includes(`hreflang="${code}" href="${origin}${alternate}"`), path);
       assert.ok(html.includes(`href="${alternate}" lang="${code}" hreflang="${code}"`), path);
     }

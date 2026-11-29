@@ -7,51 +7,47 @@ document.querySelectorAll<HTMLAnchorElement>('a[data-language]').forEach(link =>
   });
 });
 
-const picker = document.querySelector<HTMLElement & { refresh?: () => void }>('[data-language-picker]');
-picker?.addEventListener('change', event => {
-  const code = (event as CustomEvent<{ value: string }>).detail.value;
+function updateLanguageLinks() {
   const { base } = siteRoute(location.pathname);
-  try { localStorage.setItem(storageKey, code); } catch {}
-  location.assign(localePath(code, base) + location.search + location.hash);
-});
-window.addEventListener('pageshow', event => {
-  if (!event.persisted || !picker) return;
-  picker.querySelector('input')!.value = siteRoute(location.pathname).language.code;
-  picker.refresh?.();
-});
+  document.querySelectorAll<HTMLAnchorElement>('[data-language-picker] a[data-language]').forEach(link => {
+    link.href = localePath(link.dataset.language!, base) + location.search + location.hash;
+  });
+}
+updateLanguageLinks();
+window.addEventListener('hashchange', updateLanguageLinks);
+window.addEventListener('pageshow', updateLanguageLinks);
 
-const toast = document.querySelector<HTMLElement>('[data-suggestions]');
-if (toast) {
+const suggestionData = document.querySelector<HTMLElement>('[data-suggestions]');
+if (suggestionData) {
   const dismissedKey = 'pagescms-site-language-dismissed';
-  const suggestions = JSON.parse(toast.dataset.suggestions!);
-  const link = toast.querySelector<HTMLAnchorElement>('[data-suggestion-link]')!;
-  const close = toast.querySelector<HTMLButtonElement>('[data-suggestion-close]')!;
-  const message = toast.querySelector<HTMLElement>('[data-suggestion-message]')!;
-  function updateSuggestion() {
-    toast!.hidden = true;
-    try {
-      if (localStorage.getItem(storageKey) || localStorage.getItem(dismissedKey)) return;
-    } catch { return; }
+  const suggestions = JSON.parse(suggestionData.dataset.suggestions!);
+  let toasts: typeof import('./site-toasts.js') | undefined;
+  function eligible() {
+    try { return !localStorage.getItem(storageKey) && !localStorage.getItem(dismissedKey); }
+    catch { return false; }
+  }
+  async function updateSuggestion() {
+    if (!eligible()) {
+      toasts?.dismissLanguageToast();
+      return;
+    }
     const code = browserLocale(navigator.languages);
     if (!code || !suggestions[code]) return;
+    toasts = await import('./site-toasts.js');
+    if (!eligible()) return;
     const suggestion = suggestions[code];
-    toast!.lang = code;
-    toast!.setAttribute('aria-label', suggestion.message);
-    message.textContent = suggestion.message;
-    link.textContent = suggestion.link;
-    link.href = suggestion.href;
-    link.hreflang = code;
-    link.dataset.language = code;
-    close.setAttribute('aria-label', suggestion.close);
-    toast!.hidden = false;
+    toasts.showLanguageToast(code, suggestion, () => {
+      try { localStorage.setItem(storageKey, code); } catch {}
+      location.assign(suggestion.href + location.search + location.hash);
+    }, () => {
+      try { localStorage.setItem(dismissedKey, '1'); } catch {}
+    });
   }
-  close.addEventListener('click', () => {
-    toast.hidden = true;
-    try { localStorage.setItem(dismissedKey, '1'); } catch {}
+  window.addEventListener('pageshow', event => { if (event.persisted) void updateSuggestion(); });
+  window.addEventListener('storage', event => {
+    if (!event.key || event.key === storageKey || event.key === dismissedKey) void updateSuggestion();
   });
-  window.addEventListener('pageshow', updateSuggestion);
-  window.addEventListener('storage', updateSuggestion);
-  updateSuggestion();
+  void updateSuggestion();
 }
 
 // A direct visit always honors the URL. When leaving an English-only page,
