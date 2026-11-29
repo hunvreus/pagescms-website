@@ -136,5 +136,7 @@
       "question": "Kann ich Pages CMS selbst hosten?",
       "answer": "Ja. Der quelloffene Kern läuft auf Vercel, Netlify, Cloudflare und jedem Node.js-Server. Pro-Rollen, Cloud-Speicher, KI-Einrichtung, REST-API und MCP-Server gehören zum gehosteten Dienst."
     }
-  ]
+  ],
+  "languageSuggestion": "Diese Seite ist auch auf Deutsch verfügbar.",
+  "languageSuggestionLink": "Auf Deutsch ansehen"
 }

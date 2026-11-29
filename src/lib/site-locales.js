@@ -21,3 +21,17 @@ export function siteRoute(pathname) {
   const base = language.code === 'en' ? path : path.slice(prefix.length + 1);
   return { language, page: translatedPages.includes(base) ? base : undefined };
 }
+
+export function browserLocale(preferences) {
+  for (const preference of preferences) {
+    let tag;
+    try { tag = new Intl.Locale(preference); } catch { continue; }
+    if (tag.language === 'zh') {
+      if (tag.maximize().script === 'Hans') return 'zh-CN';
+    } else if (tag.language === 'pt') {
+      if (!tag.region || tag.region === 'BR') return 'pt-BR';
+    } else if (languages.some(({ code }) => code === tag.language)) {
+      return tag.language;
+    }
+  }
+}

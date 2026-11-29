@@ -1,4 +1,4 @@
-import { languages, localePath, siteRoute, translatedPages } from '../lib/site-locales.js';
+import { browserLocale, languages, localePath, siteRoute, translatedPages } from '../lib/site-locales.js';
 
 const storageKey = 'pagescms-site-language';
 document.querySelectorAll<HTMLAnchorElement>('a[data-language]').forEach(link => {
@@ -6,6 +6,40 @@ document.querySelectorAll<HTMLAnchorElement>('a[data-language]').forEach(link =>
     try { localStorage.setItem(storageKey, link.dataset.language!); } catch {}
   });
 });
+
+const toast = document.querySelector<HTMLElement>('[data-suggestions]');
+if (toast) {
+  const dismissedKey = 'pagescms-site-language-dismissed';
+  const suggestions = JSON.parse(toast.dataset.suggestions!);
+  const link = toast.querySelector<HTMLAnchorElement>('[data-suggestion-link]')!;
+  const close = toast.querySelector<HTMLButtonElement>('[data-suggestion-close]')!;
+  const message = toast.querySelector<HTMLElement>('[data-suggestion-message]')!;
+  function updateSuggestion() {
+    toast!.hidden = true;
+    try {
+      if (localStorage.getItem(storageKey) || localStorage.getItem(dismissedKey)) return;
+    } catch { return; }
+    const code = browserLocale(navigator.languages);
+    if (!code || !suggestions[code]) return;
+    const suggestion = suggestions[code];
+    toast!.lang = code;
+    toast!.setAttribute('aria-label', suggestion.message);
+    message.textContent = suggestion.message;
+    link.textContent = suggestion.link;
+    link.href = suggestion.href;
+    link.hreflang = code;
+    link.dataset.language = code;
+    close.setAttribute('aria-label', suggestion.close);
+    toast!.hidden = false;
+  }
+  close.addEventListener('click', () => {
+    toast.hidden = true;
+    try { localStorage.setItem(dismissedKey, '1'); } catch {}
+  });
+  window.addEventListener('pageshow', updateSuggestion);
+  window.addEventListener('storage', updateSuggestion);
+  updateSuggestion();
+}
 
 // A direct visit always honors the URL. When leaving an English-only page,
 // point shared navigation back to the visitor's explicit language choice.

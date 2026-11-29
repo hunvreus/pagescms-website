@@ -12,9 +12,10 @@ import CommunityLogos from './CommunityLogos.astro';
 import RepositoryFeature from './RepositoryFeature.astro';
 import SocialProof from './SocialProof.astro';
 import ClosingCTA from './ClosingCTA.astro';
+import LanguageSuggestion from './LanguageSuggestion.astro';
 import SiteFooter from './SiteFooter.astro';
 
-const { home, shared, locale } = siteCopy(Astro.url.pathname);
+const { home, shared, locale, pricing, localize } = siteCopy(Astro.url.pathname);
 const ArrowRight = hugeicon('arrow-right');
 interface Props { fullApp?: boolean }
 const { fullApp = false } = Astro.props;
@@ -30,7 +31,7 @@ const faqs = home.faqs;
       title={home.title}
       description={home.description}
       noindex={fullApp}
-      structuredData={[organization(), website(), softwareApplication(), faqPage(faqs)]}
+      structuredData={[organization(), website(), softwareApplication(home.description, localize('/pricing/'), pricing.plans.pro.unit), faqPage(faqs, locale)]}
     />
     <script is:inline>
       try {
@@ -41,6 +42,7 @@ const faqs = home.faqs;
   </head>
   <body class="relative isolate min-h-screen bg-background text-foreground font-sans antialiased">
     <SiteHeader />
+    {locale === 'en' && !fullApp && <LanguageSuggestion />}
     <main class="mx-auto w-[calc(100%-2.5rem)] max-w-6xl md:w-[calc(100%-6rem)]">
       <section class="pb-12 pt-10 text-center md:pt-24">
         <div class="min-w-0">

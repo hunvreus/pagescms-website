@@ -136,5 +136,7 @@
       "question": "Can I self-host Pages CMS?",
       "answer": "Yes. The open-source edition runs on Vercel, Netlify, Cloudflare or any Node.js server. Hosted features such as Pro roles, cloud storage, AI setup and the REST API and MCP server are not included."
     }
-  ]
+  ],
+  "languageSuggestion": "This page is also available in English.",
+  "languageSuggestionLink": "View in English"
 }

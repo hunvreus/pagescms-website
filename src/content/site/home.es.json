@@ -136,5 +136,7 @@
       "question": "¿Puedo alojar Pages CMS por mi cuenta?",
       "answer": "Sí. La edición de código abierto funciona en Vercel, Netlify, Cloudflare y cualquier servidor Node.js. Los roles Pro, el almacenamiento en la nube, la configuración con IA, la API REST y el servidor MCP son funciones del servicio alojado."
     }
-  ]
+  ],
+  "languageSuggestion": "Esta página también está disponible en español.",
+  "languageSuggestionLink": "Ver en español"
 }

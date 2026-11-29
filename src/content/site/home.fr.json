@@ -136,5 +136,7 @@
       "question": "Puis-je héberger Pages CMS moi-même ?",
       "answer": "Oui. L’édition open source fonctionne sur Vercel, Netlify, Cloudflare et les serveurs Node.js. Les rôles Pro, le stockage cloud, la configuration par IA, l’API REST et le serveur MCP sont réservés au service hébergé."
     }
-  ]
+  ],
+  "languageSuggestion": "Cette page est aussi disponible en français.",
+  "languageSuggestionLink": "Voir en français"
 }

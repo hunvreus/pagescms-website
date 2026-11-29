@@ -4,11 +4,9 @@ export function mountAcmeDemo(root: HTMLElement) {
   const canvas = root.querySelector<HTMLElement>('[data-demo-canvas]')!;
   const collection = root.querySelector<HTMLElement>('[data-demo-collection]')!;
   const editor = root.querySelector<HTMLElement>('[data-demo-editor]')!;
-  const title = root.querySelector<HTMLInputElement>('[data-demo-title]')!;
   const description = root.querySelector<HTMLInputElement>('[data-demo-description]')!;
-  const row = root.querySelector<HTMLElement>('[data-demo-row="0"]')!;
-  const entry = root.querySelector<HTMLElement>('[data-demo-entry="0"]')!;
-  const crumb = root.querySelector<HTMLElement>('[data-demo-crumb]')!;
+  const row = root.querySelector<HTMLElement>('[data-demo-featured="true"]')!;
+  const entry = row.querySelector<HTMLElement>('[data-demo-entry]')!;
   const save = root.querySelector<HTMLButtonElement>('[data-demo-save]')!;
   const saving = root.querySelector<HTMLElement>('[data-demo-saving]')!;
   const toast = root.querySelector<HTMLElement>('[data-demo-toast]')!;
@@ -34,15 +32,15 @@ export function mountAcmeDemo(root: HTMLElement) {
   }
   function text(input: HTMLInputElement, value: string) { if (input.value !== value) input.value = value; }
   function show(element: HTMLElement, visible: boolean) { if (element.hidden === visible) element.hidden = !visible; }
-  function label(element: HTMLElement, value: string) { if (element.textContent !== value) element.textContent = value; }
+  const letters = typeof Intl.Segmenter === 'function'
+    ? Array.from(new Intl.Segmenter(document.documentElement.lang).segment(item.editedDescription), part => part.segment)
+    : Array.from<string>(item.editedDescription);
   function render(time: number) {
     const editing = time >= 2800 && time < 13300;
     show(collection, !editing);
     show(editor, editing);
-    const newDescription = time < 4300 ? item.description : time < 8000 ? item.editedDescription.slice(0, Math.floor((time - 4300) / 45)) : item.editedDescription;
-    text(title, item.title); text(description, newDescription);
-    label(crumb, item.title);
-    label(entry, item.title);
+    const newDescription = time < 4300 ? item.description : time < 8000 ? letters.slice(0, Math.floor(letters.length * (time - 4300) / 3700)).join('') : item.editedDescription;
+    text(description, newDescription);
     const dirty = time >= 4300 && time < 10800;
     const disabled = !dirty || time >= 9900;
     if (save.disabled !== disabled) save.disabled = disabled;
@@ -67,6 +65,6 @@ export function mountAcmeDemo(root: HTMLElement) {
   function start() { previous = 0; if (visible && !reduced.matches && !frame) frame = requestAnimationFrame(tick); }
   new ResizeObserver(resize).observe(root);
   new IntersectionObserver(([entry]) => { visible = entry.isIntersecting; start(); }, {threshold: .1}).observe(root);
-  reduced.addEventListener('change', () => { elapsed = 0; phase = -1; render(0); pointer.hidden = reduced.matches; start(); });
-  resize(); render(0); pointer.hidden = reduced.matches;
+  reduced.addEventListener('change', () => { elapsed = 0; phase = -1; render(0); start(); });
+  resize(); render(0);
 }

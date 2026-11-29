@@ -136,5 +136,7 @@
       "question": "Posso hospedar o Pages CMS por conta própria?",
       "answer": "Sim. A edição de código aberto roda na Vercel, Netlify, Cloudflare ou em qualquer servidor Node.js. Funções Pro, armazenamento em nuvem, configuração por IA, API REST e servidor MCP fazem parte do serviço hospedado."
     }
-  ]
+  ],
+  "languageSuggestion": "Esta página também está disponível em português.",
+  "languageSuggestionLink": "Ver em português"
 }

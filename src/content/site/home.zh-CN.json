@@ -136,5 +136,7 @@
       "question": "可以自行部署 Pages CMS 吗？",
       "answer": "可以。开源版可以运行在 Vercel、Netlify、Cloudflare 或任何 Node.js 服务器上。Pro 角色、云存储、AI 配置、REST API 和 MCP 服务器属于托管服务。"
     }
-  ]
+  ],
+  "languageSuggestion": "此页面也有简体中文版。",
+  "languageSuggestionLink": "查看简体中文版"
 }

@@ -5,9 +5,9 @@
   "type": "module",
   "scripts": {
     "docs:sync": "node scripts/sync-docs.mjs",
-    "predev": "npm run docs:sync",
+    "predev": "npm run docs:sync && node scripts/sync-demo-labels.mjs",
     "dev": "astro dev --host 127.0.0.1",
-    "prebuild": "npm run docs:sync",
+    "prebuild": "npm run docs:sync && node scripts/sync-demo-labels.mjs",
     "build": "astro build",
     "build:staging": "PUBLIC_APP_URL=https://staging-app.pages-cms.workers.dev PUBLIC_WEBSITE_URL=https://staging-website.pages-cms.workers.dev npm run build",
     "preview": "astro preview --host 127.0.0.1",
@@ -26,6 +26,8 @@
     "htmx.org": "^2.0.11",
     "js-yaml": "^4.3.2",
     "lunr": "2.3.9",
+    "markdown-it": "15.0.3",
+    "pofile": "1.1.4",
     "reallysimpledocs": "1.4.3",
     "satori": "^0.63.2",
     "tailwindcss": "^4.3.4"

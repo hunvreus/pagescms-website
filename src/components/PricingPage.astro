@@ -7,7 +7,7 @@ import { hugeicon } from '../lib/hugeicons.js';
 import FAQ from '../components/FAQ.astro';
 import { breadcrumbs, faqPage } from '../lib/structured-data.js';
 
-const { pricing, shared, localize } = siteCopy(Astro.url.pathname);
+const { pricing, shared, localize, locale } = siteCopy(Astro.url.pathname);
 const Check = hugeicon('check', 'mt-0.5 size-4 shrink-0');
 
 const plans = [
@@ -29,7 +29,7 @@ const rows = [
 ];
 const faqs = pricing.faqs;
 ---
-<MarketingPage title={pricing.title} description={pricing.description} fullWidth bottomPadding={false} structuredData={[breadcrumbs([[shared.home, localize('/')], [pricing.title, localize('/pricing/')]]), faqPage(faqs)]}>
+<MarketingPage title={pricing.title} description={pricing.description} fullWidth bottomPadding={false} structuredData={[breadcrumbs([[shared.home, localize('/')], [pricing.title, localize('/pricing/')]]), faqPage(faqs, locale)]}>
   <header class="mx-auto max-w-3xl text-center"><h1 class="text-4xl font-medium leading-[1.1] tracking-tight sm:text-5xl">{pricing.heading}<br />{pricing.subheading}</h1><p class="mx-auto mt-6 max-w-xl text-base leading-relaxed text-muted-foreground">{pricing.intro}</p></header>
   <fieldset class="mx-auto mt-12 flex h-8 w-fit items-center rounded-lg bg-muted p-[3px] text-sm font-medium text-muted-foreground sm:mt-16" aria-label={pricing.period}>
     <label class="flex h-full cursor-pointer items-center rounded-md px-2 transition-colors has-checked:bg-background has-checked:text-foreground has-checked:shadow-sm has-focus-visible:outline-2 has-focus-visible:outline-ring"><input class="sr-only" type="radio" name="billing-period" value="month" />{pricing.monthly}</label>

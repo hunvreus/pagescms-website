@@ -40,6 +40,9 @@ const image = new URL('/assets/social-card.png', import.meta.env.PUBLIC_WEBSITE_
 <meta property="og:image:height" content="630" />
 <meta property="og:image:alt" content={imageAlt} />
 <meta property="og:locale" content={language.og} />
+{page && !noindex && languages.filter(({ code }) => code !== language.code).map(({ og }) => <meta property="og:locale:alternate" content={og} />)}
+<meta name="twitter:title" content={title} />
+<meta name="twitter:description" content={description} />
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:image" content={image} />
 {structuredData.length > 0 && <script type="application/ld+json" set:html={toJsonLd(structuredData)} />}

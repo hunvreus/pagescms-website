@@ -5,177 +5,692 @@
   "articles": [
     {
       "slug": "spaces-for-ideas",
-      "title": "Spaces that make room for ideas",
-      "description": "A closer look at the places where good work begins.",
-      "editedDescription": "Thoughtful spaces, natural light, and a little room to think.",
+      "title": {
+        "en": "Spaces that make room for ideas",
+        "de": "Räume, in denen Ideen wachsen",
+        "ja": "アイデアが生まれる空間",
+        "fr": "Des espaces où naissent les idées",
+        "es": "Espacios donde nacen las ideas",
+        "pt-BR": "Espaços onde nascem ideias",
+        "zh-CN": "让灵感生长的空间"
+      },
+      "description": {
+        "en": "A closer look at the places where good work begins.",
+        "de": "Ein Blick auf die Orte, an denen gute Arbeit beginnt.",
+        "ja": "よい仕事が始まる場所を訪ねて。",
+        "fr": "Visite des lieux où le travail prend forme.",
+        "es": "Una mirada a los lugares donde empieza el buen trabajo.",
+        "pt-BR": "Um olhar sobre os lugares onde o bom trabalho começa.",
+        "zh-CN": "走近那些让人专心工作的地方。"
+      },
+      "editedDescription": {
+        "en": "Thoughtful spaces, natural light, and a little room to think.",
+        "de": "Räume mit Tageslicht und ein bisschen Platz zum Nachdenken.",
+        "ja": "自然光が差し込み、少し考えごとができる、心地よい空間。",
+        "fr": "Des espaces soignés, de la lumière naturelle et un peu de place pour réfléchir.",
+        "es": "Espacios cuidados, luz natural y un poco de sitio para pensar.",
+        "pt-BR": "Espaços bem pensados, luz natural e um pouco de espaço para refletir.",
+        "zh-CN": "用心布置的空间、自然光，还有让思绪舒展的余地。"
+      },
       "image": "workspace.jpg",
       "author": "Nadia Park",
-      "date": "Nov 5, 2026",
-      "body": "The spaces we work in shape the way we think. A little natural light, a quiet corner, and room to move can make all the difference.",
-      "bodyParagraphs": [
-        "The spaces we work in shape the way we think. A little natural light, a quiet corner, and room to move can make all the difference.",
-        "We started with a simple question: what would make this room a better place to spend a day? The answer had less to do with buying things and more to do with noticing what was already there.",
-        "A useful space leaves room for different kinds of work. Some mornings call for a shared table; others need a quiet corner and a closed door.",
-        "The best changes were small enough to try for a week. We kept what helped, moved what did not, and left a little space unfinished."
-      ],
-      "bodyList": [
-        "Move the desk closer to natural light.",
-        "Keep a clear surface for notes, sketches, and unfinished ideas.",
-        "Make room to step away from the screen."
-      ]
+      "date": "2026-11-05",
+      "body": {
+        "en": "The spaces we work in shape the way we think. A little natural light, a quiet corner, and room to move can make all the difference.\n\n- Move the desk closer to **natural light**.\n- Keep a clear surface for notes, sketches, and unfinished ideas.\n- Make room to step away from the screen.\n\nWe started with a simple question: what would make this room a better place to spend a day? The answer had less to do with buying things and more to do with noticing what was already there.\n\n**Room for the everyday**\n\nA useful space leaves room for different kinds of work. Some mornings call for a shared table; others need a quiet corner and a closed door.\n\nRead more in [our journal](#journal) or explore [the places behind our work](#places).\n\nThe best changes were small enough to try for a week. We kept what helped, moved what did not, and left a little space unfinished.",
+        "de": "Die Räume, in denen wir arbeiten, prägen unser Denken. Tageslicht, eine stille Ecke und Platz zum Bewegen machen viel aus.\n\n- Rücke den Schreibtisch näher ans **Tageslicht**.\n- Lass Platz für Notizen, Skizzen und unfertige Ideen.\n- Gönn dir Raum für eine Pause vom Bildschirm.\n\nAm Anfang stand eine einfache Frage: Wie wird dieses Zimmer zu einem Ort, an dem man gern einen Tag verbringt? Statt etwas zu kaufen, sahen wir genauer hin, was schon da war.\n\n**Raum für den Alltag**\n\nVerschiedene Aufgaben brauchen verschiedene Räume. Manchmal hilft ein gemeinsamer Tisch, manchmal eine ruhige Ecke hinter geschlossener Tür.\n\nLies mehr in [unserem Journal](#journal) oder entdecke [die Orte hinter unserer Arbeit](#places).\n\nDie besten Änderungen ließen sich eine Woche lang ausprobieren. Was half, blieb. Einiges ließen wir bewusst offen.",
+        "ja": "働く空間は私たちの思考を形づくります。少しの自然光と静かな一角、動き回れる余白で、過ごし方は大きく変わります。\n\n- 机を**自然光**の入る場所に近づける。\n- メモやスケッチ、書きかけのアイデアを置く場所を空けておく。\n- 画面から離れて過ごせる余白をつくる。\n\nこの部屋で一日をもっと心地よく過ごすにはどうすればよいか。答えは何かを買うことより、すでにあるものをよく見ることにありました。\n\n**日常のための余白**\n\n使いやすい空間はさまざまな作業に対応できます。大きな机を囲みたい朝も、扉を閉めて集中したい朝もあります。\n\n[ジャーナル](#journal)の続きを読むか、[制作の舞台](#places)を訪ねてみてください。\n\n一週間試せるくらいの小さな変化がいちばんでした。役立つものは残し、そうでないものは戻し、少しだけ未完成のままにしました。",
+        "fr": "Les espaces où nous travaillons influencent nos idées. Un peu de lumière naturelle, un coin tranquille et de la place pour bouger changent tout.\n\n- Rapprocher le bureau de la **lumière naturelle**.\n- Garder une surface libre pour les notes, les croquis et les idées en cours.\n- Prévoir un endroit où s’éloigner de l’écran.\n\nNous sommes partis d’une question simple : comment rendre cette pièce plus agréable pour y passer la journée ? La réponse tenait surtout à ce qui était déjà là.\n\n**De la place pour le quotidien**\n\nUn espace utile se prête à plusieurs façons de travailler. Certains matins appellent une table commune, d’autres un coin tranquille derrière une porte fermée.\n\nPoursuivez dans [notre journal](#journal) ou découvrez [nos lieux de travail](#places).\n\nLes changements les plus utiles étaient assez simples pour être essayés une semaine. Nous avons gardé ce qui fonctionnait et laissé un peu de place à l’imprévu.",
+        "es": "Los espacios donde trabajamos influyen en nuestra forma de pensar. Un poco de luz natural, un rincón tranquilo y sitio para moverse pueden marcar la diferencia.\n\n- Acerca el escritorio a la **luz natural**.\n- Deja sitio para notas, bocetos e ideas a medias.\n- Reserva un rincón para alejarte de la pantalla.\n\nEmpezamos con una pregunta sencilla: ¿qué haría más agradable pasar el día aquí? Más que comprar cosas, la respuesta estaba en fijarnos en lo que ya teníamos.\n\n**Espacio para el día a día**\n\nUn espacio útil permite trabajar de distintas maneras. Algunas mañanas apetece compartir mesa y otras hace falta un rincón tranquilo con la puerta cerrada.\n\nLee más en [nuestro diario](#journal) o explora [los lugares donde trabajamos](#places).\n\nLos mejores cambios eran lo bastante pequeños para probarlos durante una semana. Conservamos lo que funcionó y dejamos algo de espacio sin terminar.",
+        "pt-BR": "Os espaços onde trabalhamos influenciam nosso jeito de pensar. Um pouco de luz natural, um canto tranquilo e espaço para se mover fazem toda a diferença.\n\n- Aproxime a mesa da **luz natural**.\n- Deixe uma superfície livre para anotações, esboços e ideias em andamento.\n- Reserve um canto para se afastar da tela.\n\nComeçamos com uma pergunta simples: o que tornaria este cômodo mais agradável para passar o dia? A resposta estava menos em comprar coisas e mais em observar o que já tínhamos.\n\n**Espaço para o cotidiano**\n\nUm espaço útil acolhe diferentes formas de trabalhar. Algumas manhãs pedem uma mesa compartilhada, outras um canto tranquilo com a porta fechada.\n\nLeia mais em [nosso diário](#journal) ou conheça [os lugares por trás do nosso trabalho](#places).\n\nAs melhores mudanças eram pequenas o bastante para testar por uma semana. Ficamos com o que funcionou e deixamos um pouco de espaço inacabado.",
+        "zh-CN": "工作的空间会影响我们的思考方式。一点自然光、一个安静的角落，再加上活动的余地，就能带来很大不同。\n\n- 把书桌移到更靠近**自然光**的地方。\n- 让桌面留出位置，放下笔记、草图和未完成的想法。\n- 给自己留一个能离开屏幕的角落。\n\n我们从一个简单的问题开始：怎样才能在这间屋子里更舒服地度过一天？答案不是添置新东西，而是重新留意身边已有的一切。\n\n**为日常留些空间**\n\n好用的空间能容纳不同的工作方式。有时需要一张共享长桌，有时则需要关上门，坐在安静的角落里。\n\n欢迎翻阅[我们的手记](#journal)，或探索[创作背后的地方](#places)。\n\n最好的调整都很小，花一周就能试出来。我们保留了有用的做法，也留下一点尚未完成的空间。"
+      }
     },
     {
       "slug": "slower-mornings",
-      "title": "The art of a slower morning",
-      "description": "Small rituals for a more considered start.",
+      "title": {
+        "en": "The art of a slower morning",
+        "de": "Die Kunst des langsamen Morgens",
+        "ja": "ゆっくりと朝を過ごす工夫",
+        "fr": "L’art de ralentir le matin",
+        "es": "El arte de empezar el día sin prisa",
+        "pt-BR": "A arte de começar a manhã devagar",
+        "zh-CN": "慢下来的清晨"
+      },
+      "description": {
+        "en": "Small rituals for a more considered start.",
+        "de": "Kleine Rituale für einen bewussten Start.",
+        "ja": "一日を丁寧に始めるための小さな習慣。",
+        "fr": "Quelques rituels pour commencer la journée en douceur.",
+        "es": "Pequeños rituales para empezar el día con calma.",
+        "pt-BR": "Pequenos rituais para começar o dia com calma.",
+        "zh-CN": "用小小的仪式从容开启一天。"
+      },
       "image": "interior.jpg",
       "author": "Elliot Reed",
-      "date": "Nov 3, 2026",
-      "body": "A slower morning starts with a little intention."
+      "date": "2026-11-03",
+      "body": {
+        "en": "A slower morning starts with a little intention.",
+        "de": "Ein langsamer Morgen beginnt mit einem bewussten Moment.",
+        "ja": "ゆっくりとした朝は、少しだけ意識を向けることから始まります。",
+        "fr": "Une matinée paisible commence par un choix tout simple.",
+        "es": "Una mañana tranquila empieza con una pequeña decisión.",
+        "pt-BR": "Uma manhã tranquila começa com uma pequena escolha.",
+        "zh-CN": "悠闲的早晨，从一个小小的决定开始。"
+      }
     },
     {
       "slug": "coastal-notes",
-      "title": "Notes from the coast",
-      "description": "Finding a new perspective at the edge of the ocean.",
+      "title": {
+        "en": "Notes from the coast",
+        "de": "Notizen von der Küste",
+        "ja": "海辺の手帖",
+        "fr": "Carnet du littoral",
+        "es": "Notas desde la costa",
+        "pt-BR": "Notas do litoral",
+        "zh-CN": "海岸手记"
+      },
+      "description": {
+        "en": "Finding a new perspective at the edge of the ocean.",
+        "de": "Ein anderer Blick am Ufer des Meeres.",
+        "ja": "海のそばで見つけた新しい視点。",
+        "fr": "Un regard neuf au bord de l’océan.",
+        "es": "Otra perspectiva a orillas del océano.",
+        "pt-BR": "Outra perspectiva à beira do mar.",
+        "zh-CN": "在海边换个角度看世界。"
+      },
       "image": "coast.jpg",
       "author": "Nadia Park",
-      "date": "Oct 29, 2026",
-      "body": "We took a few days away from the studio to follow the coastline."
+      "date": "2026-10-29",
+      "body": {
+        "en": "We took a few days away from the studio to follow the coastline.",
+        "de": "Eines Nachmittags folgten wir der Küste, um sie anders zu sehen.",
+        "ja": "海岸線をたどりながら、数日かけて新しい景色を探しました。",
+        "fr": "Nous avons suivi la côte quelques jours pour changer de perspective.",
+        "es": "Pasamos unos días recorriendo la costa para verla con otros ojos.",
+        "pt-BR": "Percorremos a costa por alguns dias em busca de outro ponto de vista.",
+        "zh-CN": "我们沿着海岸走了几天，试着换个角度看风景。"
+      }
     },
     {
       "slug": "quiet-places",
-      "title": "In search of quieter places",
-      "description": "A weekend among the mountains and the trees.",
+      "title": {
+        "en": "In search of quieter places",
+        "de": "Auf der Suche nach stillen Orten",
+        "ja": "静かな場所を探して",
+        "fr": "À la recherche de lieux paisibles",
+        "es": "En busca de lugares tranquilos",
+        "pt-BR": "Em busca de lugares tranquilos",
+        "zh-CN": "寻找安静的角落"
+      },
+      "description": {
+        "en": "A weekend among the mountains and the trees.",
+        "de": "Ein Wochenende zwischen Bergen und Bäumen.",
+        "ja": "山と木々に囲まれて過ごす週末。",
+        "fr": "Un week-end entre montagnes et forêts.",
+        "es": "Un fin de semana entre montañas y árboles.",
+        "pt-BR": "Um fim de semana entre montanhas e árvores.",
+        "zh-CN": "在群山与树林间度过周末。"
+      },
       "image": "lake.jpg",
       "author": "Avery Chen",
-      "date": "Oct 24, 2026",
-      "body": "Some places invite you to stop for a while."
+      "date": "2026-10-24",
+      "body": {
+        "en": "Some places invite you to stop for a while.",
+        "de": "An manchen Orten möchte man einfach eine Weile bleiben.",
+        "ja": "思わず足を止め、しばらくいたくなる場所があります。",
+        "fr": "Certains lieux donnent envie de faire une pause et de rester.",
+        "es": "Hay lugares que invitan a detenerse y quedarse un rato.",
+        "pt-BR": "Há lugares que convidam a fazer uma pausa e ficar um pouco mais.",
+        "zh-CN": "有些地方让人想停下脚步，多待一会儿。"
+      }
     },
     {
       "slug": "built-to-last",
-      "title": "Built to last, designed to change",
-      "description": "What thoughtful architecture can teach us about design.",
+      "title": {
+        "en": "Built to last, designed to change",
+        "de": "Für die Dauer gebaut, offen für Wandel",
+        "ja": "長く使え、変化に寄り添う設計",
+        "fr": "Conçu pour durer et évoluer",
+        "es": "Pensado para durar y cambiar",
+        "pt-BR": "Feito para durar e mudar",
+        "zh-CN": "经得起时间，也容得下变化"
+      },
+      "description": {
+        "en": "What thoughtful architecture can teach us about design.",
+        "de": "Was durchdachte Architektur über Gestaltung verrät.",
+        "ja": "考え抜かれた建築からデザインを学ぶ。",
+        "fr": "Ce qu’une architecture réfléchie nous apprend sur le design.",
+        "es": "Lo que una arquitectura cuidada nos enseña del diseño.",
+        "pt-BR": "O que uma arquitetura cuidadosa nos ensina sobre design.",
+        "zh-CN": "用心设计的建筑能教会我们什么。"
+      },
       "image": "architecture.jpg",
       "author": "Elliot Reed",
-      "date": "Oct 20, 2026",
-      "body": "Good buildings leave room for the lives that happen inside them."
+      "date": "2026-10-20",
+      "body": {
+        "en": "Good buildings leave room for the lives that happen inside them.",
+        "de": "Gute Gebäude lassen Platz für das Leben darin.",
+        "ja": "よい建物には、そこで暮らす人々のための余白があります。",
+        "fr": "Les beaux bâtiments font de la place à la vie qu’ils abritent.",
+        "es": "Los buenos edificios dejan espacio a la vida que albergan.",
+        "pt-BR": "Bons edifícios dão espaço às vidas que abrigam.",
+        "zh-CN": "好的建筑会为其中的生活留下空间。"
+      }
     },
     {
       "slug": "outside-the-studio",
-      "title": "A little further outside",
-      "description": "There is always something to learn beyond the studio.",
+      "title": {
+        "en": "A little further outside",
+        "de": "Ein Stück weiter ins Freie",
+        "ja": "スタジオの少し先へ",
+        "fr": "Un peu plus loin que l’atelier",
+        "es": "Un poco más allá del estudio",
+        "pt-BR": "Um pouco além do estúdio",
+        "zh-CN": "走出工作室"
+      },
+      "description": {
+        "en": "There is always something to learn beyond the studio.",
+        "de": "Jenseits des Studios gibt es immer etwas zu lernen.",
+        "ja": "スタジオの外にも学びはある。",
+        "fr": "Il y a toujours à apprendre hors de l’atelier.",
+        "es": "Siempre hay algo que aprender fuera del estudio.",
+        "pt-BR": "Sempre há algo a aprender fora do estúdio.",
+        "zh-CN": "工作室之外，总有新东西值得学习。"
+      },
       "image": "forest.jpg",
       "author": "Avery Chen",
-      "date": "Oct 16, 2026",
-      "body": "We spent an afternoon following the trail with no particular destination."
+      "date": "2026-10-16",
+      "body": {
+        "en": "We spent an afternoon following the trail with no particular destination.",
+        "de": "Einen Nachmittag lang folgten wir dem Weg, ohne ein bestimmtes Ziel.",
+        "ja": "ある午後、特に行き先も決めずに小道を歩きました。",
+        "fr": "Un après-midi, nous avons suivi le sentier sans destination précise.",
+        "es": "Pasamos una tarde siguiendo el sendero sin un destino concreto.",
+        "pt-BR": "Passamos uma tarde seguindo a trilha sem um destino certo.",
+        "zh-CN": "有一天下午，我们没有设定目的地，只是沿着小路往前走。"
+      }
     },
     {
       "slug": "objects-with-a-story",
-      "title": "Objects with a story",
-      "description": "A few everyday things worth keeping.",
+      "title": {
+        "en": "Objects with a story",
+        "de": "Dinge mit Geschichte",
+        "ja": "物が語る物語",
+        "fr": "Des objets qui racontent une histoire",
+        "es": "Objetos con historia",
+        "pt-BR": "Objetos com história",
+        "zh-CN": "有故事的物件"
+      },
+      "description": {
+        "en": "A few everyday things worth keeping.",
+        "de": "Ein paar Alltagsdinge, die es zu behalten lohnt.",
+        "ja": "手元に残しておきたい日用品。",
+        "fr": "Des objets du quotidien qui méritent de rester.",
+        "es": "Algunos objetos cotidianos que merece la pena conservar.",
+        "pt-BR": "Alguns objetos do cotidiano que vale a pena guardar.",
+        "zh-CN": "几件值得留下的日常物品。"
+      },
       "image": "interior.jpg",
       "author": "Nadia Park",
-      "date": "Oct 12, 2026",
-      "body": "A small observation from the Acme Journal. There is usually a story hiding in the things we pass every day."
+      "date": "2026-10-12",
+      "body": {
+        "en": "A small observation from the Acme Journal. There is usually a story hiding in the things we pass every day.",
+        "de": "Eine kleine Beobachtung aus dem Acme Journal. In den Dingen, an denen wir täglich vorbeigehen, steckt oft eine Geschichte.",
+        "ja": "Acme Journal の小さな観察記。毎日通り過ぎるものにも、たいてい物語が隠れています。",
+        "fr": "Une observation du journal Acme. Les choses que nous croisons chaque jour cachent souvent une histoire.",
+        "es": "Un apunte de Acme Journal. Las cosas que vemos a diario suelen esconder una historia.",
+        "pt-BR": "Uma observação do Acme Journal. Os objetos pelos quais passamos todo dia costumam guardar uma história.",
+        "zh-CN": "来自 Acme Journal 的日常观察。那些每天擦肩而过的事物，往往藏着故事。"
+      }
     },
     {
       "slug": "a-place-to-gather",
-      "title": "A place to gather",
-      "description": "What makes a shared table feel like home.",
+      "title": {
+        "en": "A place to gather",
+        "de": "Ein Ort zum Zusammenkommen",
+        "ja": "人が集う場所",
+        "fr": "Un lieu pour se retrouver",
+        "es": "Un lugar para reunirse",
+        "pt-BR": "Um lugar para se reunir",
+        "zh-CN": "相聚的地方"
+      },
+      "description": {
+        "en": "What makes a shared table feel like home.",
+        "de": "Warum ein gemeinsamer Tisch sich wie Zuhause anfühlt.",
+        "ja": "みんなで囲むテーブルが心地よい理由。",
+        "fr": "Pourquoi une table partagée nous fait nous sentir chez nous.",
+        "es": "Por qué una mesa compartida nos hace sentir en casa.",
+        "pt-BR": "Por que uma mesa compartilhada nos faz sentir em casa.",
+        "zh-CN": "为什么一张共用的餐桌能让人有家的感觉。"
+      },
       "image": "studio.jpg",
       "author": "Elliot Reed",
-      "date": "Oct 8, 2026",
-      "body": "A small observation from the Acme Journal. There is usually a story hiding in the things we pass every day."
+      "date": "2026-10-08",
+      "body": {
+        "en": "A small observation from the Acme Journal. There is usually a story hiding in the things we pass every day.",
+        "de": "Eine kleine Beobachtung aus dem Acme Journal. In den Dingen, an denen wir täglich vorbeigehen, steckt oft eine Geschichte.",
+        "ja": "Acme Journal の小さな観察記。毎日通り過ぎるものにも、たいてい物語が隠れています。",
+        "fr": "Une observation du journal Acme. Les choses que nous croisons chaque jour cachent souvent une histoire.",
+        "es": "Un apunte de Acme Journal. Las cosas que vemos a diario suelen esconder una historia.",
+        "pt-BR": "Uma observação do Acme Journal. Os objetos pelos quais passamos todo dia costumam guardar uma história.",
+        "zh-CN": "来自 Acme Journal 的日常观察。那些每天擦肩而过的事物，往往藏着故事。"
+      }
     },
     {
       "slug": "walk-before-work",
-      "title": "The walk before work",
-      "description": "Taking the long way to a better idea.",
+      "title": {
+        "en": "The walk before work",
+        "de": "Der Weg vor der Arbeit",
+        "ja": "仕事前の散歩",
+        "fr": "Marcher avant de travailler",
+        "es": "El paseo antes del trabajo",
+        "pt-BR": "A caminhada antes do trabalho",
+        "zh-CN": "工作前的散步"
+      },
+      "description": {
+        "en": "Taking the long way to a better idea.",
+        "de": "Auf Umwegen zu einer besseren Idee.",
+        "ja": "遠回りから生まれるアイデア。",
+        "fr": "Faire un détour pour trouver une meilleure idée.",
+        "es": "Tomar el camino largo para encontrar una idea mejor.",
+        "pt-BR": "Pegar o caminho mais longo em busca de uma ideia melhor.",
+        "zh-CN": "绕一段远路，遇见更好的想法。"
+      },
       "image": "forest.jpg",
       "author": "Avery Chen",
-      "date": "Oct 4, 2026",
-      "body": "A small observation from the Acme Journal. There is usually a story hiding in the things we pass every day."
+      "date": "2026-10-04",
+      "body": {
+        "en": "A small observation from the Acme Journal. There is usually a story hiding in the things we pass every day.",
+        "de": "Eine kleine Beobachtung aus dem Acme Journal. In den Dingen, an denen wir täglich vorbeigehen, steckt oft eine Geschichte.",
+        "ja": "Acme Journal の小さな観察記。毎日通り過ぎるものにも、たいてい物語が隠れています。",
+        "fr": "Une observation du journal Acme. Les choses que nous croisons chaque jour cachent souvent une histoire.",
+        "es": "Un apunte de Acme Journal. Las cosas que vemos a diario suelen esconder una historia.",
+        "pt-BR": "Uma observação do Acme Journal. Os objetos pelos quais passamos todo dia costumam guardar uma história.",
+        "zh-CN": "来自 Acme Journal 的日常观察。那些每天擦肩而过的事物，往往藏着故事。"
+      }
     },
     {
       "slug": "shapes-of-the-city",
-      "title": "The shapes of the city",
-      "description": "Looking up at the details we usually miss.",
+      "title": {
+        "en": "The shapes of the city",
+        "de": "Die Formen der Stadt",
+        "ja": "街が描くかたち",
+        "fr": "Les formes de la ville",
+        "es": "Las formas de la ciudad",
+        "pt-BR": "As formas da cidade",
+        "zh-CN": "城市的形状"
+      },
+      "description": {
+        "en": "Looking up at the details we usually miss.",
+        "de": "Ein Blick nach oben auf oft übersehene Details.",
+        "ja": "顔を上げると見えてくる細部。",
+        "fr": "Lever les yeux sur les détails qui nous échappent.",
+        "es": "Levantar la vista hacia los detalles que pasamos por alto.",
+        "pt-BR": "Levantar os olhos para detalhes que passam despercebidos.",
+        "zh-CN": "抬头看看那些常被忽略的细节。"
+      },
       "image": "architecture.jpg",
       "author": "Nadia Park",
-      "date": "Sep 28, 2026",
-      "body": "A small observation from the Acme Journal. There is usually a story hiding in the things we pass every day."
+      "date": "2026-09-28",
+      "body": {
+        "en": "A small observation from the Acme Journal. There is usually a story hiding in the things we pass every day.",
+        "de": "Eine kleine Beobachtung aus dem Acme Journal. In den Dingen, an denen wir täglich vorbeigehen, steckt oft eine Geschichte.",
+        "ja": "Acme Journal の小さな観察記。毎日通り過ぎるものにも、たいてい物語が隠れています。",
+        "fr": "Une observation du journal Acme. Les choses que nous croisons chaque jour cachent souvent une histoire.",
+        "es": "Un apunte de Acme Journal. Las cosas que vemos a diario suelen esconder una historia.",
+        "pt-BR": "Uma observação do Acme Journal. Os objetos pelos quais passamos todo dia costumam guardar uma história.",
+        "zh-CN": "来自 Acme Journal 的日常观察。那些每天擦肩而过的事物，往往藏着故事。"
+      }
     },
     {
       "slug": "away-for-a-while",
-      "title": "Away for a little while",
-      "description": "An open notebook and a change of scenery.",
+      "title": {
+        "en": "Away for a little while",
+        "de": "Eine kleine Auszeit",
+        "ja": "しばらく日常を離れて",
+        "fr": "S’évader un instant",
+        "es": "Una pequeña escapada",
+        "pt-BR": "Uma breve escapada",
+        "zh-CN": "暂时离开日常"
+      },
+      "description": {
+        "en": "An open notebook and a change of scenery.",
+        "de": "Ein offenes Notizbuch und ein Tapetenwechsel.",
+        "ja": "開いたノートといつもと違う景色。",
+        "fr": "Un carnet ouvert et un changement de décor.",
+        "es": "Un cuaderno abierto y un cambio de paisaje.",
+        "pt-BR": "Um caderno aberto e uma mudança de ares.",
+        "zh-CN": "摊开笔记本，换一处风景。"
+      },
       "image": "coast.jpg",
       "author": "Elliot Reed",
-      "date": "Sep 22, 2026",
-      "body": "A small observation from the Acme Journal. There is usually a story hiding in the things we pass every day."
+      "date": "2026-09-22",
+      "body": {
+        "en": "A small observation from the Acme Journal. There is usually a story hiding in the things we pass every day.",
+        "de": "Eine kleine Beobachtung aus dem Acme Journal. In den Dingen, an denen wir täglich vorbeigehen, steckt oft eine Geschichte.",
+        "ja": "Acme Journal の小さな観察記。毎日通り過ぎるものにも、たいてい物語が隠れています。",
+        "fr": "Une observation du journal Acme. Les choses que nous croisons chaque jour cachent souvent une histoire.",
+        "es": "Un apunte de Acme Journal. Las cosas que vemos a diario suelen esconder una historia.",
+        "pt-BR": "Uma observação do Acme Journal. Os objetos pelos quais passamos todo dia costumam guardar uma história.",
+        "zh-CN": "来自 Acme Journal 的日常观察。那些每天擦肩而过的事物，往往藏着故事。"
+      }
     },
     {
       "slug": "the-light-at-five",
-      "title": "The light at five",
-      "description": "A familiar room at an unfamiliar hour.",
+      "title": {
+        "en": "The light at five",
+        "de": "Das Licht um fünf",
+        "ja": "午後5時の光",
+        "fr": "La lumière de cinq heures",
+        "es": "La luz de las cinco",
+        "pt-BR": "A luz das cinco",
+        "zh-CN": "五点钟的光"
+      },
+      "description": {
+        "en": "A familiar room at an unfamiliar hour.",
+        "de": "Ein vertrautes Zimmer zu ungewohnter Stunde.",
+        "ja": "見慣れた部屋を別の時間に訪れる。",
+        "fr": "Une pièce familière à une heure inhabituelle.",
+        "es": "Una habitación conocida a una hora inusual.",
+        "pt-BR": "Um cômodo conhecido em um horário diferente.",
+        "zh-CN": "在不同的时刻走进熟悉的房间。"
+      },
       "image": "interior.jpg",
       "author": "Avery Chen",
-      "date": "Sep 17, 2026",
-      "body": "A small observation from the Acme Journal. There is usually a story hiding in the things we pass every day."
+      "date": "2026-09-17",
+      "body": {
+        "en": "A small observation from the Acme Journal. There is usually a story hiding in the things we pass every day.",
+        "de": "Eine kleine Beobachtung aus dem Acme Journal. In den Dingen, an denen wir täglich vorbeigehen, steckt oft eine Geschichte.",
+        "ja": "Acme Journal の小さな観察記。毎日通り過ぎるものにも、たいてい物語が隠れています。",
+        "fr": "Une observation du journal Acme. Les choses que nous croisons chaque jour cachent souvent une histoire.",
+        "es": "Un apunte de Acme Journal. Las cosas que vemos a diario suelen esconder una historia.",
+        "pt-BR": "Uma observação do Acme Journal. Os objetos pelos quais passamos todo dia costumam guardar uma história.",
+        "zh-CN": "来自 Acme Journal 的日常观察。那些每天擦肩而过的事物，往往藏着故事。"
+      }
     },
     {
       "slug": "a-different-pace",
-      "title": "A different pace",
-      "description": "Notes from a few days beside the lake.",
+      "title": {
+        "en": "A different pace",
+        "de": "Ein anderer Rhythmus",
+        "ja": "いつもと違うリズム",
+        "fr": "À un autre rythme",
+        "es": "A otro ritmo",
+        "pt-BR": "Um ritmo diferente",
+        "zh-CN": "换一种节奏"
+      },
+      "description": {
+        "en": "Notes from a few days beside the lake.",
+        "de": "Notizen von ein paar Tagen am See.",
+        "ja": "湖畔で過ごした数日間の記録。",
+        "fr": "Notes de quelques jours au bord du lac.",
+        "es": "Apuntes de unos días junto al lago.",
+        "pt-BR": "Anotações de alguns dias à beira do lago.",
+        "zh-CN": "湖畔数日的随笔。"
+      },
       "image": "lake.jpg",
       "author": "Nadia Park",
-      "date": "Sep 10, 2026",
-      "body": "A small observation from the Acme Journal. There is usually a story hiding in the things we pass every day."
+      "date": "2026-09-10",
+      "body": {
+        "en": "A small observation from the Acme Journal. There is usually a story hiding in the things we pass every day.",
+        "de": "Eine kleine Beobachtung aus dem Acme Journal. In den Dingen, an denen wir täglich vorbeigehen, steckt oft eine Geschichte.",
+        "ja": "Acme Journal の小さな観察記。毎日通り過ぎるものにも、たいてい物語が隠れています。",
+        "fr": "Une observation du journal Acme. Les choses que nous croisons chaque jour cachent souvent une histoire.",
+        "es": "Un apunte de Acme Journal. Las cosas que vemos a diario suelen esconder una historia.",
+        "pt-BR": "Uma observação do Acme Journal. Os objetos pelos quais passamos todo dia costumam guardar uma história.",
+        "zh-CN": "来自 Acme Journal 的日常观察。那些每天擦肩而过的事物，往往藏着故事。"
+      }
     },
     {
       "slug": "make-something-small",
-      "title": "Make something small",
-      "description": "Why personal projects deserve a place in the week.",
+      "title": {
+        "en": "Make something small",
+        "de": "Etwas Kleines schaffen",
+        "ja": "小さなものを作る",
+        "fr": "Créer quelque chose de petit",
+        "es": "Crear algo pequeño",
+        "pt-BR": "Criar algo pequeno",
+        "zh-CN": "做一件小东西"
+      },
+      "description": {
+        "en": "Why personal projects deserve a place in the week.",
+        "de": "Warum eigene Projekte Zeit verdienen.",
+        "ja": "個人制作の時間をつくる理由。",
+        "fr": "Pourquoi réserver du temps à ses projets personnels.",
+        "es": "Por qué reservar tiempo para los proyectos personales.",
+        "pt-BR": "Por que reservar tempo para projetos pessoais.",
+        "zh-CN": "为什么每周都值得为个人项目留点时间。"
+      },
       "image": "studio.jpg",
       "author": "Elliot Reed",
-      "date": "Sep 3, 2026",
-      "body": "A small observation from the Acme Journal. There is usually a story hiding in the things we pass every day."
+      "date": "2026-09-03",
+      "body": {
+        "en": "A small observation from the Acme Journal. There is usually a story hiding in the things we pass every day.",
+        "de": "Eine kleine Beobachtung aus dem Acme Journal. In den Dingen, an denen wir täglich vorbeigehen, steckt oft eine Geschichte.",
+        "ja": "Acme Journal の小さな観察記。毎日通り過ぎるものにも、たいてい物語が隠れています。",
+        "fr": "Une observation du journal Acme. Les choses que nous croisons chaque jour cachent souvent une histoire.",
+        "es": "Un apunte de Acme Journal. Las cosas que vemos a diario suelen esconder una historia.",
+        "pt-BR": "Uma observação do Acme Journal. Os objetos pelos quais passamos todo dia costumam guardar uma história.",
+        "zh-CN": "来自 Acme Journal 的日常观察。那些每天擦肩而过的事物，往往藏着故事。"
+      }
     },
     {
       "slug": "materials-that-age",
-      "title": "Materials that get better with time",
-      "description": "Wood, stone, and the traces we leave behind.",
+      "title": {
+        "en": "Materials that get better with time",
+        "de": "Materialien, die mit der Zeit gewinnen",
+        "ja": "歳月とともに味わいを増す素材",
+        "fr": "Des matériaux qui se patinent",
+        "es": "Materiales que mejoran con el tiempo",
+        "pt-BR": "Materiais que melhoram com o tempo",
+        "zh-CN": "越用越好的材料"
+      },
+      "description": {
+        "en": "Wood, stone, and the traces we leave behind.",
+        "de": "Holz, Stein und die Spuren, die wir hinterlassen.",
+        "ja": "木と石、そこに残る私たちの跡。",
+        "fr": "Le bois, la pierre et nos empreintes.",
+        "es": "Madera, piedra y las huellas que dejamos.",
+        "pt-BR": "Madeira, pedra e as marcas que deixamos.",
+        "zh-CN": "木材、石头，以及我们留下的痕迹。"
+      },
       "image": "architecture.jpg",
       "author": "Avery Chen",
-      "date": "Aug 27, 2026",
-      "body": "A small observation from the Acme Journal. There is usually a story hiding in the things we pass every day."
+      "date": "2026-08-27",
+      "body": {
+        "en": "A small observation from the Acme Journal. There is usually a story hiding in the things we pass every day.",
+        "de": "Eine kleine Beobachtung aus dem Acme Journal. In den Dingen, an denen wir täglich vorbeigehen, steckt oft eine Geschichte.",
+        "ja": "Acme Journal の小さな観察記。毎日通り過ぎるものにも、たいてい物語が隠れています。",
+        "fr": "Une observation du journal Acme. Les choses que nous croisons chaque jour cachent souvent une histoire.",
+        "es": "Un apunte de Acme Journal. Las cosas que vemos a diario suelen esconder una historia.",
+        "pt-BR": "Uma observação do Acme Journal. Os objetos pelos quais passamos todo dia costumam guardar uma história.",
+        "zh-CN": "来自 Acme Journal 的日常观察。那些每天擦肩而过的事物，往往藏着故事。"
+      }
     },
     {
       "slug": "ordinary-adventures",
-      "title": "Ordinary adventures",
-      "description": "Good things can happen close to home.",
+      "title": {
+        "en": "Ordinary adventures",
+        "de": "Abenteuer im Alltag",
+        "ja": "日常の冒険",
+        "fr": "Les aventures du quotidien",
+        "es": "Aventuras cotidianas",
+        "pt-BR": "Aventuras do dia a dia",
+        "zh-CN": "日常里的冒险"
+      },
+      "description": {
+        "en": "Good things can happen close to home.",
+        "de": "Das Gute liegt manchmal ganz nah.",
+        "ja": "家の近くにも素敵な発見がある。",
+        "fr": "Les belles découvertes sont parfois toutes proches.",
+        "es": "Las buenas experiencias también están cerca de casa.",
+        "pt-BR": "Boas descobertas também acontecem perto de casa.",
+        "zh-CN": "美好的事也会发生在家门口。"
+      },
       "image": "forest.jpg",
       "author": "Nadia Park",
-      "date": "Aug 20, 2026",
-      "body": "A small observation from the Acme Journal. There is usually a story hiding in the things we pass every day."
+      "date": "2026-08-20",
+      "body": {
+        "en": "A small observation from the Acme Journal. There is usually a story hiding in the things we pass every day.",
+        "de": "Eine kleine Beobachtung aus dem Acme Journal. In den Dingen, an denen wir täglich vorbeigehen, steckt oft eine Geschichte.",
+        "ja": "Acme Journal の小さな観察記。毎日通り過ぎるものにも、たいてい物語が隠れています。",
+        "fr": "Une observation du journal Acme. Les choses que nous croisons chaque jour cachent souvent une histoire.",
+        "es": "Un apunte de Acme Journal. Las cosas que vemos a diario suelen esconder una historia.",
+        "pt-BR": "Uma observação do Acme Journal. Os objetos pelos quais passamos todo dia costumam guardar uma história.",
+        "zh-CN": "来自 Acme Journal 的日常观察。那些每天擦肩而过的事物，往往藏着故事。"
+      }
     },
     {
       "slug": "between-projects",
-      "title": "Between projects",
-      "description": "Making space for the work that comes next.",
+      "title": {
+        "en": "Between projects",
+        "de": "Zwischen zwei Projekten",
+        "ja": "プロジェクトの合間に",
+        "fr": "Entre deux projets",
+        "es": "Entre proyectos",
+        "pt-BR": "Entre projetos",
+        "zh-CN": "项目之间"
+      },
+      "description": {
+        "en": "Making space for the work that comes next.",
+        "de": "Platz für die nächste Aufgabe schaffen.",
+        "ja": "次の仕事のために余白をつくる。",
+        "fr": "Faire de la place au travail à venir.",
+        "es": "Dejar espacio para el siguiente trabajo.",
+        "pt-BR": "Abrir espaço para o próximo trabalho.",
+        "zh-CN": "为下一项工作腾出空间。"
+      },
       "image": "studio.jpg",
       "author": "Elliot Reed",
-      "date": "Aug 13, 2026",
-      "body": "A small observation from the Acme Journal. There is usually a story hiding in the things we pass every day."
+      "date": "2026-08-13",
+      "body": {
+        "en": "A small observation from the Acme Journal. There is usually a story hiding in the things we pass every day.",
+        "de": "Eine kleine Beobachtung aus dem Acme Journal. In den Dingen, an denen wir täglich vorbeigehen, steckt oft eine Geschichte.",
+        "ja": "Acme Journal の小さな観察記。毎日通り過ぎるものにも、たいてい物語が隠れています。",
+        "fr": "Une observation du journal Acme. Les choses que nous croisons chaque jour cachent souvent une histoire.",
+        "es": "Un apunte de Acme Journal. Las cosas que vemos a diario suelen esconder una historia.",
+        "pt-BR": "Uma observação do Acme Journal. Os objetos pelos quais passamos todo dia costumam guardar uma história.",
+        "zh-CN": "来自 Acme Journal 的日常观察。那些每天擦肩而过的事物，往往藏着故事。"
+      }
     },
     {
       "slug": "end-of-summer",
-      "title": "At the edge of summer",
-      "description": "A few things we want to remember.",
+      "title": {
+        "en": "At the edge of summer",
+        "de": "Am Rand des Sommers",
+        "ja": "夏の終わりに",
+        "fr": "Aux portes de l’automne",
+        "es": "Al final del verano",
+        "pt-BR": "No fim do verão",
+        "zh-CN": "夏末时分"
+      },
+      "description": {
+        "en": "A few things we want to remember.",
+        "de": "Was uns in Erinnerung bleiben soll.",
+        "ja": "覚えておきたいいくつかのこと。",
+        "fr": "Quelques souvenirs à garder.",
+        "es": "Algunos recuerdos que queremos conservar.",
+        "pt-BR": "Algumas lembranças que queremos guardar.",
+        "zh-CN": "那些我们想要记住的小事。"
+      },
       "image": "coast.jpg",
       "author": "Avery Chen",
-      "date": "Aug 6, 2026",
-      "body": "A small observation from the Acme Journal. There is usually a story hiding in the things we pass every day."
+      "date": "2026-08-06",
+      "body": {
+        "en": "A small observation from the Acme Journal. There is usually a story hiding in the things we pass every day.",
+        "de": "Eine kleine Beobachtung aus dem Acme Journal. In den Dingen, an denen wir täglich vorbeigehen, steckt oft eine Geschichte.",
+        "ja": "Acme Journal の小さな観察記。毎日通り過ぎるものにも、たいてい物語が隠れています。",
+        "fr": "Une observation du journal Acme. Les choses que nous croisons chaque jour cachent souvent une histoire.",
+        "es": "Un apunte de Acme Journal. Las cosas que vemos a diario suelen esconder una historia.",
+        "pt-BR": "Uma observação do Acme Journal. Os objetos pelos quais passamos todo dia costumam guardar uma história.",
+        "zh-CN": "来自 Acme Journal 的日常观察。那些每天擦肩而过的事物，往往藏着故事。"
+      }
     }
-  ]
+  ],
+  "labels": {
+    "en": {
+      "articles": "Articles",
+      "about": "About",
+      "authors": "Authors",
+      "title": "Title",
+      "author": "Author",
+      "description": "Description",
+      "cover": "Cover",
+      "body": "Body",
+      "editing": "Editing \"{title}\"",
+      "accessibleLabel": "Pages CMS demo: browse the Acme Journal, open an article, edit its description, save and return to the collection."
+    },
+    "de": {
+      "articles": "Artikel",
+      "about": "Über uns",
+      "authors": "Autoren",
+      "title": "Titel",
+      "author": "Autor",
+      "description": "Beschreibung",
+      "cover": "Titelbild",
+      "body": "Text",
+      "editing": "„{title}“ bearbeiten",
+      "accessibleLabel": "Pages-CMS-Demo: Artikel im Acme Journal öffnen, die Beschreibung ändern, speichern und zur Sammlung zurückkehren."
+    },
+    "ja": {
+      "articles": "記事",
+      "about": "このサイトについて",
+      "authors": "著者",
+      "title": "タイトル",
+      "author": "著者",
+      "description": "説明",
+      "cover": "カバー画像",
+      "body": "本文",
+      "editing": "「{title}」を編集中",
+      "accessibleLabel": "Pages CMS のデモ。Acme Journal の記事を開き、説明を編集して保存し、記事一覧に戻ります。"
+    },
+    "fr": {
+      "articles": "Articles",
+      "about": "À propos",
+      "authors": "Auteurs",
+      "title": "Titre",
+      "author": "Auteur",
+      "description": "Description",
+      "cover": "Image de couverture",
+      "body": "Corps du texte",
+      "editing": "Modification de « {title} »",
+      "accessibleLabel": "Démonstration de Pages CMS : ouvrir un article du journal Acme, modifier sa description, enregistrer et revenir à la collection."
+    },
+    "es": {
+      "articles": "Artículos",
+      "about": "Acerca de",
+      "authors": "Autores",
+      "title": "Título",
+      "author": "Autor",
+      "description": "Descripción",
+      "cover": "Portada",
+      "body": "Contenido",
+      "editing": "Editando «{title}»",
+      "accessibleLabel": "Demostración de Pages CMS: abrir un artículo de Acme Journal, editar su descripción, guardar y volver a la colección."
+    },
+    "pt-BR": {
+      "articles": "Artigos",
+      "about": "Sobre",
+      "authors": "Autores",
+      "title": "Título",
+      "author": "Autor",
+      "description": "Descrição",
+      "cover": "Capa",
+      "body": "Conteúdo",
+      "editing": "Editando “{title}”",
+      "accessibleLabel": "Demonstração do Pages CMS: abrir um artigo do Acme Journal, editar a descrição, salvar e voltar à coleção."
+    },
+    "zh-CN": {
+      "articles": "文章",
+      "about": "关于",
+      "authors": "作者",
+      "title": "标题",
+      "author": "作者",
+      "description": "描述",
+      "cover": "封面",
+      "body": "正文",
+      "editing": "正在编辑“{title}”",
+      "accessibleLabel": "Pages CMS 演示：浏览 Acme Journal，打开文章，编辑描述，保存并返回集合。"
+    }
+  }
 }

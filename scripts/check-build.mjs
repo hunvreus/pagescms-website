@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import { JSDOM } from 'jsdom';
 import { existsSync, readFileSync } from 'node:fs';
 import { docUrl } from '../src/lib/menu.js';
 import { languages, localePath, translatedPages } from '../src/lib/site-locales.js';import { readArtifact } from './sync-docs.mjs';
@@ -127,6 +128,24 @@ for (const page of translatedPages) {
     assert.ok(paths.has(path), path);
     const html = readFileSync(`dist${path}index.html`, 'utf8');
     assert.ok(html.includes(`<html lang="${lang.code}">`), path);
+    const document = new JSDOM(html.slice(0, html.indexOf('</head>') + 7)).window.document;
+    const section = page.split('/')[1] || 'home';
+    const suffix = lang.code === 'en' ? '' : '.' + lang.code;
+    const copy = JSON.parse(readFileSync(`src/content/site/${section}${suffix}.json`, 'utf8'));
+    const title = section === 'home' ? copy.title : copy.title + ' | Pages CMS';
+    assert.equal(document.title, title, path);
+    for (const selector of ['meta[name="description"]', 'meta[property="og:description"]', 'meta[name="twitter:description"]']) {
+      assert.equal(document.querySelector(selector)?.content, copy.description, path);
+    }
+    for (const selector of ['meta[property="og:title"]', 'meta[name="twitter:title"]']) {
+      assert.equal(document.querySelector(selector)?.content, title, path);
+    }
+    assert.equal(document.querySelector('meta[property="og:locale"]')?.content, lang.og, path);
+    if (section === 'home') {
+      const graph = JSON.parse(document.querySelector('script[type="application/ld+json"]').textContent)['@graph'];
+      assert.equal(graph.find(node => node['@type'] === 'SoftwareApplication').description, copy.description, path);
+    }
+    document.defaultView.close();
     for (const { code } of languages) {
       const alternate = localePath(code, page);
       assert.ok(html.includes(`hreflang="${code}" href="${origin}${alternate}"`), path);

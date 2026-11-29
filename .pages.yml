@@ -93,6 +93,8 @@ content:
     path: src/content/site/home.json
     i18n: *translatedFile
     fields:
+      - { name: languageSuggestion, label: Language suggestion, type: string }
+      - { name: languageSuggestionLink, label: Language suggestion link, type: string }
       - { name: title, type: string }
       - { name: description, type: text }
       - { name: heading, type: string }
@@ -217,5 +219,41 @@ content:
       - { name: heading, type: string }
       - { name: title, type: string }
       - { name: description, type: string }
+
+  - name: demo
+    label: Homepage demo
+    type: file
+    path: src/content/acme-demo.json
+    i18n: { scheme: fields }
+    fields:
+      - { name: name, type: string }
+      - { name: repo, type: string }
+      - { name: branch, type: string }
+      - name: labels
+        type: object
+        localized: true
+        fields:
+          - { name: articles, type: string }
+          - { name: about, type: string }
+          - { name: authors, type: string }
+          - { name: title, type: string }
+          - { name: author, type: string }
+          - { name: description, type: string }
+          - { name: cover, type: string }
+          - { name: body, type: string }
+          - { name: editing, type: string }
+          - { name: accessibleLabel, type: string }
+      - name: articles
+        type: object
+        list: { min: 1 }
+        fields:
+          - { name: slug, type: string }
+          - { name: title, type: string, localized: true, required: true }
+          - { name: description, type: text, localized: true, required: true }
+          - { name: editedDescription, label: Description typed in the animation, type: text, localized: true }
+          - { name: body, type: rich-text, localized: true }
+          - { name: image, label: Image filename, type: string }
+          - { name: author, type: string }
+          - { name: date, type: date }
 
 # Documentation and navigation are generated from product-owned release artifacts.

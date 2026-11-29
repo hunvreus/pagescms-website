@@ -23,34 +23,35 @@ export const website = () => ({
 });
 
 // Keep in sync with the plans on src/pages/pricing.astro.
-export const softwareApplication = () => ({
+export const softwareApplication = (description, pricingPath, priceUnit) => ({
   '@type': 'SoftwareApplication',
   '@id': `${origin}/#software`,
   name: 'Pages CMS',
   url: `${origin}/`,
   applicationCategory: 'DeveloperApplication',
   operatingSystem: 'Web',
-  description: 'An open-source CMS that edits the Markdown, YAML, JSON and TOML files in your GitHub repository. Every save is a Git commit.',
+  description,
   license: 'https://opensource.org/licenses/MIT',
   codeRepository: repository,
   publisher: { '@id': organizationId },
   offers: [
-    { '@type': 'Offer', name: 'Free', price: '0', priceCurrency: 'USD', url: `${origin}/pricing/` },
+    { '@type': 'Offer', name: 'Free', price: '0', priceCurrency: 'USD', url: new URL(pricingPath, origin).href },
     {
       '@type': 'Offer',
       name: 'Pro',
       price: '29',
       priceCurrency: 'USD',
-      url: `${origin}/pricing/`,
-      priceSpecification: { '@type': 'UnitPriceSpecification', price: '29', priceCurrency: 'USD', unitText: 'per project per month' },
+      url: new URL(pricingPath, origin).href,
+      priceSpecification: { '@type': 'UnitPriceSpecification', price: '29', priceCurrency: 'USD', unitText: priceUnit },
     },
   ],
 });
 
 const plain = (text) => String(text).replace(/\[([^\]]+)\]\([^)]+\)/g, '$1').replace(/`([^`]+)`/g, '$1').trim();
 
-export const faqPage = (items) => ({
+export const faqPage = (items, language = 'en') => ({
   '@type': 'FAQPage',
+  inLanguage: language,
   mainEntity: items.map(({ question, answer }) => ({
     '@type': 'Question',
     name: plain(question),

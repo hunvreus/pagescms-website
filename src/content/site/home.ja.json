@@ -136,5 +136,7 @@
       "question": "Pages CMS をセルフホストできますか？",
       "answer": "はい。オープンソース版は Vercel、Netlify、Cloudflare、Node.js サーバーで動作します。Pro ロール、クラウドストレージ、AI 設定生成、REST API、MCP サーバーはホスト版専用です。"
     }
-  ]
+  ],
+  "languageSuggestion": "このページは日本語でもご覧いただけます。",
+  "languageSuggestionLink": "日本語で見る"
 }
