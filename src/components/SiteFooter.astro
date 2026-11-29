@@ -42,7 +42,7 @@ const groups = [
         <div data-popover data-side="top" data-align="start" aria-hidden="true" class="min-w-40 sm:start-auto! sm:end-0!">
           <div role="menu" id="footer-languages" aria-label={shared.language}>
             {languages.map(language => (
-              <a href={localePath(language.code, base)} lang={language.code} hreflang={page ? language.code : undefined} aria-current={locale === language.code ? 'page' : undefined} id={`footer-language-${language.code}`} data-language={language.code} role="menuitem" tabindex="-1" class="justify-between">
+              <a href={localePath(language.code, base)} lang={language.code} hreflang={page ? language.code : undefined} aria-current={locale === language.code ? 'page' : undefined} id={`footer-language-${language.code}`} data-language={language.code} role="menuitem" tabindex="-1" class="justify-between [&.active]:bg-accent">
                 {language.name}
                 {locale === language.code && <Fragment set:html={hugeicon('check', 'size-4')} />}
               </a>
