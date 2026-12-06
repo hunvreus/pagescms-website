@@ -94,7 +94,7 @@ console.log(`Verified ${core.files.size + hosted.files.size} docs, search, Pro m
 // The sitemap should list canonical HTML pages, excluding redirects and previews.
 const origin = 'https://pagescms.org';
 const imageOrigin = paid.includes('href="https://staging-app.pages-cms.workers.dev/"')
-  ? 'https://staging-website.pages-cms.workers.dev'
+  ? 'https://beta-website.pages-cms.workers.dev'
   : origin;
 const sitemapIndex = readFileSync('dist/sitemap-index.xml', 'utf8');
 assert.equal(readFileSync('dist/sitemap.xml', 'utf8'), sitemapIndex);
