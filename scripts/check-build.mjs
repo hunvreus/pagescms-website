@@ -13,6 +13,10 @@ for (const [path] of [...core.files, ...hosted.files]) {
   assert.ok(existsSync(`dist${docUrl(slug)}index.html`), `Missing HTML: ${slug}`);
   assert.ok(existsSync(`dist/docs/${slug}.md`), `Missing Markdown: ${slug}`);
 }
+const pricingPage = new JSDOM(readFileSync('dist/pricing/index.html', 'utf8')).window.document;
+const proLink = new URL(pricingPage.querySelector('[data-pro-link]').href);
+assert.equal(proLink.pathname, '/');
+assert.equal(proLink.searchParams.get('upgrade'), pricingPage.querySelector('input[name="billing-period"]:checked').value);
 const paid = readFileSync('dist/docs/guides/cloud-storage/index.html', 'utf8');
 assert.match(paid, /Only available with a <a href="\/pricing\/"[^>]*>Pro subscription<\/a> on <a [^>]*>hosted Pages CMS<\/a>/);
 const sidebar = paid.match(/<aside id="sidebar"[\s\S]*?<\/aside>/)?.[0];

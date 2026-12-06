@@ -12,7 +12,7 @@ const Check = hugeicon('check', 'mt-0.5 size-4 shrink-0');
 
 const plans = [
   {name:'Free',price:'$0',href:appUrl,soon:false,...pricing.plans.free},
-  {name:'Pro',price:'$24',href:appUrl,soon:false,...pricing.plans.pro},
+  {name:'Pro',price:'$24',href:new URL('/?upgrade=year', appUrl).href,soon:false,...pricing.plans.pro},
   {name:'Business',unit:'',price:'',href:'mailto:contact@pagescms.org?subject=Business%20plan%20waitlist',soon:true,...pricing.plans.business},
 ];
 const rows = [
@@ -44,7 +44,7 @@ const faqs = pricing.faqs;
           {plan.unit && <div class="text-xs text-muted-foreground"><p>{plan.unit}</p>{plan.name === 'Pro' && <p data-billing-detail data-yearly={pricing.billedYearly}>{pricing.billedYearly}</p>}</div>}
         </div>
       </div>
-      <a href={plan.href} class="btn mt-5 w-full" data-size="lg" data-variant={plan.name==='Pro'?undefined:'outline'}>{plan.cta}</a>
+      <a href={plan.href} data-pro-link={plan.name==='Pro' ? '' : undefined} class="btn mt-5 w-full" data-size="lg" data-variant={plan.name==='Pro'?undefined:'outline'}>{plan.cta}</a>
       <ul class="mt-7 space-y-3">{plan.items.map(item => <li class="flex gap-3 text-sm leading-relaxed"><Fragment set:html={Check} /><span>{item}</span></li>)}</ul>
     </article>)}
   </section>
@@ -67,15 +67,23 @@ const faqs = pricing.faqs;
   <ClosingCTA />
 </MarketingPage>
 <script>
-  document.querySelectorAll<HTMLInputElement>('input[name="billing-period"]').forEach((input) => {
-    input.addEventListener('change', () => {
-      const yearly = input.value === 'year';
-      const price = document.querySelector('[data-pro-price]');
-      const detail = document.querySelector<HTMLElement>('[data-billing-detail]');
-      if (price) price.textContent = yearly ? '$24' : '$29';
-      price?.parentElement?.classList.toggle('items-center', yearly);
-      price?.parentElement?.classList.toggle('items-baseline', !yearly);
-      if (detail) detail.textContent = yearly ? detail.dataset.yearly! : '';
-    });
-  });
+  function syncPeriod() {
+    const input = document.querySelector<HTMLInputElement>('input[name="billing-period"]:checked');
+    if (!input) return;
+    const yearly = input.value === 'year';
+    const link = document.querySelector<HTMLAnchorElement>('[data-pro-link]');
+    if (link) {
+      const url = new URL(link.href);
+      url.searchParams.set('upgrade', input.value);
+      link.href = url.href;
+    }
+    const price = document.querySelector('[data-pro-price]');
+    const detail = document.querySelector<HTMLElement>('[data-billing-detail]');
+    if (price) price.textContent = yearly ? '$24' : '$29';
+    price?.parentElement?.classList.toggle('items-center', yearly);
+    price?.parentElement?.classList.toggle('items-baseline', !yearly);
+    if (detail) detail.textContent = yearly ? detail.dataset.yearly! : '';
+  }
+  document.querySelectorAll('input[name="billing-period"]').forEach(input => input.addEventListener('change', syncPeriod));
+  window.addEventListener('pageshow', syncPeriod);
 </script>
