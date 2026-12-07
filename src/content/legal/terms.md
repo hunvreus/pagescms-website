@@ -5,7 +5,7 @@ Please read these terms and conditions carefully before using Our Service.
 
 A Pro subscription applies to one Pages CMS project. The checkout shows the price, currency, and billing interval before you subscribe. Subscriptions renew automatically until canceled. You can cancel renewal in Pages CMS and keep paid access through the current paid period. See [Plans and billing](/docs/billing/).
 
-You must have permission to connect a repository, invite collaborators, and submit repository content for processing. Review the [Privacy Policy](/privacy/) for how hosted Pages CMS handles repository access, billing, and AI configuration generation.
+You must have permission to connect a repository, invite collaborators, and submit repository content for processing. Review the [Privacy Policy](/privacy/) for how hosted Pages CMS handles repository access, billing, and AI configuration generation. The [Data Processing Addendum](/data-processing/) forms part of these Terms and applies when Pages CMS processes personal data on your behalf.
 
 ## Interpretation and Definitions
 
@@ -21,7 +21,7 @@ For the purposes of these Terms and Conditions:
 
 * **Country** refers to: Singapore
 
-* **Company** (referred to as either "the Company", "We", "Us" or "Our" in this Agreement) refers to Pages CMS.
+* **Company** (referred to as either "the Company", "We", "Us" or "Our" in this Agreement) refers to Rotsu Pte. Ltd., operating Pages CMS, 68 Circular Road, #02-01, Singapore 049422.
 
 * **Device** means any device that can access the Service such as a computer, a cellphone or a digital tablet.
 
@@ -117,4 +117,4 @@ By continuing to access or use Our Service after those revisions become effectiv
 
 If you have any questions about these Terms and Conditions, You can contact us by email: contact@pagescms.org
 
-*Last updated: November 5, 2026*
+*Last updated: December 7, 2026*
