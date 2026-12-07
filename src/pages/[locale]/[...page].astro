@@ -7,7 +7,7 @@ import comparisons from '../../content/comparisons.json';
 
 export function getStaticPaths() {
   const paths = [
-    ...translatedPages, '/terms/', '/privacy/', '/compare/', '/home-full-app/',
+    ...translatedPages, '/terms/', '/privacy/', '/data-processing/', '/compare/', '/home-full-app/',
     ...comparisons.map(({ slug }) => `/compare/${slug}/`),
   ];
   return languages.filter(({ code }) => code !== 'en').flatMap(({ code }) =>

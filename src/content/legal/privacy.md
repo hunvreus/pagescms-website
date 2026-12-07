@@ -11,6 +11,8 @@ If you subscribe to a paid plan, Stripe processes checkout and payment details. 
 
 When you request AI configuration generation, Pages CMS sends a limited sample of repository paths and file content to OpenAI to draft a configuration. Use this feature only on repositories you are authorized to share for that purpose. Supported configuration imports can run without AI generation. See [Auto-configure](/docs/guides/auto-configure/).
 
+When Pages CMS processes personal data in your repositories and projects on your behalf, it acts as your processor under the [Data Processing Addendum](/data-processing/), which lists its subprocessors.
+
 ## Interpretation and Definitions
 
 ### Interpretation
@@ -25,7 +27,7 @@ For the purposes of this Privacy Policy:
 
 * **Affiliate** means an entity that controls, is controlled by or is under common control with a party, where "control" means ownership of 50% or more of the shares, equity interest or other securities entitled to vote for election of directors or other managing authority.
 
-* **Company** (referred to as either "the Company", "We", "Us" or "Our" in this Agreement) refers to Pages CMS.
+* **Company** (referred to as either "the Company", "We", "Us" or "Our" in this Agreement) refers to Rotsu Pte. Ltd., operating Pages CMS, 68 Circular Road, #02-01, Singapore 049422.
 
 * **Cookies** are small files that are placed on Your computer, mobile device or any other device by a website, containing the details of Your browsing history on that website among its many uses.
 
@@ -223,4 +225,4 @@ You are advised to review this Privacy Policy periodically for any changes. Chan
 
 If you have any questions about this Privacy Policy, You can contact us by email: contact@pagescms.org
 
-*Last updated: November 5, 2026*
+*Last updated: December 7, 2026*

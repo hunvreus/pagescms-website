@@ -122,7 +122,7 @@ for (const url of urls) {
   assert.deepEqual([png.readUInt32BE(16), png.readUInt32BE(20)], [1200, 630], imagePath);
   assert.doesNotMatch(html, /name="robots" content="[^"]*noindex|http-equiv="refresh"/i, url.pathname);
 }
-for (const path of ['/', '/pricing/', '/privacy/', '/terms/', '/docs/', '/compare/decap/']) assert.ok(paths.has(path), path);
+for (const path of ['/', '/pricing/', '/privacy/', '/terms/', '/data-processing/', '/docs/', '/compare/decap/']) assert.ok(paths.has(path), path);
 for (const path of ['/chat/', '/tos/', '/home-full-app/', ...redirects.keys()]) assert.ok(!paths.has(path), path);
 console.log(`Verified ${paths.size} canonical sitemap pages.`);
 
@@ -162,7 +162,7 @@ for (const page of translatedPages) {
 }
 
 // Language switches on English-only pages serve the original content at the selected prefix.
-for (const base of [...paths].filter(path => ['/terms/', '/privacy/'].includes(path) || path.startsWith('/compare/'))) {
+for (const base of [...paths].filter(path => ['/terms/', '/privacy/', '/data-processing/'].includes(path) || path.startsWith('/compare/'))) {
   for (const { code } of languages.filter(language => language.code !== 'en')) {
     const localized = localePath(code, base);
     const html = readFileSync(`dist${localized}index.html`, 'utf8');
