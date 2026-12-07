@@ -77,6 +77,9 @@
 /docs/configuration/text-field/
 /docs/configuration/uuid-field/
 /docs/custom-fields/
+/docs/development
+/docs/development.md
+/docs/development/
 /docs/development/authentication.md
 /docs/development/authentication/
 /docs/development/caching.md
@@ -92,6 +95,12 @@
 /docs/guides/creating-a-custom-field/
 /docs/guides/creating-custom-field.md
 /docs/guides/creating-custom-field/
+/docs/guides/creating-github-app
+/docs/guides/creating-github-app.md
+/docs/guides/creating-github-app/
+/docs/guides/environment-variables
+/docs/guides/environment-variables.md
+/docs/guides/environment-variables/
 /docs/guides/github-app/
 /docs/guides/install-vercel/
 /docs/guides/installing.md
@@ -110,6 +119,7 @@
 /docs/quick-start
 /docs/quick-start.md
 /docs/quick-start/
+/favicon.ico
 /llms-full.txt
 /llms.txt
 /media/screenshot.png
