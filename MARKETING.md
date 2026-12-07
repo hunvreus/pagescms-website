@@ -1,6 +1,14 @@
 # Marketing
 
-How pagescms.org gets found in search engines and AI assistants: what we know, what we publish and how we measure it. Copy, metadata and design rules for marketing pages are in [AGENTS.md](AGENTS.md#marketing-pages). This file covers strategy and the backlog.
+This file tracks how people find Pages CMS and how a hosted project moves from Free to Pro. Copy, metadata and design rules for marketing pages are in [AGENTS.md](AGENTS.md#marketing-pages).
+
+## Pro conversion
+
+Invitations are free. Show why a manager might pay by walking through an editor who can update posts while site settings stay locked.
+
+- Ask buyers what triggered the purchase. Follow up individually with people who requested that feature.
+- Align the GitHub App listing and release walkthrough with pricing. Respect email preferences and suppressions.
+- Measure pricing clicks, project selections, plan views, checkout loads and first payments by entry point. Check that free invitations still succeed.
 
 ## Facts every page agrees on
 
@@ -19,8 +27,8 @@ AI answers repeat whatever facts pages state, so every page uses these and they 
 
 - 12 months: 31.1K clicks, 267K impressions. About 24.2K clicks are brand searches ("pages cms", "pagecms" and so on). Non-brand searches: about 1.4K clicks from 79K impressions.
 - Non-brand demand exists, but we rank too low to get clicks. For example: "static site cms" (4.7K impressions, position 11.5), "cms for static site" (2.3K, 9.3), "static cms" (2.2K, 7.7), "vercel cms" (2.1K, 22.7), "git based cms" (1.9K, 28.7), "github cms" (935, 9.4), "astro cms" (751, 26), "jekyll cms" (53.5), "hugo cms" (31.5).
-- Generative AI features, last 3 months: 15.5K clicks, 71.2K impressions. Daily AI impressions grew from about 100 to 600–800.
-- AI Mode sends prompt-shaped queries. Astro ones alone add up to about 4K impressions with almost no clicks: "what are the best git-based cmss for astro?", "are there cmss for astro that work well with a git workflow?", "best astro cms for a landing page", "how to add a cms to an astro site", "what astro cmss support content collections?", "i build astro sites for clients…". There are also follow-ups after an answer: "is it free?", "where can i try it?", "decap cms alternative", "keystatic alternative".
+- The three-month Web Performance report showed 15.5K clicks and 71.2K impressions. Use the separate Generative AI report to establish an AI-specific baseline.
+- Searches containing “Astro” produced 5.27K impressions and 66 clicks over 12 months. All 66 clicks went to the homepage. The queries include questions about Git workflows, adding a CMS to an existing site, content collections and giving clients editing access. The Web report alone cannot identify which search experience produced a query.
 - We are already listed in Astro's CMS guides (with a dedicated page) and on jamstack.org.
 
 ## Principles
@@ -80,7 +88,7 @@ Order: Astro first (largest prompt volume), then the static-site hub, then GitHu
   > Read https://pagescms.org/llms-full.txt. Then inspect this repository, find where content and media live, and write a `.pages.yml` that lets editors manage them in Pages CMS. Use only field types and options documented there. When done, tell me to commit it and open https://app.pagescms.org to connect the repository.
 
 - **MCP and REST at launch.** Publish install snippets on `/docs/mcp/`: an "Add to Cursor" deeplink, a VS Code install link, the `claude mcp add --transport http pagescms https://app.pagescms.org/mcp` command, and a generic remote-server config. Submit to the official MCP registry and the Claude and ChatGPT connector directories where eligible. A `/.well-known/mcp/server-card.json` on the app is a draft proposal (SEP-1649): cheap to add, but not a standard yet.
-- **App domain.** `app.pagescms.org` is `noindex`, which is correct. Leave it crawlable so Google sees the `noindex`. Decide whether `editor.pagescms.org` and `demo.pagescms.org` should be indexed. Both currently show up in search.
+- **App domain.** Keep hosted project and sign-in URLs out of search with `X-Robots-Tag: noindex`. Allow crawling so Google can read the header. Verify it on a deep project URL after deployment.
 - **Crawlers.** `robots.txt` allows everything. Keep Cloudflare's AI-bot blocking and managed robots.txt off for the website.
 
 ## Off-site
@@ -104,7 +112,7 @@ Prompt panel: best CMS for Astro; Git-based CMS for Astro; CMS for a Hugo site; 
 
 ## Backlog
 
-Done (2026-11-27, not yet deployed):
+Shipped with the 3.0 website:
 
 - Real 301s: the build writes `dist/_redirects` from `astro.config.mjs`, including Markdown exports (`/docs/a.md`). `scripts/indexed-urls.txt` (every URL Search Console reported, plus every URL linked from the pre-3.0 site) is checked by `npm run check:build`.
 - One canonical per page (docs printed two).
