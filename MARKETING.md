@@ -1,6 +1,6 @@
 # Marketing
 
-This file tracks how people find Pages CMS and how a hosted project moves from Free to Pro. Copy, metadata and design rules for marketing pages are in [AGENTS.md](AGENTS.md#marketing-pages).
+This file tracks how people find Pages CMS and how a hosted project moves from Free to Pro. See [page guidelines](#page-guidelines) for copy, metadata and design.
 
 ## Pro conversion
 
@@ -109,6 +109,37 @@ Order: Astro first (largest prompt volume), then the static-site hub, then GitHu
 | Attribution | Signup question "How did you hear about Pages CMS?" with an "AI assistant (which one? what did you ask?)" option | Ongoing |
 
 Prompt panel: best CMS for Astro; Git-based CMS for Astro; CMS for a Hugo site; CMS for Jekyll/GitHub Pages; simple CMS for a static site; Decap CMS alternative; TinaCMS alternative; Keystatic alternative; headless CMS that stores content in GitHub; let clients edit an Astro site without breaking it; is Pages CMS free; Pages CMS vs Decap.
+
+## Page guidelines
+
+Applies to the homepage, pricing, help, compare and legal pages (`src/pages`, `src/components`).
+
+### Copy
+
+- Lead with the core idea: your content stays as files in your repository. There is no separate database, content API or system to migrate to.
+- Name the concrete thing (Markdown, `.pages.yml`, a commit, an email invite). Avoid vague claims such as "a proper editing experience".
+- Do not weaken accuracy for marketing. Plan limits, hosted-only features and "Soon" items must match the product and `/pricing/`.
+- Prices: show `$0` / `$29` in price displays with `per project per month` for monthly per-project pricing; write `US$29` in running prose.
+- Product mock-ups are decoration for assistive tech and crawlers. Do not use heading elements (`h1`–`h6`) inside demo UI. Use `p`/`div` with heading styles.
+- Content duplicated for marquees or loops gets `aria-hidden="true"` and `tabindex="-1"` on interactive children.
+
+### Metadata and SEO
+
+- Every page goes through `MarketingPage` (or `MarketingMetadata` for the homepage) with a unique `title` and a 120–160 character `description`.
+- Titles use `Page | Pages CMS`, matching the docs. Pass `fullTitle` when the title already contains "Pages CMS" (e.g. `Pages CMS vs Decap CMS`).
+- Exactly one `h1` per page. Section titles are `h2`, sub-sections `h3`.
+- `noindex` pages get no canonical. Indexable pages get a self-referencing canonical with a trailing slash.
+- Structured data comes from `src/lib/structured-data.js` via the `structuredData` prop. Only describe what the page visibly says: no invented ratings, reviews or counts. FAQ JSON-LD must mirror the questions rendered on the page; keep the `SoftwareApplication` offers in sync with `/pricing/`.
+- New compare pages add an entry in `src/content/comparisons.json`, including a unique `description`.
+- Social images: marketing pages all use the brand card `public/assets/social-card.png`. Docs pages get a generated card (green, logo, "Docs › Group › Submenu" trail from `src/lib/docs-trail.js`, title, description) from `src/pages/og/docs/[...slug].png.ts`, wired through RSD's `site.pageSocialImage` in `astro.config.mjs`.
+- Redirect every moved URL in `astro.config.mjs`; the build writes them to `dist/_redirects` as 301s for Cloudflare. Redirected and preview pages stay out of the sitemap. `scripts/indexed-urls.txt` lists URLs Google has indexed; `check:build` fails if one stops resolving.
+- After changes, run `npm run build` and validate the JSON-LD of a changed page (e.g. with the Rich Results Test or Schema.org validator).
+
+### Design
+
+- Use theme tokens from `src/styles/theme.css` (`bg-background`, `text-muted-foreground`, `border`) rather than raw colors, and check both light and dark mode.
+- Type scale: page `h1` `text-4xl sm:text-5xl font-medium tracking-tight`; section `h2` `text-3xl sm:text-4xl`; card titles `text-lg font-medium`. Body copy `text-base leading-relaxed text-muted-foreground`.
+- Check every change at 375px wide: no horizontal page scroll, demos readable or deliberately cropped with a fade, and tap targets of at least 40px.
 
 ## Backlog
 
