@@ -21,3 +21,5 @@ src/generated/
 video/public/*.mp4
 video/renders/
 video/stills/
+
+/release-inputs/.pack-*/
