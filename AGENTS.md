@@ -13,4 +13,4 @@
 
 - Add regression cases beside related `scripts/*.test.mjs` tests. Use `node --test scripts/<file>.test.mjs` for a focused run. Check generated pages and exports in `scripts/check-build.mjs` when behavior depends on rendered output.
 - Follow the [validation instructions](README.md#validation). For UI changes, check desktop and mobile layouts, theme switching, navigation and search in a browser.
-- Follow the [publishing procedure](README.md#publishing). Merging to `main` can deploy production. Obtain explicit approval first.
+- Follow the [publishing procedure](README.md#publishing). Obtain explicit approval before promoting a staged commit to production.
