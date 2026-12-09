@@ -12,6 +12,8 @@
     "build:staging": "PUBLIC_APP_URL=https://staging-app.pages-cms.workers.dev PUBLIC_WEBSITE_URL=https://beta-website.pages-cms.workers.dev sh scripts/build-cloudflare.sh",
     "deploy:preview": "npx wrangler@4 preview --worker-name website --name beta --config wrangler.production.jsonc",
     "preview": "astro preview --host 127.0.0.1",
+    "validate": "sh scripts/build-cloudflare.sh --test",
+    "validate:local": "npm test && npm run build && npm run check:build",
     "test": "node --test scripts/*.test.mjs",
     "check:build": "node scripts/check-build.mjs",
     "build:cloudflare": "sh scripts/build-cloudflare.sh"
