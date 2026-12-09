@@ -3,6 +3,17 @@ import { mkdtempSync, renameSync, rmSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import { writeArchive } from './docs-archive.mjs';
 
+if (process.argv.includes('--rebuild')) {
+  if (process.env.PAGESCMS_REFERENCE_DIR || process.env.PAGESCMS_HOSTED_REFERENCE_DIR) {
+    throw new Error('Unset reference directory overrides to rebuild sibling projects, or use npm run docs:pack for existing references.');
+  }
+  for (const cwd of ['../pagescms', '../pagescms-hosted']) {
+    for (const script of ['reference:build', 'reference:check']) {
+      execFileSync('pnpm', [script], { cwd, stdio: 'inherit' });
+    }
+  }
+}
+
 const staging = mkdtempSync(resolve('release-inputs/.pack-'));
 const archive = join(staging, 'public-docs.tar.gz');
 try {

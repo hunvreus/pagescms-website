@@ -4,6 +4,7 @@
   "private": true,
   "type": "module",
   "scripts": {
+    "docs:update": "node scripts/pack-docs.mjs --rebuild",
     "docs:pack": "node scripts/pack-docs.mjs",
     "docs:sync": "node scripts/sync-docs.mjs",
     "predev": "npm run docs:sync && node scripts/sync-demo-labels.mjs",

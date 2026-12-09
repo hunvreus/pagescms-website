@@ -64,6 +64,8 @@ Staging runs as the [beta Preview](https://beta-website.pages-cms.workers.dev) o
 
 Workers Builds runs `npm run build:cloudflare` on `main`, then deploys production with `npx wrangler@4 deploy --config wrangler.production.jsonc`. Both [pagescms.org](https://pagescms.org) and [website.pages-cms.workers.dev](https://website.pages-cms.workers.dev) serve production.
 
-Cloudflare builds use the generated public documentation in `release-inputs/public-docs.tar.gz`. To refresh it, rebuild and check both product references as described above, then run `npm run docs:pack`. The command accepts the same reference directory overrides as local development. It packages the manifests and their listed files with normalized metadata. It extracts the new archive, tests and builds the site against it, and replaces the previous archive only after verification succeeds. Review and commit the archive with the documentation release.
+Cloudflare builds use the generated public documentation in `release-inputs/public-docs.tar.gz`. Run `npm run docs:update` here to rebuild and check both sibling projects’ references and refresh the archive. Install dependencies in all three repositories first. To package existing references, use `npm run docs:pack` with the same directory overrides as local development.
+
+Both commands package the manifests and their listed files with normalized metadata. They extract the new archive, test and build the site against it, and replace the previous archive only after verification succeeds. Review and commit the archive with the documentation release.
 
 Coordinate publication with the hosted feature rollout. Verify the production project Billing screen before advertising a specific Pro price, and have the service owner review the updated privacy and terms pages. Preserve the previous static deployment for rollback.
