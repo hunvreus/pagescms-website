@@ -1,17 +1,10 @@
 # Contributing to the Pages CMS website
 
-Keep changes focused and test them locally before submitting.
+We welcome bug reports and feature requests. We don't accept external pull requests.
 
-Public documentation belongs in the owning OSS or hosted repository. Build its reference artifact, then synchronize and verify this website as described in README.md. Do not edit generated Markdown or navigation here.
+Search [existing issues](https://github.com/hunvreus/pagescms-website/issues) first. If you open a new issue, keep it short.
 
-Use Astro, ReallySimpleDocs public integration/component APIs, and documented Basecoat markup. Keep app theme tokens in `src/styles/theme.css`.
+- For bugs, include the version or environment, steps to reproduce, what you expected and what happened. Include a minimal example when possible.
+- For feature requests, describe the problem, who encounters it and what you've tried.
 
-Before submitting:
-
-```sh
-npm test
-npm run build
-npm run check:build
-```
-
-For UI changes, check desktop/mobile layouts, theme switching, navigation, and search in a browser.
+Remove credentials and private data from examples and logs.
