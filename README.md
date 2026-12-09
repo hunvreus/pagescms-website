@@ -50,11 +50,9 @@ Each translated marketing page uses its JSON `title` and `description` for searc
 
 ## Validation
 
-```sh
-npm test
-npm run build
-npm run check:build
-```
+Run `npm run validate` to test and build with the checked-in release archive. This works without sibling product checkouts.
+
+When editing product docs, rebuild both references as described in [local setup](#run-locally), then run `npm run validate:local`. This checks the local inputs without replacing the release archive.
 
 Tests cover artifact validation, source ownership, navigation merging, page metadata and RDS adaptation. Output checks cover all docs routes (including the unlisted reference), Pro notices, search input, Markdown/LLM exports, redirects and internal links/fragments. Browser checks cover search, badges, copy controls, theme switching, and the mobile sidebar.
 

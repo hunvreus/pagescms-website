@@ -6,6 +6,12 @@ Public documentation belongs in the owning OSS or hosted repository. Build its r
 
 Use Astro, ReallySimpleDocs public integration/component APIs, and documented Basecoat markup. Keep app theme tokens in `src/styles/theme.css`.
 
-Run `npm run validate` to test and build with the checked-in release archive. When changing product docs, run `npm run validate:local` against the freshly generated references instead. See [local setup](README.md#run-locally) for paths.
+Before submitting:
+
+```sh
+npm test
+npm run build
+npm run check:build
+```
 
 For UI changes, check desktop/mobile layouts, theme switching, navigation, and search in a browser.
