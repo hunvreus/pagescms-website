@@ -164,3 +164,7 @@ Next:
 8. Monthly measurement routine, and a quarterly review of comparison and framework pages.
 
 Not doing: a `Disallow` in the app's `robots.txt`. `app.pagescms.org` is `noindex`, and Google has to be able to crawl it to see that and drop the pages it already indexed. A missing `robots.txt` already means "allow".
+
+## Product imagery
+
+Use screenshots, crops or faithful static excerpts of the app. Match actual components, labels, icons, spacing and states. Show app content without browser chrome. Apply rounded borders and fades with Tailwind utilities. Avoid changing app data to stage a capture.

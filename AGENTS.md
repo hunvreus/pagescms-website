@@ -1,6 +1,15 @@
 # Pages CMS website
 
-- This repository owns marketing pages and documentation rendering. Edit public documentation and navigation in the owning product repository. Never hand-edit generated inputs.
-- Follow [contributing](CONTRIBUTING.md) for checks and presentation. Read [MARKETING.md](MARKETING.md) for marketing or SEO work.
-- Read [ARCHITECTURE.md](ARCHITECTURE.md) when changing the documentation pipeline or navigation. Record consequential or surprising decisions and their rationale there.
-- See the [README](README.md) for local reference inputs and publishing. Merging to `main` can deploy production. Obtain explicit approval first.
+## Architecture and content
+
+- Read [ARCHITECTURE.md](ARCHITECTURE.md) before changing the documentation pipeline or navigation. Record consequential or surprising decisions and their rationale there.
+- This site renders product documentation. Edit public pages and navigation in the owning product repository. Rebuild its reference and verify the combined site. Never hand-edit generated inputs.
+- Use Astro, public ReallySimpleDocs APIs, documented Basecoat markup and Hugeicons. Keep theme tokens in `src/styles/theme.css`.
+- Preserve keyboard focus, history, copy controls and announcements during documentation navigation. Keep ordinary links usable without JavaScript. Use green availability notices with an information icon and no title.
+- Follow [MARKETING.md](MARKETING.md) for marketing, imagery and SEO.
+
+## Testing and publishing
+
+- Add regression cases beside related `scripts/*.test.mjs` tests. Use `node --test scripts/<file>.test.mjs` for a focused run. Check generated pages and exports in `scripts/check-build.mjs` when behavior depends on rendered output.
+- Follow the [validation instructions](README.md#validation). For UI changes, check desktop and mobile layouts, theme switching, navigation and search in a browser.
+- Follow the [publishing procedure](README.md#publishing). Merging to `main` can deploy production. Obtain explicit approval first.
