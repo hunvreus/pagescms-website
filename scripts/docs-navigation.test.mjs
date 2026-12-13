@@ -4,7 +4,7 @@ import test from 'node:test';
 import { JSDOM } from 'jsdom';
 import { isDocsLink, prepareDocsResponse, cleanHistoryContent, installDocsNavigation } from '../src/lib/docs-navigation.js';
 
-const page = title => `<!doctype html><html><head><title>${title}</title><meta name="description" content="${title} description"><meta property="og:title" content="${title}"></head><body><aside id="sidebar"><details open><summary>Fields</summary><a href="/docs/first/">First</a><a href="/docs/second/">Second</a></details></aside><main id="content"><article><h1>${title}</h1><h2 id="details">Details</h2><pre><code>example</code></pre></article><aside><a href="#details" data-toc-link>Details</a></aside></main><div id="results"></div></body></html>`;
+const page = title => `<!doctype html><html><head><title>${title}</title><meta name="description" content="${title} description"><meta property="og:title" content="${title}"><link rel="alternate" type="text/markdown" href="/docs/${title.toLowerCase()}.md"></head><body><aside id="sidebar"><details open><summary>Fields</summary><a href="/docs/first/">First</a><a href="/docs/second/">Second</a></details></aside><main id="content"><article><h1>${title}</h1><h2 id="details">Details</h2><pre><code>example</code></pre></article><aside><a href="#details" data-toc-link>Details</a></aside></main><div id="results"></div></body></html>`;
 const dom = () => new JSDOM(page('First'), { url: 'https://pagescms.test/docs/first/', pretendToBeVisual: true });
 const emit = (view, name, detail) => view.document.dispatchEvent(new view.CustomEvent(`htmx:${name}`, { detail }));
 
@@ -84,6 +84,7 @@ test('swaps update metadata, current sidebar links, focus and dynamically added 
   window.document.title = 'Second';
   emit(window, 'afterSettle', { elt: window.document.querySelector('#content'), xhr });
   assert.equal(window.document.querySelector('meta[name="description"]').content, 'Second description');
+  assert.equal(window.document.querySelector('link[type="text/markdown"]').getAttribute('href'), '/docs/second.md');
   assert.equal(window.document.querySelector('#sidebar [aria-current="page"]').pathname, '/docs/second/');
   assert.equal(window.document.activeElement.tagName, 'H1');
   assert.equal(scrolls, 1);

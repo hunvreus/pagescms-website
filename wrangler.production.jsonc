@@ -1,5 +1,6 @@
 {
   "name": "website",
+  "main": "./src/worker.js",
   "account_id": "019a8d102aaba977c4a62ede7d8c6a7a",
   "compatibility_date": "2026-10-07",
   "workers_dev": true,
@@ -8,6 +9,8 @@
   "routes": [{ "pattern": "pagescms.org", "custom_domain": true }],
   "assets": {
     "directory": "./dist",
+    "binding": "ASSETS",
+    "run_worker_first": ["/*", "!/_astro/*", "!/assets/*", "!/og/*", "!/logos/*", "!/media/*"],
     "not_found_handling": "404-page"
   }
 }

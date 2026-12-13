@@ -2,3 +2,8 @@ User-agent: *
 Allow: /
 
 Sitemap: https://pagescms.org/sitemap-index.xml
+
+# Markdown directory: https://pagescms.org/llms.txt
+# Full documentation: https://pagescms.org/llms-full.txt
+# Configuration reference: https://pagescms.org/docs/reference.md
+# Request a page with Accept: text/markdown or follow its Markdown alternate.

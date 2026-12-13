@@ -1,5 +1,6 @@
 ---
 import { toJsonLd } from '../lib/structured-data.js';
+import { markdownPath } from 'reallysimpledocs/markdown';
 import { siteRoute, languages, localePath } from '../lib/site-locales.js';
 const { language, page } = siteRoute(Astro.url.pathname);
 interface Props {
@@ -24,6 +25,10 @@ const image = new URL('/assets/social-card.png', import.meta.env.PUBLIC_WEBSITE_
 <title>{title}</title>
 <meta name="description" content={description} />
 {noindex ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={url} />}
+{!noindex && <>
+  <link rel="alternate" type="text/markdown" href={new URL(markdownPath('/', url.pathname.slice(1)), Astro.site)} />
+  <link rel="describedby" type="text/plain" href={new URL('/llms.txt', Astro.site)} />
+</>}
 {page && !noindex && <>
   {languages.map(({ code }) => <link rel="alternate" hreflang={code} href={new URL(localePath(code, page), Astro.site)} />)}
   <link rel="alternate" hreflang="x-default" href={new URL(page, Astro.site)} />

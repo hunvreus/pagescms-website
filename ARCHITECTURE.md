@@ -16,6 +16,12 @@ Local development can consume sibling reference builds. Production uses the chec
 
 Edit the source page in its owning repository. Rebuilding the website alone picks up only the most recently generated reference artifacts.
 
+## Markdown discovery
+
+ReallySimpleDocs generates the docs route map and alternate links. The website supplies plan and availability fields from the validated product metadata. Its directory links to the exact Markdown exports, including nested indexes and the standalone configuration reference.
+
+At build time, `scripts/export-marketing.mjs` converts each canonical marketing page's main content to Markdown so comparisons, prices and translations follow the HTML. Mark decorative elements with `data-markdown-exclude`. The Worker combines the two generated maps and serves the matching static file for explicit Markdown requests. HTML and Markdown responses vary on `Accept`. Run Wrangler locally against the built site to test negotiation.
+
 ## Documentation navigation
 
 `src/scripts/docs-navigation.js` loads htmx 2 for documentation links only. `src/lib/docs-navigation.js` swaps `#content`, retaining the sidebar, its scroll/expanded state, and the loaded search dialog. It updates current links, TOC, metadata and accessible page announcements; browser history snapshots retain only the content region. Cached copy controls are rebuilt on restore. Failed requests keep the current article and offer a direct link.

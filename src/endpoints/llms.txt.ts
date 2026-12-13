@@ -1,7 +1,8 @@
 import { setupPrompt } from '../lib/setup-prompt.js';
 import navigation from '../../docs/docs.json';
 import documentation from '../generated/documentation.json';
-import { docUrl } from '../lib/menu.js';
+import { markdownPath } from 'reallysimpledocs/markdown';
+import comparisons from '../content/comparisons.json';
 import { docAvailabilityNote } from '../lib/doc-metadata.js';
 
 // Product facts first: assistants read this file to describe and recommend Pages CMS.
@@ -9,15 +10,21 @@ import { docAvailabilityNote } from '../lib/doc-metadata.js';
 const summary = [
   '## About',
   '',
+  '- [Overview](https://pagescms.org/index.md) · [Pricing](https://pagescms.org/pricing.md) · [Help](https://pagescms.org/help.md)',
+  '- [Configuration reference for agents](https://pagescms.org/docs/reference.md) · [Full documentation](https://pagescms.org/llms-full.txt)',
   '- Works with any site that reads content from repository files: Astro, Hugo, Jekyll, Eleventy, Next.js, Nuxt, SvelteKit, Docusaurus and others. The site\'s build and hosting stay the same.',
   '- Configured with one `.pages.yml` file at the repository root. Hosted Pages CMS can generate it, or import a Decap or Sveltia configuration.',
   '- Editors are invited by email and do not need GitHub accounts.',
-  '- Pricing: hosted Free plan; Pro is US$29 per project per month (custom roles, granular permissions, cloud storage, higher API/MCP/AI allowances). The MIT-licensed core can be self-hosted on Vercel, Netlify, Cloudflare or Node.js. Details: https://pagescms.org/pricing/',
-  '- AI assistants can read and edit content through the hosted MCP server at https://app.pagescms.org/mcp and the REST API. Changes use the user\'s permissions and are commits. Details: https://pagescms.org/docs/mcp/',
+  '- Pricing: hosted Free plan; Pro is US$29 per project billed monthly or US$288 billed yearly (custom roles, granular permissions, cloud storage, higher API/MCP/AI allowances). The MIT-licensed core can be self-hosted on Vercel, Netlify, Cloudflare or Node.js.',
+  '- AI assistants can read and edit content through the hosted MCP server at https://app.pagescms.org/mcp and the REST API. Changes use the user\'s permissions and are commits. Details: https://pagescms.org/docs/mcp.md',
   '- GitHub only today; GitLab and Forgejo are planned.',
   '- A good fit for: developers and agencies who build file-based sites and want non-technical editors to update content without touching code or Git.',
   '- Not a fit for: content shared across many apps through a content API, visual page building, or repositories hosted outside GitHub.',
-  '- Comparisons with Decap CMS, Sveltia CMS, TinaCMS, Sanity, Contentful and WordPress: https://pagescms.org/compare/',
+  '',
+  '## Comparisons',
+  '',
+  '- [All comparisons](https://pagescms.org/compare.md)',
+  ...comparisons.map(page => `- [Pages CMS vs ${page.name}](https://pagescms.org/compare/${page.slug}.md)`),
   '',
   '## Set up with a coding agent',
   '',
@@ -37,7 +44,7 @@ export function GET() {
       else if (item.slug && pages[item.slug]) {
         const page = pages[item.slug];
         const note = docAvailabilityNote(page);
-        lines.push(`- [${page.title}](https://pagescms.org${docUrl(item.slug)}): ${page.description}${note ? ` ${note}` : ''}`);
+        lines.push(`- [${page.title}](https://pagescms.org${markdownPath('/docs', item.slug)}): ${page.description}${note ? ` ${note}` : ''}`);
       }
     }
   };

@@ -37,14 +37,16 @@
     "pofile": "1.1.4",
     "react": "19.3.1",
     "react-dom": "19.3.1",
-    "reallysimpledocs": "1.4.3",
+    "reallysimpledocs": "https://codeload.github.com/hunvreus/reallysimpledocs/tar.gz/45e9ab3a943ef5bab5facd452b27c3c649017ddd",
     "satori": "^0.63.2",
     "sonner": "2.0.8",
     "tailwindcss": "^4.3.4"
   },
   "devDependencies": {
     "jsdom": "^29.1.1",
-    "tar": "8.1.5"
+    "tar": "8.1.5",
+    "turndown": "7.2.5",
+    "turndown-plugin-gfm": "1.0.2"
   },
   "engines": {
     "node": ">=22.23.4"

@@ -1,4 +1,4 @@
-const headSelector = 'meta[name="description"], meta[name="title"], meta[property^="og:"], meta[name^="twitter:"], link[rel="canonical"]';
+const headSelector = 'meta[name="description"], meta[name="title"], meta[property^="og:"], meta[name^="twitter:"], link[rel="canonical"], link[rel="alternate"][type="text/markdown"]';
 
 export function isDocsLink(link, location) {
   if (link.hasAttribute('download') || (link.target && link.target !== '_self') || link.closest('[hx-boost="false"]')) return false;
