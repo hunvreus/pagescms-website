@@ -50,9 +50,18 @@ Staging runs as the [beta Preview](https://beta-website.pages-cms.workers.dev) o
 
 GitHub Actions validates branches and pull requests. A successful push to `main` updates staging. Check the preview and copy the full commit SHA from the successful run.
 
-With production approval, open **Actions → Deploy to production → Run workflow**, select `main` and enter that SHA. From the repository, the equivalent command is `gh workflow run deploy.yml --ref main -f sha=FULL_COMMIT_SHA`. The workflow checks the staging result, rebuilds that revision for production and checks the live endpoint. If verification fails after upload, inspect the active version in Cloudflare before retrying or rolling back.
+With production approval, open **Actions → Deploy to production → Run workflow**, select `main` and enter that SHA. From the repository, the equivalent command is `gh workflow run deploy.yml --ref main -f sha=FULL_COMMIT_SHA`.
 
-Keep Workers Builds disabled. Restrict both GitHub environments (`staging` and `production`) to `main` and configure `CLOUDFLARE_API_TOKEN` in each.
+GitHub checks that the commit passed staging on `main` and asks [Workers Builds](https://developers.cloudflare.com/api/builds/triggers/methods/create-build/) to deploy that exact commit. The workflow verifies the build ID, trigger, commit and outcome before checking the live site.
+
+If GitHub times out or the run is canceled, Cloudflare may still finish the deployment. Inspect the build and active Worker version before retrying. To roll back, restore the previous Worker version in Cloudflare.
+
+Keep the production Git connection and its build token in Cloudflare. Disable automatic builds on push and preview builds. Build with `npm run build:cloudflare` and deploy with `npx --yes wrangler@4.171.0 deploy --config wrangler.production.jsonc`.
+
+Restrict both GitHub environments to `main`. Staging uses `CLOUDFLARE_API_TOKEN`. Configure two values in production.
+
+- Set the variable `CLOUDFLARE_BUILD_TRIGGER_ID` to the UUID of the production trigger for this repository.
+- Set the secret `CLOUDFLARE_BUILDS_TOKEN` to a [user API token](https://developers.cloudflare.com/workers/ci-cd/builds/api-reference/) with Workers Builds Configuration edit access for the target account. This permission can change other builds in that account. Cloudflare uses its own build token to deploy.
 
 Both [pagescms.org](https://pagescms.org) and [website.pages-cms.workers.dev](https://website.pages-cms.workers.dev) serve production.
 
