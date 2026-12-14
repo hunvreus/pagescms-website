@@ -37,7 +37,7 @@
     "pofile": "1.1.4",
     "react": "19.3.1",
     "react-dom": "19.3.1",
-    "reallysimpledocs": "https://codeload.github.com/hunvreus/reallysimpledocs/tar.gz/45e9ab3a943ef5bab5facd452b27c3c649017ddd",
+    "reallysimpledocs": "1.5.0",
     "satori": "^0.63.2",
     "sonner": "2.0.8",
     "tailwindcss": "^4.3.4"
