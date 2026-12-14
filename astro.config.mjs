@@ -4,6 +4,7 @@ import { defineConfig } from 'astro/config';
 import { languages, siteRoute } from './src/lib/site-locales.js';
 import sitemap from '@astrojs/sitemap';
 import pagesCmsDocs from './src/integrations/docs.mjs';
+import { exportMarketingPages } from './scripts/export-marketing.mjs';
 
 const canonicalOrigin = 'https://pagescms.org';
 const imageOrigin = new URL(process.env.PUBLIC_WEBSITE_URL || canonicalOrigin).origin;
@@ -105,6 +106,7 @@ export default defineConfig({
     name: 'cloudflare-build-files',
     hooks: {
       'astro:build:done': ({ dir }) => Promise.all([
+        exportMarketingPages(dir, canonicalOrigin),
         copyFile(new URL('sitemap-index.xml', dir), new URL('sitemap.xml', dir)),
         redirectsFile(dir).then(file => writeFile(new URL('_redirects', dir), file)),
       ]),

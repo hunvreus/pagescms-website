@@ -79,7 +79,7 @@ The slugs match the queries. Each page uses one template:
 | `/github-pages-cms/` | github pages cms, cms for github pages |
 | `/git-based-cms/` | git based cms, github cms. Fold into `/static-site-cms/` if the content overlaps too much. |
 
-Order: Astro first (largest prompt volume), then the static-site hub, then GitHub Pages, Hugo and Jekyll. Use real configurations from the community where we can link them.
+The Astro page shows the editor and offers a downloadable blog with matching configuration. After publication, track non-brand Astro queries, clicks to the app and pricing visits. Next come the static-site hub, GitHub Pages, Hugo and Jekyll. Use real configurations from the community where we can link them.
 
 ## AI and agents
 
@@ -137,6 +137,8 @@ Applies to the homepage, pricing, help, compare and legal pages (`src/pages`, `s
 
 ### Design
 
+- Use [BlockAction](src/components/BlockAction.astro) for secondary actions. Use an outline button with a trailing book icon for documentation links and a right arrow for all other links. The component picks the icon from the destination. Use the default size inside content blocks and match the size of adjacent primary actions. Keep signup and Get Pro prominent.
+
 - Use theme tokens from `src/styles/theme.css` (`bg-background`, `text-muted-foreground`, `border`) rather than raw colors, and check both light and dark mode.
 - Type scale: page `h1` `text-4xl sm:text-5xl font-medium tracking-tight`; section `h2` `text-3xl sm:text-4xl`; card titles `text-lg font-medium`. Body copy `text-base leading-relaxed text-muted-foreground`.
 - Check every change at 375px wide: no horizontal page scroll, demos readable or deliberately cropped with a fade, and tap targets of at least 40px.
@@ -155,10 +157,10 @@ Shipped with the 3.0 website:
 Next:
 
 1. Launch: submit `https://pagescms.org/sitemap-index.xml` in Search Console and Bing Webmaster Tools (Bing has no sitemap yet), request indexing of `/`, `/docs/`, `/compare/`.
-2. `/astro-cms/`, then `/static-site-cms/`, `/github-pages-cms/`, `/hugo-cms/`, `/jekyll-cms/`. Add a "Works with" row on the homepage once they exist.
+2. Follow the [Astro guide](src/pages/astro-cms.astro) with `/static-site-cms/`, `/github-pages-cms/`, `/hugo-cms/`, `/jekyll-cms/`. Add a "Works with" row on the homepage once they exist.
 3. Keystatic and CloudCannon comparisons (sourced facts, like the existing ones).
 4. Submit the MCP server to the official MCP registry and the Claude and ChatGPT connector directories.
-5. Signup question in the app: "How did you hear about Pages CMS?" with an AI-assistant option.
+5. Preserve known referral sources through sign-in and measure first commits and paid projects without adding a signup question.
 6. Accurate `lastmod` in the sitemap (from Git history), or leave it out. Google ignores inaccurate values.
 7. MCP server card (`/.well-known/mcp/server-card.json`) once SEP-1649 is accepted.
 8. Monthly measurement routine, and a quarterly review of comparison and framework pages.

@@ -69,9 +69,9 @@
       "cta": "Sign up for free"
     },
     "teams": {
-      "title": "For teams",
-      "text": "Invite collaborators by email. Add Pro roles to control which content, media, and actions each person can access.",
-      "cta": "Explore collaboration"
+      "title": "For agencies",
+      "text": "Hand off a site without giving the client GitHub access. Invite editors for free and upgrade only the projects that need custom roles.",
+      "cta": "Hand off a client site"
     }
   },
   "roadmap": [

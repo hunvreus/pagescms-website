@@ -1,4 +1,6 @@
 import { defineMiddleware } from 'astro:middleware';
+import { withFrontmatter } from 'reallysimpledocs/markdown';
+import { docUrl } from './lib/menu.js';
 import lunr from 'lunr';
 import documentation from './generated/documentation.json';
 import { docAvailabilityNote } from './lib/doc-metadata.js';
@@ -53,10 +55,16 @@ export const onRequest = defineMiddleware(async (context, next) => {
     const isMarkdown = pathname.endsWith('.md');
     const slug = pathname.slice('/docs/'.length).replace(/\.md$/, '').replace(/\/$/, '') || 'index';
     const page = pages[slug] || pages[`${slug}/index`];
-    if (!page || !docAvailabilityNote(page)) return response;
+    if (!page || (!isMarkdown && !docAvailabilityNote(page))) return response;
     content = await response.text();
-    if (isMarkdown) content = content.replace(/^(# [^\n]+\n\n)/, `$1> ${docAvailabilityNote(page)}\n\n`);
-    else if (type.includes('text/html')) content = content.replace(/(<div\b[^>]*\bdata-doc-content(?:\s[^>]*)?>)/, `$1${noticeHtml(page)}`);
+    if (isMarkdown) {
+      const { title, description, plan, availability } = page;
+      const note = docAvailabilityNote(page);
+      if (note) content = content.replace(/^(# [^\n]+\n\n)/, `$1> ${note}\n\n`);
+      const url = new URL(docUrl(slug), context.site).href;
+      content = withFrontmatter(content, { title, description, url, plan, availability });
+      response.headers.set('Content-Type', 'text/markdown; charset=utf-8');
+    } else if (type.includes('text/html')) content = content.replace(/(<div\b[^>]*\bdata-doc-content(?:\s[^>]*)?>)/, `$1${noticeHtml(page)}`);
     else return response;
   }
   const headers = new Headers(response.headers);

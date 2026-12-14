@@ -1,0 +1,73 @@
+---
+// Shared layout for /<framework>-cms/ pages, modelled on what Git-based CMS framework pages cover:
+// product demo, setup steps, the files the framework builds from, starter, comparison and FAQ.
+import MarketingPage from '../layouts/MarketingPage.astro';
+import Hero from './Hero.astro';
+import CommunityLogos from './CommunityLogos.astro';
+import AcmeAppDemo from './AcmeAppDemo.astro';
+import SetupSteps from './SetupSteps.astro';
+import type { SetupStep } from './SetupSteps.astro';
+import RepositoryFiles from './RepositoryFiles.astro';
+import type { RepositoryFilesData } from './RepositoryFiles.astro';
+import FAQ from './FAQ.astro';
+import ClosingCTA from './ClosingCTA.astro';
+import { breadcrumbs, faqPage } from '../lib/structured-data.js';
+
+export interface Framework {
+  slug: string;
+  name: string;
+  title: string;
+  description: string;
+  heading: string;
+  /** May contain inline `<code>`. */
+  intro: string;
+  /** Data for the hero's app demo, in the shape of content/acme-demo.json. */
+  demo: unknown;
+  setup: { heading: string; intro: string; steps: SetupStep[] };
+  files: RepositoryFilesData;
+  comparison: {
+    heading: string;
+    lead: string;
+    columns: string[];
+    rows: { name: string; href?: string; cells: string[] }[];
+    reviewed: string;
+    sources: { label: string; href: string }[];
+  };
+  faqs: { question: string; answer: string }[];
+  closing: string;
+}
+interface Props { framework: Framework }
+const { framework: f } = Astro.props;
+const h2 = 'mx-auto max-w-3xl text-center text-3xl font-medium leading-tight tracking-tight sm:text-4xl';
+const link = 'underline decoration-muted-foreground/40 underline-offset-4 hover:decoration-foreground';
+---
+<MarketingPage title={f.title} fullTitle description={f.description} fullWidth bottomPadding={false}
+  structuredData={[breadcrumbs([['Home', '/'], [`CMS for ${f.name}`, `/${f.slug}/`]]), faqPage(f.faqs)]}>
+  <Hero heading={f.heading} intro={f.intro}><AcmeAppDemo demo={f.demo} /></Hero>
+  <CommunityLogos />
+
+  <SetupSteps id="setup-heading" heading={f.setup.heading} intro={f.setup.intro} steps={f.setup.steps} />
+  <RepositoryFiles data={f.files} />
+  <slot />
+
+  <section class="mx-auto max-w-5xl pb-20 sm:pb-32" aria-labelledby="comparison-heading">
+    <h2 id="comparison-heading" class={h2}>{f.comparison.heading}</h2>
+    <p class="mx-auto mt-5 max-w-2xl text-center text-base leading-relaxed text-muted-foreground">{f.comparison.lead}</p>
+    <div tabindex="0" role="region" aria-labelledby="comparison-heading" class="mt-12 overflow-x-auto rounded-xl border sm:mt-16">
+      <table class="w-full min-w-[760px] text-left text-sm">
+        <thead><tr class="border-b">{['CMS', ...f.comparison.columns].map(column => <th scope="col" class="h-10 px-4 font-medium">{column}</th>)}</tr></thead>
+        <tbody>{f.comparison.rows.map((row, index) => <tr class:list={['border-b align-top last:border-0', index === 0 && 'bg-muted/50']}>
+          <th scope="row" class="w-36 px-4 py-4 font-medium">{row.href ? <a href={row.href} class:list={[link, 'inline-flex min-h-10 items-center -my-2.5']}>{row.name}</a> : row.name}</th>
+          {row.cells.map(cell => <td class="px-4 py-4 leading-relaxed text-muted-foreground [&_code]:text-foreground"><Fragment set:html={cell} /></td>)}
+        </tr>)}</tbody>
+      </table>
+    </div>
+    <div class="mt-4 flex flex-wrap items-center gap-x-4 text-sm text-muted-foreground"><p>Reviewed {f.comparison.reviewed}. Sources:</p><ul class="contents">{f.comparison.sources.map(source => <li><a href={source.href} class:list={[link, 'inline-flex min-h-10 items-center']}>{source.label}</a></li>)}</ul></div>
+  </section>
+
+  <section class="mx-auto max-w-3xl" aria-labelledby="framework-questions"><h2 id="framework-questions" class:list={[h2, 'mb-10']}>{f.name} questions.</h2><FAQ items={f.faqs} label={`Questions about ${f.name} and Pages CMS`} /></section>
+  <ClosingCTA title={f.closing} />
+</MarketingPage>
+<style>
+  p :global(code), td :global(code) { font-size: .9em; overflow-wrap: anywhere; }
+</style>

@@ -1,0 +1,52 @@
+---
+import BlockAction from '../components/BlockAction.astro';
+import MarketingPage from '../layouts/MarketingPage.astro';
+import Hero from '../components/Hero.astro';
+import AcmeAppDemo from '../components/AcmeAppDemo.astro';
+import CommunityLogos from '../components/CommunityLogos.astro';
+import FeatureGrid from '../components/FeatureGrid.astro';
+import FAQ from '../components/FAQ.astro';
+import ClosingCTA from '../components/ClosingCTA.astro';
+import { breadcrumbs, faqPage } from '../lib/structured-data.js';
+
+const questions = [
+  { question: 'Does the client need a GitHub account?', answer: 'No. A project manager invites them by email under Collaborators. They sign in with that address. Email invitations are free.' },
+  { question: 'Who owns the repository?', answer: 'It stays with the GitHub account or organization that owns it. If the client needs to own the site from day one, use their organization and give your developers write access.' },
+  { question: 'Can a client pay for their own project?', answer: 'Yes. A client with collaborator access can start a subscription. The person who pays manages invoices. A project manager can take over an existing subscription under Admin → Billing. Paying does not grant repository access.' },
+  { question: 'Can my developers review every change?', answer: 'On Pro, restrict the client’s role to a draft branch. Saves commit there. Your team can open a pull request in GitHub, check the deploy preview if your host provides one, and merge when ready.' },
+  { question: 'What happens if we cancel Pro?', answer: 'The project returns to Free at the end of the paid period. Existing restrictions stay in force. Managers can remove collaborators, but changing roles or assignments requires Pro.' },
+];
+const heading = 'mx-auto max-w-3xl text-center text-3xl font-medium leading-tight tracking-tight sm:text-4xl';
+---
+<MarketingPage title="Git-based CMS for agencies" description="Hand off a client website without giving clients GitHub access. Invite editors for free and set permissions per client project with Pages CMS Pro." fullWidth bottomPadding={false}
+  structuredData={[breadcrumbs([['Home', '/'], ['For agencies', '/agencies/']]), faqPage(questions)]}>
+  <Hero heading="Let clients publish without filing a ticket." intro="Give each client an editor for their own site. They can change a price or publish a post without a GitHub account. Your team can review every change in GitHub.">
+    <AcmeAppDemo />
+  </Hero>
+  <CommunityLogos />
+  <FeatureGrid id="handoff" heading="“Can we update the site ourselves?”"
+    intro="Here’s how to say yes before the last project call."
+    small={[
+      { title: 'Pick what they can edit', text: 'Connect the client’s repository. Define the posts, pages and media folders that belong in the editor with one .pages.yml file.', preview: 'form', link: { href: '/docs/quick-start/', label: 'Set up a project' } },
+      { title: 'Try the handoff yourself', text: 'Invite a second email address you control. Sign in as an editor and change a headline. Check the commit before inviting your client.', preview: 'invite', link: { href: '/docs/guides/collaborators/', label: 'Invite a collaborator' } },
+      { title: 'Keep a record of every edit', text: 'Friday’s price change was a typo. Find the edit in GitHub, check the diff and revert the commit without rolling back the rest of the site.', preview: 'activity', previewProps: { activity: { message: 'Update pricing.md', meta: 'a3f81d2 · content/pricing.md', removed: ['price: $75'], added: ['price: $57'] } }, link: { href: '/docs/how-it-works/', label: 'See how saving works' } }
+    ]} />
+  <FeatureGrid id="access" heading="One client, two kinds of access."
+    large={[
+      { title: 'The client manages all content', text: 'Free includes email invitations. By default collaborators can edit all configured content and media and run configured actions on every branch. They don’t need GitHub access.', preview: 'collaborators', previewProps: { role: 'Full access' }, link: { href: '/docs/guides/collaborators/#what-collaborators-can-do', label: 'Check default access' } },
+      { title: 'The writer only edits posts', badge: 'Pro', text: 'Create a writer role. Allow View and Edit for Posts, leave other resources unchecked and restrict it to the draft branch. Replace Full access with this role when inviting the writer.', preview: 'permissions', previewProps: { postsOnly: true }, link: { href: '/docs/guides/roles/', label: 'Set up a writer role' } }
+    ]} />
+  <section class="mx-auto max-w-3xl pb-20 text-center sm:pb-32" aria-labelledby="agency-pricing">
+    <h2 class={heading} id="agency-pricing">Twelve client sites. Two on Pro.<br />$58 a month.</h2>
+    <p class="mx-auto mt-5 max-w-xl text-base leading-relaxed text-muted-foreground">Keep ten projects on Free. Upgrade the two that need custom roles for US$29 each per month, or US$288 each per year. One project covers one repository, all its branches and everyone you invite.</p>
+    <div class="mt-6 flex flex-wrap justify-center gap-2 max-sm:[&>.btn]:w-48">
+      <BlockAction href="/pricing/">Compare plans</BlockAction>
+      <BlockAction href="/docs/billing/#take-over-billing">Hand over billing</BlockAction>
+    </div>
+  </section>
+  <section class="mx-auto max-w-3xl" aria-labelledby="agency-questions">
+    <h2 id="agency-questions" class:list={[heading, 'mb-10']}>Questions about client projects.</h2>
+    <FAQ items={questions} label="Client projects" />
+  </section>
+  <ClosingCTA title="Try it on your next client site." />
+</MarketingPage>

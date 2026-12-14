@@ -1,0 +1,43 @@
+---
+// Static YAML/TypeScript excerpt in the app's @uiw/codemirror-theme-github colors.
+// Deliberately small: enough tokens for marketing excerpts, not a general highlighter.
+interface Props { code: string; lang: 'yaml' | 'ts'; class?: string }
+const { code, lang, class: className } = Astro.props;
+
+const colors = {
+  comment: 'text-[#6a737d] dark:text-[#8b949e]',
+  key: 'text-[#6f42c1] dark:text-[#d2a8ff]',
+  keyword: 'text-[#d73a49] dark:text-[#ff7b72]',
+  string: 'text-[#032f62] dark:text-[#a5d6ff]',
+  constant: 'text-[#005cc5] dark:text-[#79c0ff]',
+  plain: 'text-[#24292e] dark:text-[#c9d1d9]',
+};
+type Token = [keyof typeof colors, string];
+
+const yamlLine = (line: string): Token[] => {
+  if (/^\s*#/.test(line)) return [['comment', line]];
+  const match = /^(\s*-?\s*)([\w.-]+)(:)(.*)$/.exec(line);
+  if (!match) return [['plain', line]];
+  const [, indent, key, colon, rest] = match;
+  const value = rest.trim();
+  const kind = /^['"]/.test(value) ? 'string' : /^(true|false|\d+)$/.test(value) ? 'constant' : 'plain';
+  return [['plain', indent], ['key', key], ['plain', colon + rest.slice(0, rest.length - rest.trimStart().length)], [kind, rest.trimStart()]];
+};
+
+const tsPattern = /(\/\/.*$)|('[^']*'|"[^"]*")|\b(import|from|export|const|return)\b|\b(true|false|\d+)\b|\b([A-Za-z_]\w*)(?=\()/g;
+const tsLine = (line: string): Token[] => {
+  const tokens: Token[] = [];
+  let last = 0;
+  for (const match of line.matchAll(tsPattern)) {
+    if (match.index > last) tokens.push(['plain', line.slice(last, match.index)]);
+    const kind = match[1] ? 'comment' : match[2] ? 'string' : match[3] ? 'keyword' : match[4] ? 'constant' : 'key';
+    tokens.push([kind, match[0]]);
+    last = match.index + match[0].length;
+  }
+  if (last < line.length) tokens.push(['plain', line.slice(last)]);
+  return tokens;
+};
+
+const lines = code.trimEnd().split('\n').map(lang === 'yaml' ? yamlLine : tsLine);
+---
+<pre class:list={['text-xs leading-6', className]}><code>{lines.map((tokens, index) => <>{tokens.map(([kind, text]) => <span class={colors[kind]}>{text}</span>)}{index < lines.length - 1 && '\n'}</>)}</code></pre>

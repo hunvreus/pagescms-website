@@ -1,0 +1,243 @@
+{
+  "name": "Astro blog",
+  "repo": "acme/astro-blog",
+  "branch": "main",
+  "articles": [
+    {
+      "slug": "swimming-before-sunrise",
+      "title": {
+        "en": "Swimming before sunrise"
+      },
+      "description": {
+        "en": "An early start on the coast, and the walk back along the cliff."
+      },
+      "image": "coast.jpg",
+      "author": "Nadia Park",
+      "date": "2026-11-28",
+      "editedDescription": {
+        "en": "Cold water, an empty harbour and the walk back along the cliff."
+      },
+      "body": {
+        "en": "We reached the water just before sunrise. By the time the first boat left the harbour, we were **already swimming**.\n\n- Pack a towel and something warm for the walk back.\n- Check the tide times the night before.\n- Leave the phone in the bag.\n\nThe walk back takes twenty minutes along the cliff. It is the best part of the morning, and the only part we never rush.\n\n**Getting there**\n\nThe first bus leaves at five. If you miss it, the path from the station takes about forty minutes.\n\nRead more in [our guides](#guides) or see [the rest of the series](#series)."
+      }
+    },
+    {
+      "slug": "a-week-by-the-lake",
+      "title": {
+        "en": "A week by the lake"
+      },
+      "description": {
+        "en": "Slow mornings and long walks, away from the screen."
+      },
+      "image": "lake.jpg",
+      "author": "Avery Chen",
+      "date": "2026-11-21"
+    },
+    {
+      "slug": "the-studio-rebuild",
+      "title": {
+        "en": "The studio rebuild"
+      },
+      "description": {
+        "en": "What we kept, what we moved and what we let go."
+      },
+      "image": "studio.jpg",
+      "author": "Elliot Reed",
+      "date": "2026-11-14"
+    },
+    {
+      "slug": "walks-before-work",
+      "title": {
+        "en": "Walks before work"
+      },
+      "description": {
+        "en": "Why the best ideas show up before nine."
+      },
+      "image": "forest.jpg",
+      "author": "Avery Chen",
+      "date": "2026-11-07"
+    },
+    {
+      "slug": "rooms-with-light",
+      "title": {
+        "en": "Rooms with light"
+      },
+      "description": {
+        "en": "Small changes that made the house feel bigger."
+      },
+      "image": "interior.jpg",
+      "author": "Nadia Park",
+      "date": "2026-10-31"
+    },
+    {
+      "slug": "concrete-and-glass",
+      "title": {
+        "en": "Concrete and glass"
+      },
+      "description": {
+        "en": "Notes from a weekend of city architecture."
+      },
+      "image": "architecture.jpg",
+      "author": "Elliot Reed",
+      "date": "2026-10-24"
+    },
+    {
+      "slug": "a-desk-by-the-window",
+      "title": {
+        "en": "A desk by the window"
+      },
+      "description": {
+        "en": "The simplest change we made this year."
+      },
+      "image": "workspace.jpg",
+      "author": "Avery Chen",
+      "date": "2026-10-17"
+    },
+    {
+      "slug": "end-of-summer",
+      "title": {
+        "en": "End of summer"
+      },
+      "description": {
+        "en": "The last swim of the season, and the first cold morning."
+      },
+      "image": "coast.jpg",
+      "author": "Nadia Park",
+      "date": "2026-10-10"
+    },
+    {
+      "slug": "the-cabin-at-low-tide",
+      "title": {
+        "en": "The cabin at low tide"
+      },
+      "description": {
+        "en": "A borrowed key and a path that disappears twice a day."
+      },
+      "image": "lake.jpg",
+      "author": "Avery Chen",
+      "date": "2026-10-03"
+    },
+    {
+      "slug": "window-seats",
+      "title": {
+        "en": "Window seats"
+      },
+      "description": {
+        "en": "A quiet corner in a house that never stands still."
+      },
+      "image": "interior.jpg",
+      "author": "Elliot Reed",
+      "date": "2026-09-26"
+    },
+    {
+      "slug": "field-notes-from-the-ridge",
+      "title": {
+        "en": "Field notes from the ridge"
+      },
+      "description": {
+        "en": "The long way home through the pines."
+      },
+      "image": "forest.jpg",
+      "author": "Nadia Park",
+      "date": "2026-09-19"
+    },
+    {
+      "slug": "a-sign-for-the-workshop",
+      "title": {
+        "en": "A sign for the workshop"
+      },
+      "description": {
+        "en": "Cutting letters from a piece of leftover oak."
+      },
+      "image": "studio.jpg",
+      "author": "Avery Chen",
+      "date": "2026-09-12"
+    },
+    {
+      "slug": "the-ferry-home",
+      "title": {
+        "en": "The ferry home"
+      },
+      "description": {
+        "en": "A crossing just long enough for a cup of tea."
+      },
+      "image": "coast.jpg",
+      "author": "Elliot Reed",
+      "date": "2026-09-05"
+    },
+    {
+      "slug": "following-the-old-tram-line",
+      "title": {
+        "en": "Following the old tram line"
+      },
+      "description": {
+        "en": "A city walk from the depot to the river."
+      },
+      "image": "architecture.jpg",
+      "author": "Nadia Park",
+      "date": "2026-08-29"
+    },
+    {
+      "slug": "a-place-to-draw",
+      "title": {
+        "en": "A place to draw"
+      },
+      "description": {
+        "en": "What we left on the table after packing up the studio."
+      },
+      "image": "workspace.jpg",
+      "author": "Elliot Reed",
+      "date": "2026-08-22"
+    },
+    {
+      "slug": "the-lake-after-rain",
+      "title": {
+        "en": "The lake after rain"
+      },
+      "description": {
+        "en": "An afternoon waiting for the wind to drop."
+      },
+      "image": "lake.jpg",
+      "author": "Nadia Park",
+      "date": "2026-08-15"
+    },
+    {
+      "slug": "three-miles-of-shade",
+      "title": {
+        "en": "Three miles of shade"
+      },
+      "description": {
+        "en": "Where to find the cool side of the valley."
+      },
+      "image": "forest.jpg",
+      "author": "Avery Chen",
+      "date": "2026-08-08"
+    },
+    {
+      "slug": "along-the-harbour-wall",
+      "title": {
+        "en": "Along the harbour wall"
+      },
+      "description": {
+        "en": "An early walk from the boatyard to the lighthouse."
+      },
+      "image": "coast.jpg",
+      "author": "Nadia Park",
+      "date": "2026-08-01"
+    }
+  ],
+  "labels": {
+    "en": {
+      "articles": "Blog",
+      "about": "Home page",
+      "authors": "Authors",
+      "title": "Title",
+      "author": "Author",
+      "description": "Description",
+      "cover": "Cover",
+      "body": "Body",
+      "editing": "Editing \"{title}\"",
+      "accessibleLabel": "Pages CMS demo: open a post in an Astro blog collection, edit its description, save and return to the collection."
+    }
+  }
+}

@@ -1,0 +1,72 @@
+---
+import BlockAction from './BlockAction.astro';
+import RepositoryPreview from './RepositoryPreview.astro';
+
+export interface FeatureCard {
+  title: string;
+  text: string;
+  preview?: string;
+  previewProps?: Record<string, unknown>;
+  badge?: string;
+  link?: { href: string; label: string };
+}
+interface Props {
+  id: string;
+  heading: string;
+  intro?: string;
+  large?: FeatureCard[];
+  small?: FeatureCard[];
+  /** Text-only cards, labelled with `soonLabel`. */
+  soon?: FeatureCard[];
+  soonLabel?: string;
+}
+const { id, heading, intro, large = [], small = [], soon = [], soonLabel = 'Soon' } = Astro.props;
+
+// Borders between cells: 2 large cards per row from sm, then small cards 2 per row (sm) or 3 per row (lg).
+const dividers = (index: number) => [
+  index > 0 && 'border-t',
+  index === 1 && 'sm:border-t-0',
+  index % 2 === 1 && 'sm:border-l',
+  index >= 2 && ((index - 2) % 3 === 0 ? 'lg:border-l-0' : 'lg:border-l'),
+];
+const smallDivider = (index: number) => {
+  if (large.length) return dividers(index + large.length);
+  // With no lead cards, the first three features occupy a single desktop row.
+  return [
+    index > 0 && 'border-t',
+    index === 1 && 'sm:border-t-0',
+    index % 2 === 1 && 'sm:border-l',
+    index === 2 && small.length === 3 && 'sm:col-span-2',
+    index < 3 && 'lg:border-t-0',
+    index % 3 === 0 ? 'lg:border-l-0' : 'lg:border-l',
+  ];
+};
+const badge = (text: string) => text === 'Pro' ? 'badge border-transparent bg-ring/15 text-ring' : 'badge';
+---
+<section class="pb-20 sm:pb-32" aria-labelledby={id}>
+  <h2 id={id} class="mx-auto max-w-3xl text-center text-3xl font-medium leading-tight tracking-tight sm:text-4xl">{heading}</h2>
+  {intro && <p class="mx-auto mt-5 max-w-xl text-center text-base leading-relaxed text-muted-foreground">{intro}</p>}
+  <div class="mt-12 overflow-hidden rounded-xl border bg-background sm:mt-16"><div class="grid sm:grid-cols-2 sm:[--feature-inset:2rem] lg:grid-cols-6">
+    {[...large, ...small].map((card, index) => {
+      const lead = index < large.length;
+      return (
+        <article class:list={[
+          'flex min-w-0 flex-col overflow-hidden',
+          lead ? ['lg:col-span-3', dividers(index)] : ['lg:col-span-2', smallDivider(index - large.length)],
+        ]}>
+          <div class:list={['flex flex-1 flex-col p-6 sm:p-8', lead ? 'pb-2 sm:pb-3' : 'pb-1 sm:pb-1']}>
+            <div class="flex items-center gap-2">
+              <h3 class:list={['font-medium', lead ? 'text-xl leading-tight tracking-tight' : 'text-base']}>{card.title}</h3>
+              {card.badge && <span class={badge(card.badge)}>{card.badge}</span>}
+            </div>
+            <p class="mt-3 text-sm leading-relaxed text-muted-foreground">{card.text}</p>
+            {card.link && <div class="mt-auto pt-5"><BlockAction href={card.link.href}>{card.link.label}</BlockAction></div>}
+          </div>
+          {card.preview && <RepositoryPreview kind={card.preview} embedded large={lead} {...card.previewProps} />}
+        </article>
+      );
+    })}
+    {soon.map((card, index) => <article class:list={['min-w-0 p-6 sm:p-8 sm:last:col-span-2 lg:col-span-2 lg:last:col-span-2', dividers(index + large.length + small.length)]}><div class="flex items-center gap-2"><h3 class="font-medium">{card.title}</h3><span class="badge" data-variant="secondary">{soonLabel}</span></div><p class="mt-3 text-sm leading-relaxed text-muted-foreground">{card.text}</p></article>)}
+  </div></div>
+  <slot />
+</section>

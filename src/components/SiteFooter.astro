@@ -1,4 +1,7 @@
 ---
+import { docUrl } from '../lib/menu.js';
+import { menu } from '../../docs/docs.json';
+import { pages } from '../generated/documentation.json';
 import LanguageSuggestion from './LanguageSuggestion.astro';
 import { siteCopy } from '../lib/site-copy';
 import { appUrl } from '../lib/app-url.js';
@@ -9,8 +12,12 @@ const { shared, localize, locale, page } = siteCopy(Astro.originPathname);
 const { base, language: currentLanguage } = siteRoute(Astro.originPathname);
 const footerButton = 'btn text-muted-foreground hover:text-foreground focus-visible:text-foreground';
 const year = new Date().getFullYear();
+const frameworkGuides = menu.find(group => group.id === 'integrations')!.items
+  .flatMap(item => 'slug' in item && item.slug
+    ? [{ href: docUrl(item.slug), title: pages[item.slug as keyof typeof pages].title }]
+    : []);
 const groups = [
-  { title: shared.start, links: [[shared.pricing, '/pricing/'], [shared.signup, appUrl], [shared.quick, '/docs/quick-start/'], [shared.selfHost, '/docs/self-hosting/']] },
+  { title: shared.start, links: [[shared.pricing, '/pricing/'], [shared.signup, appUrl], [shared.quick, '/docs/quick-start/'], ['CMS for Astro', '/astro-cms/'], ['For agencies', '/agencies/'], [shared.selfHost, '/docs/self-hosting/']] },
   { title: shared.documentation, links: [[shared.config, '/docs/configuration/'], [shared.fields, '/docs/configuration/fields/'], [shared.media, '/docs/configuration/media/'], [shared.localization, '/docs/configuration/localization/'], [shared.actions, '/docs/configuration/actions/'], ['REST API', '/docs/api/'], ['MCP', '/docs/mcp/']] },
   { title: shared.project, links: [['GitHub', 'https://github.com/hunvreus/pagescms'], [shared.releases, 'https://github.com/hunvreus/pagescms/releases'], [shared.discussions, 'https://github.com/hunvreus/pagescms/discussions'], [shared.help, '/help/'], [shared.community, '/chat/'], [shared.report, 'https://github.com/hunvreus/pagescms/issues'], [shared.contribute, 'https://github.com/hunvreus/pagescms/blob/main/CONTRIBUTING.md']] },
   { title: shared.compare, links: [['Decap CMS', '/compare/decap/'], ['Sveltia CMS', '/compare/sveltia/'], ['TinaCMS', '/compare/tina/'], ['Sanity', '/compare/sanity/'], ['Contentful', '/compare/contentful/'], ['WordPress', '/compare/wordpress/'], [shared.comparisons, '/compare/']] },
@@ -27,6 +34,12 @@ const groups = [
       <ul class="mt-2 text-sm leading-relaxed sm:mt-4 sm:space-y-3 sm:text-xs text-muted-foreground">{group.links.map(([label, href]) => <li><a href={localize(href)} class="block py-2.5 transition-colors hover:text-foreground sm:inline sm:py-0">{label}</a></li>)}</ul>
     </nav>)}
   </div>
+  <nav aria-labelledby="footer-frameworks" class="mt-8 grid grid-cols-2 gap-x-6 border-t pt-8 sm:grid-cols-4 sm:gap-y-4 lg:grid-cols-[1.3fr_repeat(4,minmax(0,1fr))] lg:gap-x-8">
+    <h2 id="footer-frameworks" class="col-span-full mb-2 text-sm font-medium sm:mb-0 lg:col-span-1">{shared.frameworks}</h2>
+    <ul class="col-span-full grid grid-cols-subgrid text-sm leading-relaxed text-muted-foreground sm:gap-y-3 sm:text-xs lg:col-span-4">
+      {frameworkGuides.map(({ href, title }) => <li><a {href} class="block py-2.5 transition-colors hover:text-foreground sm:inline sm:py-0">{title}</a></li>)}
+    </ul>
+  </nav>
   <div class="mt-8 flex flex-col items-start gap-3 border-t pt-4 text-xs text-muted-foreground sm:mt-12 sm:flex-row sm:items-center sm:gap-x-6">
     <div class="flex flex-wrap items-center gap-x-5 gap-y-2">
       <p>© {year} Pages CMS</p>
@@ -68,6 +81,7 @@ const groups = [
   import 'basecoat-css/basecoat';
   import 'basecoat-css/dropdown-menu';
   import '../scripts/site-language';
+  import '../scripts/app-referral.js';
   const button = document.querySelector<HTMLButtonElement>('[data-footer-theme]');
   const root = document.documentElement;
 

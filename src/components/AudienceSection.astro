@@ -1,0 +1,24 @@
+---
+import BlockAction from './BlockAction.astro';
+import { siteCopy } from '../lib/site-copy';
+import { appUrl } from '../lib/app-url.js';
+import RepositoryPreview from './RepositoryPreview.astro';
+import ConfigurationPreview from './ConfigurationPreview.astro';
+
+const { home, locale } = siteCopy(Astro.url.pathname);
+const audiences = [
+  { ...home.audiences.developers, link: '/docs/quick-start/' },
+  { ...home.audiences.editors, link: appUrl, preview: 'form' },
+  { ...home.audiences.teams, link: locale === 'en' ? '/agencies/' : '/docs/guides/collaborators/', preview: 'permissions' },
+];
+---
+<section class="pb-20 sm:pb-32" aria-labelledby="audience-heading">
+  <h2 id="audience-heading" class="mx-auto max-w-3xl text-center text-3xl font-medium leading-tight tracking-tight sm:text-4xl">{home.audienceHeading}</h2>
+  <div class="mt-12 grid overflow-hidden rounded-xl border sm:mt-16 md:grid-cols-3">
+    {audiences.map((audience,index)=><article class="flex min-w-0 flex-col border-b last:border-0 md:border-b-0 md:border-r"><div class="flex flex-1 flex-col p-6"><h3 class="text-lg font-medium">{audience.title}</h3><p class="mt-3 text-sm leading-relaxed text-muted-foreground">{audience.text}</p><div class="mt-auto pt-5"><BlockAction href={audience.link}>{audience.cta}</BlockAction></div></div>
+    {index===0
+      ? <div class="h-60 overflow-hidden px-6 py-5 sm:py-6 [mask-image:linear-gradient(to_bottom,black_75%,transparent),linear-gradient(to_right,black_85%,transparent)] [mask-composite:intersect]"><ConfigurationPreview /></div>
+      : <RepositoryPreview kind={audience.preview} embedded />}
+    </article>)}
+  </div>
+</section>

@@ -1,0 +1,14 @@
+---
+import SignupActions from './SignupActions.astro';
+// Shared by the homepage and framework pages. The default slot holds the product demo.
+interface Props { heading: string; intro: string }
+const { heading, intro } = Astro.props;
+---
+<section class="pb-12 text-center">
+  <div class="min-w-0">
+    <h1 class="mx-auto max-w-3xl text-balance text-4xl font-medium leading-[1.1] tracking-tight sm:text-5xl">{heading}</h1>
+    <p class="mx-auto mt-6 max-w-xl text-base leading-relaxed text-muted-foreground"><Fragment set:html={intro} /></p>
+    <div class="mt-6"><SignupActions /></div>
+  </div>
+  <slot />
+</section>

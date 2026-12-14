@@ -1,5 +1,5 @@
 ---
-import SignupActions from './SignupActions.astro';
+import Hero from './Hero.astro';
 import { siteCopy } from '../lib/site-copy';
 import MarketingMetadata from './MarketingMetadata.astro';
 import { organization, website, softwareApplication, faqPage } from '../lib/structured-data.js';
@@ -38,15 +38,8 @@ const faqs = home.faqs;
   </head>
   <body class="relative isolate min-h-screen bg-background text-foreground font-sans antialiased">
     <SiteHeader />
-    <main class="mx-auto w-[calc(100%-2.5rem)] max-w-6xl md:w-[calc(100%-6rem)]">
-      <section class="pb-12 pt-10 text-center md:pt-24">
-        <div class="min-w-0">
-        <h1 class="mx-auto max-w-3xl text-4xl font-medium leading-[1.1] tracking-tight sm:text-5xl">{home.heading}</h1>
-        <p class="mx-auto mt-6 max-w-xl text-base leading-relaxed text-muted-foreground">{home.intro}</p>
-        <div class="mt-6"><SignupActions /></div>
-        </div>
-        <AcmeAppDemo />
-      </section>
+    <main class="mx-auto w-[calc(100%-2.5rem)] max-w-6xl pt-10 md:pt-24 md:w-[calc(100%-6rem)]">
+      <Hero heading={home.heading} intro={home.intro}><AcmeAppDemo /></Hero>
       <CommunityLogos />
       <RepositoryFeature />
       <SocialProof />

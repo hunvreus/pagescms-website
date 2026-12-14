@@ -60,6 +60,7 @@ content:
       - { name: start, type: string }
       - { name: quick, type: string }
       - { name: selfHost, type: string }
+      - { name: frameworks, type: string }
       - { name: documentation, type: string }
       - { name: config, type: string }
       - { name: fields, type: string }

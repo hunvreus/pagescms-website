@@ -1,10 +1,13 @@
 ---
-import demo from '../content/acme-demo.json';
+import acmeDemo from '../content/acme-demo.json';
 import { hugeicon } from '../lib/hugeicons.js';
 import MarkdownIt from 'markdown-it';
 import uiLabels from '../content/demo-ui.generated.json';
 import { siteRoute } from '../lib/site-locales.js';
 
+// Framework pages pass their own data (English only) in the same shape as acme-demo.json.
+interface Props { demo?: unknown }
+const demo = (Astro.props.demo ?? acmeDemo) as typeof acmeDemo;
 const locale = siteRoute(Astro.url.pathname).language.code as keyof typeof uiLabels;
 const ui = uiLabels[locale];
 const labels = demo.labels[locale];
@@ -61,3 +64,21 @@ const navGroups = [
   import { mountAcmeDemo } from '../lib/acme-demo';
   document.querySelectorAll<HTMLElement>('[data-acme-demo]').forEach(mountAcmeDemo);
 </script>
+
+<style>
+  @container (width < 640px) {
+    [data-demo-canvas] aside,
+    [data-demo-collection] header > div > div,
+    [data-demo-collection] tr > :nth-child(n+3),
+    [data-demo-editor] header button + div {
+      display: none;
+    }
+    [data-demo-canvas] header {
+      padding-inline: 1rem;
+    }
+    [data-demo-collection] header + div,
+    [data-demo-fields] {
+      padding: .5rem 1rem;
+    }
+  }
+</style>

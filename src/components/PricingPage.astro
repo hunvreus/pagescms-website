@@ -1,6 +1,7 @@
 ---
 import { siteCopy } from '../lib/site-copy';
 import { appUrl } from '../lib/app-url.js';
+import BlockAction from './BlockAction.astro';
 import MarketingPage from '../layouts/MarketingPage.astro';
 import ClosingCTA from '../components/ClosingCTA.astro';
 import { hugeicon } from '../lib/hugeicons.js';
@@ -44,7 +45,9 @@ const faqs = pricing.faqs;
           {plan.unit && <div class="text-xs text-muted-foreground"><p>{plan.unit}</p>{plan.name === 'Pro' && <p data-billing-detail data-yearly={pricing.billedYearly}>{pricing.billedYearly}</p>}</div>}
         </div>
       </div>
-      <a href={plan.href} data-pro-link={plan.name==='Pro' ? '' : undefined} class="btn mt-5 w-full" data-size="lg" data-variant={plan.name==='Pro'?undefined:'outline'}>{plan.cta}</a>
+      {plan.name === 'Pro'
+        ? <a href={plan.href} data-pro-link class="btn mt-5 w-full max-sm:min-h-10" data-size="lg">{plan.cta}</a>
+        : <BlockAction href={plan.href} class="mt-5 w-full" large>{plan.cta}</BlockAction>}
       <ul class="mt-7 space-y-3">{plan.items.map(item => <li class="flex gap-3 text-sm leading-relaxed"><Fragment set:html={Check} /><span>{item}</span></li>)}</ul>
     </article>)}
   </section>

@@ -1,0 +1,40 @@
+---
+import { hugeicon } from '../lib/hugeicons.js';
+
+// A repository's file tree beside the collection those files become in Pages CMS.
+// The entry table is a cut-down excerpt of the app's collection view (see AcmeAppDemo).
+export interface TreeItem { name: string; depth: number; folder?: boolean; highlight?: boolean }
+export interface RepositoryFilesData {
+  heading: string;
+  /** May contain inline `<code>`. */
+  text: string;
+  repo: string;
+  collection: string;
+  tree: TreeItem[];
+  entries: { title: string; image: string; date: string }[];
+}
+interface Props { data: RepositoryFilesData }
+const { data } = Astro.props;
+const dateFormat = new Intl.DateTimeFormat('en', { dateStyle: 'medium', timeZone: 'UTC' });
+const pane = 'min-w-0 overflow-hidden p-5 sm:p-6';
+---
+<section class="pb-20 sm:pb-32" aria-labelledby="repository-files-heading">
+  <h2 id="repository-files-heading" class="mx-auto max-w-3xl text-center text-3xl font-medium leading-tight tracking-tight sm:text-4xl">{data.heading}</h2>
+  <p class="mx-auto mt-5 max-w-xl text-center text-base leading-relaxed text-muted-foreground [&_code]:text-[.9em] [&_code]:text-foreground"><Fragment set:html={data.text} /></p>
+  <div class="mt-12 select-none overflow-hidden rounded-xl border bg-background text-left text-sm sm:mt-16" role="img" aria-label={`Files in ${data.repo} beside the ${data.collection} collection in Pages CMS`}>
+    <div class="grid md:grid-cols-[2fr_3fr]" aria-hidden="true" inert>
+      <div class:list={[pane, 'border-b md:border-b-0 md:border-r']}>
+        <p class="mb-3 flex items-center gap-2 font-medium"><img src="/demo/acme/logo.svg" alt="" width="20" height="20" class="size-5 rounded" />{data.repo}</p>
+        <ul class="font-mono text-xs leading-7">
+          {data.tree.map(item => <li class:list={['flex items-center gap-2 rounded-md px-2', item.highlight ? 'bg-muted text-foreground' : 'text-muted-foreground']} style={`padding-left: ${0.5 + item.depth * 1.25}rem`}><Fragment set:html={hugeicon(item.folder ? 'folder' : 'file', 'size-4 shrink-0')} />{item.name}</li>)}
+        </ul>
+      </div>
+      <div class:list={[pane, '[mask-image:linear-gradient(to_right,black_85%,transparent)] md:[mask-image:none]']}>
+        <p class="mb-3 text-lg font-medium">{data.collection}</p>
+        <div class="min-w-[420px] overflow-hidden rounded-xl border bg-card"><table class="w-full table-fixed text-left text-sm"><thead><tr class="h-10 border-b text-muted-foreground"><th class="w-16 px-4 font-medium">Image</th><th class="px-4 font-medium">Title</th><th class="w-36 px-4 font-medium">Date</th></tr></thead><tbody>
+          {data.entries.map(entry => <tr class="h-[45px] border-b last:border-0"><td class="px-4"><img src={`/demo/acme/${entry.image}`} alt="" width="32" height="32" loading="lazy" class="size-8 rounded-md border object-cover" /></td><td class="truncate px-4 font-medium">{entry.title}</td><td class="px-4"><span class="badge h-5 gap-1 whitespace-nowrap rounded-full py-0.5 pl-1.5 pr-2 text-xs" data-variant="secondary"><Fragment set:html={hugeicon('calendar','size-3')} />{dateFormat.format(new Date(entry.date))}</span></td></tr>)}
+        </tbody></table></div>
+      </div>
+    </div>
+  </div>
+</section>

@@ -1,3 +1,4 @@
+import Book from '@hugeicons/core-free-icons/BookOpen01Icon';
 import CheckmarkCircle02 from '@hugeicons/core-free-icons/CheckmarkCircle02Icon';
 import AppDeleteIcon from '@hugeicons/core-free-icons/Delete02Icon';
 import AppCircleCheckIcon from '@hugeicons/core-free-icons/CircleCheckIcon';
@@ -41,6 +42,7 @@ import Menu from '@hugeicons/core-free-icons/Menu01Icon';
 import Close from '@hugeicons/core-free-icons/Cancel01Icon';
 
 const icons = {
+  book: Book,
   'checkmark-circle-02': CheckmarkCircle02,
   'delete': AppDeleteIcon,
   'success': AppCircleCheckIcon,
