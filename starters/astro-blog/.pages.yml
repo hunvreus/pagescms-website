@@ -1,0 +1,15 @@
+media:
+  input: src/assets/blog
+  output: ../../assets/blog
+content:
+  - name: blog
+    label: Blog
+    type: collection
+    path: src/content/blog
+    filename: '{primary}.md'
+    fields:
+      - { name: title, type: string, required: true }
+      - { name: description, type: text }
+      - { name: author, type: string }
+      - { name: cover, type: image }
+      - { name: body, type: rich-text }

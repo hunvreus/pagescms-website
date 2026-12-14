@@ -17,9 +17,13 @@ export function mountAcmeDemo(root: HTMLElement) {
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   function resize() {
     const width = root.clientWidth;
-    scale = width / 1280;
+    // Narrow previews keep the form at its native size and hide secondary columns.
+    const compact = width < 640;
+    scale = compact ? 1 : width / 1280;
+    canvas.style.width = compact ? '100%' : '1280px';
+    phase = -1;
     canvas.style.transform = `scale(${scale})`;
-    root.style.height = `${760 * scale}px`;
+    root.style.height = compact ? '380px' : `${760 * scale}px`;
     toaster.style.transform = `scale(${scale})`;
     toaster.style.right = `${24 * scale}px`;
     toaster.style.bottom = `${24 * scale}px`;

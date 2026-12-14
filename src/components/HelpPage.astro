@@ -1,5 +1,6 @@
 ---
 import { siteCopy } from '../lib/site-copy';
+import BlockAction from './BlockAction.astro';
 import MarketingPage from '../layouts/MarketingPage.astro';
 
 const { help } = siteCopy(Astro.url.pathname);
@@ -19,9 +20,7 @@ const options = [
         <h2 class="text-lg font-medium">{title}</h2>
         <p class="mt-2 text-sm leading-relaxed text-muted-foreground">{description}</p>
         <div class="mt-auto pt-5">
-          <a href={href} target={target} rel={target === '_blank' ? 'noopener noreferrer' : undefined} class="btn w-full" data-size="lg" data-variant="outline">
-            {cta}
-          </a>
+          <BlockAction {href} {target} class="w-full">{cta}</BlockAction>
         </div>
       </li>
     ))}

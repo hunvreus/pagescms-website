@@ -143,6 +143,46 @@
     },
     {
       "type": "group",
+      "id": "integrations",
+      "label": "Framework guides",
+      "items": [
+        {
+          "slug": "integrations/astro"
+        },
+        {
+          "slug": "integrations/hugo"
+        },
+        {
+          "slug": "integrations/jekyll"
+        },
+        {
+          "slug": "integrations/eleventy"
+        },
+        {
+          "slug": "integrations/nextjs"
+        },
+        {
+          "slug": "integrations/nuxt"
+        },
+        {
+          "slug": "integrations/sveltekit"
+        },
+        {
+          "slug": "integrations/docusaurus"
+        },
+        {
+          "slug": "integrations/vitepress"
+        },
+        {
+          "slug": "integrations/vuepress"
+        },
+        {
+          "slug": "integrations/gatsby"
+        }
+      ]
+    },
+    {
+      "type": "group",
       "id": "guides",
       "label": "Guides",
       "items": [

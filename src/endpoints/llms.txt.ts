@@ -10,6 +10,8 @@ const summary = [
   '## About',
   '',
   '- Works with any site that reads content from repository files: Astro, Hugo, Jekyll, Eleventy, Next.js, Nuxt, SvelteKit, Docusaurus and others. The site\'s build and hosting stay the same.',
+  '- [For agencies](https://pagescms.org/agencies/): client handoff, collaborator roles and per-project billing.',
+  '- [CMS for Astro](https://pagescms.org/astro-cms/): example .pages.yml for content collections, images and Markdown, with guidance for MDX.',
   '- Configured with one `.pages.yml` file at the repository root. Hosted Pages CMS can generate it, or import a Decap or Sveltia configuration.',
   '- Editors are invited by email and do not need GitHub accounts.',
   '- Pricing: hosted Free plan; Pro is US$29 per project per month (custom roles, granular permissions, cloud storage, higher API/MCP/AI allowances). The MIT-licensed core can be self-hosted on Vercel, Netlify, Cloudflare or Node.js. Details: https://pagescms.org/pricing/',

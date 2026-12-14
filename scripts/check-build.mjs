@@ -1,3 +1,4 @@
+import { unzipSync } from 'fflate';
 import assert from 'node:assert/strict';
 import { JSDOM } from 'jsdom';
 import { existsSync, readFileSync } from 'node:fs';
@@ -122,9 +123,79 @@ for (const url of urls) {
   assert.deepEqual([png.readUInt32BE(16), png.readUInt32BE(20)], [1200, 630], imagePath);
   assert.doesNotMatch(html, /name="robots" content="[^"]*noindex|http-equiv="refresh"/i, url.pathname);
 }
-for (const path of ['/', '/pricing/', '/privacy/', '/terms/', '/data-processing/', '/docs/', '/compare/decap/']) assert.ok(paths.has(path), path);
+for (const path of ['/', '/astro-cms/', '/agencies/', '/pricing/', '/privacy/', '/terms/', '/data-processing/', '/docs/', '/compare/decap/']) assert.ok(paths.has(path), path);
 for (const path of ['/chat/', '/tos/', '/home-full-app/', ...redirects.keys()]) assert.ok(!paths.has(path), path);
 console.log(`Verified ${paths.size} canonical sitemap pages.`);
+
+// Landing pages use the homepage actions and expose the visible FAQ to search.
+const home = new JSDOM(readFileSync('dist/index.html', 'utf8')).window.document;
+function checkLinkIcon(action) {
+  const icon = action.querySelector('svg[aria-hidden="true"][data-icon]');
+  const expected = action.getAttribute('href').startsWith('/docs/') ? 'hugeicons-book' : 'hugeicons-arrow-right';
+  assert.equal(icon?.dataset.icon, expected, action.outerHTML);
+  assert.ok(icon.previousSibling?.textContent.trim(), action.outerHTML);
+}
+function checkBlockActions(doc, expected) {
+  const actions = doc.querySelectorAll('main article h3 ~ div a, main article p + div a, main [aria-labelledby="starter-title"] a.btn, main [aria-labelledby="agency-pricing"] a.btn');
+  assert.equal(actions.length, expected, doc.title);
+  for (const action of actions) {
+    assert.ok(action.matches('.btn[data-variant="outline"]:not([data-size])'), action.outerHTML);
+    checkLinkIcon(action);
+  }
+  for (const action of doc.querySelectorAll('[data-setup-actions] button')) {
+    const icon = action.querySelector('svg[aria-hidden="true"][data-icon]');
+    assert.ok(icon && icon.previousSibling?.textContent.trim(), action.outerHTML);
+  }
+}
+checkBlockActions(home, 4);
+for (const [file, count] of [['help/index', 4], ['404', 1], ['pricing/index', 2]]) {
+  const page = new JSDOM(readFileSync('dist/' + file + '.html', 'utf8')).window;
+  const links = page.document.querySelectorAll('main a.btn[data-variant="outline"]');
+  assert.equal(links.length, count, file);
+  links.forEach(checkLinkIcon);
+  page.close();
+}
+assert.ok(sidebar.indexOf('Fields') > sidebar.indexOf('Configuration'));
+assert.ok(sidebar.indexOf('Framework guides') > sidebar.indexOf('Fields'));
+const guideLinks = [...home.querySelectorAll('footer nav[aria-labelledby="footer-frameworks"] a')];
+assert.deepEqual(guideLinks.map(link => link.getAttribute('href')).sort(),
+  [...paths].filter(path => path.startsWith('/docs/integrations/')).sort());
+for (const slug of ['astro-cms', 'agencies']) {
+  assert.ok(home.querySelector('main a[href="/' + slug + '/"]'));
+
+  const guide = new JSDOM(readFileSync(`dist/${slug}/index.html`, 'utf8')).window.document;
+  assert.equal(guide.querySelectorAll('h1').length, 1);
+  checkBlockActions(guide, slug === 'astro-cms' ? 2 : 7);
+  const rows = guide.querySelectorAll('[data-demo-row]');
+  assert.equal(rows.length, home.querySelectorAll('[data-demo-row]').length, slug);
+  assert.equal(new Set([...rows].map(row => row.querySelector('[data-demo-entry]').textContent)).size, rows.length);
+  const graph = JSON.parse(guide.querySelector('script[type="application/ld+json"]').textContent)['@graph'];
+  const questions = graph.find(node => node['@type'] === 'FAQPage').mainEntity;
+  assert.ok(questions.length > 0);
+  assert.deepEqual(questions.map(item => [item.name, item.acceptedAnswer.text]),
+    [...guide.querySelectorAll('.accordion details')].map(item =>
+      ['summary', 'p'].map(selector => item.querySelector(selector).textContent.trim())));
+  assert.equal(guide.querySelectorAll('main [data-setup-actions]').length, 2);
+  assert.equal(guide.querySelectorAll('main [data-setup-actions] .btn[data-size="lg"]').length, 4);
+  if (slug === 'astro-cms') {
+    assert.ok(guide.querySelector('#setup'));
+    assert.ok(guide.querySelector('a[href="/astro-blog.zip"]'));
+    assert.ok(guide.querySelector('a[href="/docs/integrations/astro/"]'));
+    assert.equal(guide.querySelector('figure pre code').textContent.trim(), readFileSync('starters/astro-blog/.pages.yml','utf8').trim());
+  }
+  guide.defaultView.close();
+}
+home.defaultView.close();
+
+const archive = unzipSync(readFileSync('dist/astro-blog.zip'));
+const astroGuide = readFileSync('docs/integrations/astro.md', 'utf8');
+for (const file of ['.pages.yml', 'src/content.config.ts']) {
+  const source = readFileSync('starters/astro-blog/' + file, 'utf8');
+  assert.ok(astroGuide.includes(source.trim()), 'Astro guide drifted from ' + file);
+  assert.equal(new TextDecoder().decode(archive['astro-blog/' + file]), source);
+}
+assert.equal(Object.keys(archive).filter(path => path.endsWith('.md') && path.includes('/blog/')).length, 4);
+
 
 // Every language switch and search alternate should land on a built translation of the same page.
 for (const page of translatedPages) {
@@ -162,7 +233,7 @@ for (const page of translatedPages) {
 }
 
 // Language switches on English-only pages serve the original content at the selected prefix.
-for (const base of [...paths].filter(path => ['/terms/', '/privacy/', '/data-processing/'].includes(path) || path.startsWith('/compare/'))) {
+for (const base of [...paths].filter(path => ['/astro-cms/', '/agencies/', '/terms/', '/privacy/', '/data-processing/'].includes(path) || path.startsWith('/compare/'))) {
   for (const { code } of languages.filter(language => language.code !== 'en')) {
     const localized = localePath(code, base);
     const html = readFileSync(`dist${localized}index.html`, 'utf8');

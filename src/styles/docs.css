@@ -7,6 +7,21 @@
   background-color: var(--muted);
 }
 
+/* Let prose wrap inside the article. Keep the scroll container for wide code. */
+.typeset .typeset-scroll > table {
+  width: 100%;
+}
+
+@media (width < 40rem) {
+  .typeset .typeset-scroll :is(th, td) {
+    padding-inline: 0.5rem;
+    white-space: normal;
+    font-size: 0.875rem;
+  }
+  .typeset .typeset-scroll :is(th, td):first-child { padding-inline-start: 0; }
+  .typeset .typeset-scroll :is(th, td):last-child { padding-inline-end: 0; }
+}
+
 #content > header [role="button"][aria-label="Search docs"] {
   display: none;
 }

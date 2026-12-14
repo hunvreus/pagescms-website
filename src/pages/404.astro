@@ -1,4 +1,5 @@
 ---
+import BlockAction from '../components/BlockAction.astro';
 import MarketingPage from '../layouts/MarketingPage.astro';
 ---
 <MarketingPage title="Page not found" description="The page you’re looking for could not be found." noindex>
@@ -6,8 +7,8 @@ import MarketingPage from '../layouts/MarketingPage.astro';
     <h1 class="text-4xl font-medium leading-[1.1] tracking-tight sm:text-5xl">Page not found</h1>
     <p class="mt-5 text-muted-foreground">The page may have moved or been removed.</p>
     <div class="mt-8 flex flex-wrap justify-center gap-3">
-      <a class="btn" data-size="lg" href="/">Back to home</a>
-      <a class="btn" data-size="lg" data-variant="outline" href="/help/">Get help</a>
+      <a class="btn max-sm:min-h-10" data-size="lg" href="/">Back to home</a>
+      <BlockAction href="/help/" large>Get help</BlockAction>
     </div>
   </section>
 </MarketingPage>
