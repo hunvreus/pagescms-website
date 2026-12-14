@@ -43,7 +43,7 @@ const link = 'underline decoration-muted-foreground/40 underline-offset-4 hover:
 ---
 <MarketingPage title={f.title} fullTitle description={f.description} fullWidth bottomPadding={false}
   structuredData={[breadcrumbs([['Home', '/'], [`CMS for ${f.name}`, `/${f.slug}/`]]), faqPage(f.faqs)]}>
-  <Hero heading={f.heading} intro={f.intro} class=""><AcmeAppDemo demo={f.demo} /></Hero>
+  <Hero heading={f.heading} intro={f.intro}><AcmeAppDemo demo={f.demo} /></Hero>
   <CommunityLogos />
 
   <SetupSteps id="setup-heading" heading={f.setup.heading} intro={f.setup.intro} steps={f.setup.steps} />
@@ -55,7 +55,7 @@ const link = 'underline decoration-muted-foreground/40 underline-offset-4 hover:
     <p class="mx-auto mt-5 max-w-2xl text-center text-base leading-relaxed text-muted-foreground">{f.comparison.lead}</p>
     <div tabindex="0" role="region" aria-labelledby="comparison-heading" class="mt-12 overflow-x-auto rounded-xl border sm:mt-16">
       <table class="w-full min-w-[760px] text-left text-sm">
-        <thead><tr class="border-b">{['', ...f.comparison.columns].map(column => <th scope="col" class="h-10 px-4 font-medium">{column}</th>)}</tr></thead>
+        <thead><tr class="border-b">{['CMS', ...f.comparison.columns].map(column => <th scope="col" class="h-10 px-4 font-medium">{column}</th>)}</tr></thead>
         <tbody>{f.comparison.rows.map((row, index) => <tr class:list={['border-b align-top last:border-0', index === 0 && 'bg-muted/50']}>
           <th scope="row" class="w-36 px-4 py-4 font-medium">{row.href ? <a href={row.href} class:list={[link, 'inline-flex min-h-10 items-center -my-2.5']}>{row.name}</a> : row.name}</th>
           {row.cells.map(cell => <td class="px-4 py-4 leading-relaxed text-muted-foreground [&_code]:text-foreground"><Fragment set:html={cell} /></td>)}

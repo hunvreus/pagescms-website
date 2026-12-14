@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import { JSDOM } from 'jsdom';
 import { existsSync, readFileSync } from 'node:fs';
 import { docUrl } from '../src/lib/menu.js';
+import { readDocMetadata } from '../src/lib/doc-metadata.js';
 import { languages, localePath, translatedPages } from '../src/lib/site-locales.js';
 import { readArtifact } from './sync-docs.mjs';
 const core = readArtifact(process.env.PAGESCMS_REFERENCE_DIR || '../pagescms/public/reference', { hosted: false });
@@ -109,9 +110,31 @@ const urls = sitemaps.flatMap(url => {
 });
 const paths = new Set(urls.map(url => url.pathname));
 assert.equal(paths.size, urls.length, 'Duplicate sitemap pages');
+const routes = {
+  ...JSON.parse(readFileSync('.astro/reallysimpledocs/markdown-routes.json', 'utf8')),
+  ...JSON.parse(readFileSync('.astro/site-markdown.json', 'utf8')),
+};
+assert.deepEqual(new Set(Object.keys(routes)), paths);
+const directory = readFileSync('dist/llms.txt', 'utf8');
+const robots = readFileSync('dist/robots.txt', 'utf8');
+for (const path of ['/llms.txt', '/llms-full.txt', '/docs/reference.md']) assert.ok(robots.includes(origin + path));
+for (const [, path] of directory.matchAll(/\]\(https:\/\/pagescms\.org(\/[^)]+)\)/g)) {
+  assert.ok(existsSync('dist' + path) && /\.(md|txt)$/.test(path), path);
+}
+assert.equal(readDocMetadata(readFileSync('dist/docs/guides/cloud-storage.md', 'utf8')).plan, 'pro');
+assert.match(readFileSync('dist/pricing.md', 'utf8'), /Custom roles and granular permissions \| Not included \| Included/);
+assert.match(readFileSync('dist/compare/decap.md', 'utf8'), /\| Feature \| Pages CMS \| Decap CMS \|/);
+assert.doesNotMatch(readFileSync('dist/index.md', 'utf8'), /Star4\.2k|Starred by developers at|\n\[\n/);
 for (const url of urls) {
   assert.equal(url.origin, origin);
   const html = readFileSync(`dist${url.pathname}index.html`, 'utf8');
+  const markdown = routes[url.pathname];
+  assert.ok(html.includes(`rel="alternate" type="text/markdown" href="${origin}${markdown}"`), url.pathname);
+  assert.ok(html.includes(`rel="describedby" type="text/plain" href="${origin}/llms.txt"`), url.pathname);
+  const content = readFileSync('dist' + markdown, 'utf8');
+  assert.equal(readDocMetadata(content).url, url.href, markdown);
+  assert.match(content, /^# .+/m, markdown);
+  if (url.pathname.startsWith('/docs/')) assert.ok(directory.includes(`](${origin}${markdown})`), markdown);
   assert.ok(html.includes(`rel="canonical" href="${url.href}"`), `Incorrect canonical: ${url.pathname}`);
   assert.equal((html.match(/rel="canonical"/g) || []).length, 1, `Duplicate canonical: ${url.pathname}`);
   const imagePath = docCards.get(url.pathname) || '/assets/social-card.png';
@@ -177,7 +200,15 @@ for (const slug of ['astro-cms', 'agencies']) {
       ['summary', 'p'].map(selector => item.querySelector(selector).textContent.trim())));
   assert.equal(guide.querySelectorAll('main [data-setup-actions]').length, 2);
   assert.equal(guide.querySelectorAll('main [data-setup-actions] .btn[data-size="lg"]').length, 4);
+  const exported = readFileSync('dist/' + slug + '.md', 'utf8');
+  assert.ok(directory.includes('](https://pagescms.org/' + slug + '.md)'), slug);
+  assert.doesNotMatch(exported, /\)\[|Star4\.2k|Starred by developers at/);
+  for (const link of guide.querySelectorAll('main a.btn[href^="/"]')) {
+    assert.ok(exported.includes('](' + origin + link.getAttribute('href') + ')'), link.outerHTML);
+  }
   if (slug === 'astro-cms') {
+    assert.match(exported, /\| Pages CMS \| Files in GitHub \|/);
+    assert.ok(exported.includes(readFileSync('starters/astro-blog/.pages.yml', 'utf8').trim()));
     assert.ok(guide.querySelector('#setup'));
     assert.ok(guide.querySelector('a[href="/astro-blog.zip"]'));
     assert.ok(guide.querySelector('a[href="/docs/integrations/astro/"]'));

@@ -1,6 +1,6 @@
 # Pages CMS website
 
-Astro website using ReallySimpleDocs 1.4.3 and Basecoat 1.2.1. Includes the marketing site, pricing, comparisons, and product documentation. Documentation comes from the OSS and hosted release artifacts; this repository owns presentation and assembly.
+Astro website using ReallySimpleDocs 1.5.0 and Basecoat 1.2.1. Includes the marketing site, pricing, comparisons, and product documentation. Documentation comes from the OSS and hosted release artifacts; this repository owns presentation and assembly.
 
 ## Run locally
 
@@ -41,6 +41,8 @@ Run `npm run validate` to test and build with the checked-in release archive. Th
 When editing product docs, rebuild both references as described in [local setup](#run-locally), then run `npm run validate:local`. This checks the local inputs without replacing the release archive.
 
 Tests cover artifact validation, source ownership, navigation merging, page metadata and RDS adaptation. Output checks cover all docs routes (including the unlisted reference), Pro notices, search input, Markdown/LLM exports, redirects and internal links/fragments. Browser checks cover search, badges, copy controls, theme switching, and the mobile sidebar.
+
+After building, run `npx --yes wrangler@4.171.0 dev --local --config wrangler.production.jsonc` and point `bash scripts/check-deployment.sh http://127.0.0.1:8787` at the local Worker. This checks ordinary HTML, direct Markdown and Markdown requested with the Accept header. Astro preview alone serves static files without the Worker.
 
 ## Publishing
 
