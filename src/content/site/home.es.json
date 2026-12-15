@@ -17,8 +17,8 @@
   "testimonialsTitle": "Un pequeño CMS con muchos seguidores.",
   "testimonialsIntro": "Más de 4000 estrellas en GitHub, y siguen llegando comentarios.",
   "originalPost": "Leer la publicación original de {name}",
-  "copyPrompt": "Copiar prompt de configuración",
-  "copied": "Prompt de configuración copiado",
+  "copyPrompt": "Copiar prompt para IA",
+  "copied": "Copiado. Abre tu repositorio en Codex o Claude Code y pega el prompt en el chat.",
   "prompt": "Lee https://pagescms.org/docs/reference.md. Revisa este repositorio, localiza los contenidos y archivos multimedia y crea un archivo .pages.yml en la raíz para que el equipo pueda gestionarlos en Pages CMS. Utiliza solo los campos y opciones documentados y deja los archivos existentes donde están. Al terminar, pídeme que revise .pages.yml, haga un commit y abra una entrada existente en Pages CMS para comprobar la configuración.",
   "features": {
     "gallery": {
@@ -138,5 +138,5 @@
   "languageSuggestion": "Esta página también está disponible en español.",
   "languageSuggestionDismiss": "Descartar",
   "languageSuggestionLink": "Ver en español",
-  "copyManually": "Selecciona y copia el prompt de configuración."
+  "copyManually": "Copia el prompt y pégalo en Codex o Claude Code con tu repositorio abierto."
 }

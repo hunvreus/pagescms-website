@@ -1,0 +1,63 @@
+{
+  "astro": {
+    "kind": "blog",
+    "logo": "svgl/astro-icon-light.svg",
+    "description": "Edit a collection of Markdown posts with locally optimized cover images."
+  },
+  "hugo": {
+    "kind": "blog",
+    "logo": "stack/hugo-color.svg",
+    "description": "Write posts with shortcodes and preview drafts locally before publishing."
+  },
+  "jekyll": {
+    "kind": "blog",
+    "logo": "stack/jekyll-color.svg",
+    "description": "Create dated posts with YAML front matter and Liquid layouts."
+  },
+  "eleventy": {
+    "kind": "blog",
+    "logo": "stack/eleventy.svg",
+    "description": "Group posts into a collection and share a Liquid layout across the blog."
+  },
+  "nextjs": {
+    "kind": "blog",
+    "logo": "svgl/nextjs_icon_dark.svg",
+    "description": "Turn Markdown files into static blog pages with the App Router."
+  },
+  "nuxt": {
+    "kind": "blog",
+    "logo": "svgl/nuxt.svg",
+    "description": "Query Markdown posts with Nuxt Content and edit MDC in source mode."
+  },
+  "sveltekit": {
+    "kind": "blog",
+    "logo": "svgl/svelte.svg",
+    "description": "Load Markdown on the server and prerender a page for each post."
+  },
+  "docusaurus": {
+    "kind": "docs",
+    "logo": "svgl/docusaurus.svg",
+    "description": "Write guides with admonitions and organize the sidebar from front matter."
+  },
+  "vitepress": {
+    "kind": "docs",
+    "logo": "stack/vitepress.svg",
+    "description": "Edit Markdown guides with custom containers and a generated sidebar."
+  },
+  "vuepress": {
+    "kind": "docs",
+    "logo": "stack/vuepress.png",
+    "description": "Keep Vue components in your guides and build navigation from filenames."
+  },
+  "gatsby": {
+    "kind": "blog",
+    "logo": "svgl/gatsby.svg",
+    "description": "Query Markdown with GraphQL and set each post’s URL in the editor."
+  },
+  "zola": {
+    "title": "Zola",
+    "kind": "blog",
+    "logo": "stack/zola.svg",
+    "description": "Edit TOML front matter and preview draft posts locally before publishing."
+  }
+}

@@ -17,8 +17,8 @@
   "testimonialsTitle": "A little CMS. A lot of love.",
   "testimonialsIntro": "Over 4,000 stars on GitHub, and the kind words keep coming.",
   "originalPost": "Read {name}’s original post",
-  "copyPrompt": "Copy setup prompt",
-  "copied": "Setup prompt copied",
+  "copyPrompt": "Copy AI setup prompt",
+  "copied": "Copied. Open your repository in Codex or Claude Code and paste the prompt into the chat.",
   "features": {
     "gallery": {
       "title": "Media management",
@@ -38,7 +38,7 @@
     },
     "assistant": {
       "title": "Skip the blank configuration",
-      "text": "Generate a configuration from your repository with AI, or import your existing Decap / Netlify CMS setup."
+      "text": "Generate a configuration from your repository with AI, or import an existing Decap or Sveltia CMS configuration."
     },
     "storage": {
       "title": "Cloud storage",
@@ -111,7 +111,7 @@
     },
     {
       "question": "Which frameworks does it work with?",
-      "answer": "Any site that reads its content from files in the repository, including Astro, Hugo, Jekyll, Eleventy, Next.js, Nuxt, SvelteKit and Docusaurus. Pages CMS edits the files; your build and hosting stay the same."
+      "answer": "Any site that reads its content from files in the repository, including Astro, Hugo, Jekyll, Eleventy, Next.js, Nuxt, SvelteKit, Docusaurus, VitePress, VuePress, Gatsby and Zola. Pages CMS edits the files. Your build and hosting stay the same."
     },
     {
       "question": "Does it work with GitLab or Bitbucket?",
@@ -137,5 +137,5 @@
   "languageSuggestion": "This page is also available in English.",
   "languageSuggestionDismiss": "Dismiss",
   "languageSuggestionLink": "View in English",
-  "copyManually": "Select and copy the setup prompt."
+  "copyManually": "Copy the prompt below and paste it into Codex or Claude Code with your repository open."
 }

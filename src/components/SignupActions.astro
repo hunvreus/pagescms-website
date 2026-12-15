@@ -8,7 +8,7 @@ const { locale, home, shared } = siteCopy(Astro.url.pathname);
 const prompt = locale === 'en' ? setupPrompt : home.prompt;
 ---
 <form action="/docs/quick-start/#set-up-with-a-coding-agent" data-setup-actions data-copied={home.copied}>
-  <div class="flex flex-wrap justify-center gap-2 max-sm:[&>.btn]:w-48">
+  <div class="flex flex-wrap justify-center gap-2 max-sm:[&>.btn]:w-56">
     <a href={appUrl} class="btn max-sm:min-h-10" data-size="lg">{shared.signupFree}<Fragment set:html={hugeicon('arrow-right')} /></a>
     <button type="submit" class="btn group max-sm:min-h-10" data-size="lg" data-variant="outline">
       {home.copyPrompt}

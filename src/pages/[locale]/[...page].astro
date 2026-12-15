@@ -3,11 +3,12 @@ import Homepage from '../../components/Homepage.astro';
 import HelpPage from '../../components/HelpPage.astro';
 import PricingPage from '../../components/PricingPage.astro';
 import { languages, translatedPages } from '../../lib/site-locales.js';
+import { frameworks } from '../../content/frameworks';
 import comparisons from '../../content/comparisons.json';
 
 export function getStaticPaths() {
   const paths = [
-    ...translatedPages, '/astro-cms/', '/agencies/', '/terms/', '/privacy/', '/data-processing/', '/compare/', '/home-full-app/',
+    ...translatedPages, '/frameworks/', ...Object.values(frameworks).map(({ slug }) => `/${slug}/`), '/agencies/', '/terms/', '/privacy/', '/data-processing/', '/compare/', '/home-full-app/',
     ...comparisons.map(({ slug }) => `/compare/${slug}/`),
   ];
   return languages.filter(({ code }) => code !== 'en').flatMap(({ code }) =>
