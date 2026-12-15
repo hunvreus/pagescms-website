@@ -49,7 +49,7 @@ What the evidence supports, as of November 2026:
 | Page | Change |
 | --- | --- |
 | Homepage `/` | Open with a one-sentence quotable definition (see Facts). Add a "Works with" row linking to framework pages. Add a visible FAQ (free? open source? which frameworks? GitHub only? database? self-host? AI/MCP?) with matching `FAQPage` JSON-LD. Consider the title `Pages CMS \| Open-source Git-based CMS for static sites` ("static site cms" is our largest non-brand query). |
-| `/compare/<slug>/` | Keep the URL. One page per competitor; don't split into separate "vs" and "alternative" pages. Use titles that match both searches, such as `Decap CMS alternative: Pages CMS vs Decap CMS`, and mention "alternative" in the `h1` or intro. Decap's says "formerly Netlify CMS". Add Keystatic and CloudCannon. |
+| `/compare/<slug>/` | Keep the URL. One page per competitor; don't split into separate "vs" and "alternative" pages. Use the product names in the title and heading. Explain the key difference in the intro. Decap's says "formerly Netlify CMS". Add Keystatic and CloudCannon. |
 | `/compare/` (new hub) | List every comparison with a one-line "best for" label each. This is Tally's comparison hub. |
 | `/docs/quick-start/` | Add "Set up with an AI agent" (the setup prompt) as the first option. |
 | `/docs/mcp/` | Add install snippets per client (see AI and agents). |
@@ -150,7 +150,7 @@ Shipped with the 3.0 website:
 - Real 301s: the build writes `dist/_redirects` from `astro.config.mjs`, including Markdown exports (`/docs/a.md`). `scripts/indexed-urls.txt` (every URL Search Console reported, plus every URL linked from the pre-3.0 site) is checked by `npm run check:build`.
 - One canonical per page (docs printed two).
 - Homepage: title targets "static site cms", visible FAQ with `FAQPage` JSON-LD, copyable setup prompt.
-- Compare pages titled `<Name> alternative: Pages CMS vs <Name>`, with a `/compare/` hub (ItemList JSON-LD) linked from the footer.
+- Compare pages titled `Pages CMS vs <Name>`, with a `/compare/` hub (ItemList JSON-LD) linked from the footer.
 - `llms.txt` opens with product facts, fit / not-fit, and the setup prompt (`src/lib/setup-prompt.js`).
 - Docs: setup prompt in the quick start (OSS repo); MCP client table with Claude Code, Codex, Cursor and VS Code install links (hosted repo).
 

@@ -37,9 +37,9 @@ const rowSources: Record<string, [string, string]> = {
   name="Decap CMS"
   logo="decap.png"
   description={comparisons.find(page => page.slug === 'decap')!.description}
-  subtitle="How Pages CMS and Decap CMS (formerly Netlify CMS) compare for editing, publishing, and hosting."
-  ours={{ title: 'Hosted setup with email invitations.', text: 'Connect your GitHub repository in the hosted app and invite editors by email, even if they don’t have GitHub accounts. Choose Pages CMS if you want a hosted editor that works independently of your website.' }}
-  theirs={{ title: 'Editorial review and previews.', text: 'Choose Decap if you need editorial review on a supported backend, custom preview templates, or a Git provider beyond GitHub.' }}
+  subtitle="Both edit files in Git. Pages CMS gives writers a separate app. Decap CMS (formerly Netlify CMS) adds an editor to your site."
+  ours={{ title: 'Hosted setup with email invitations.', text: 'Connect your GitHub repository and invite writers by email. They can edit posts and images without a GitHub account or changes to your site’s code.' }}
+  theirs={{ title: 'Editorial review and previews.', text: 'Set up draft reviews on a supported backend, build custom preview templates or connect to a Git provider beyond GitHub.' }}
   reviewed="2026-11-06"
   slug="decap"
   faqs={faqFromMarkdown(faqMarkdown)}
