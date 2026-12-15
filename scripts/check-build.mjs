@@ -180,6 +180,42 @@ for (const [file, count] of [['help/index', 4], ['404', 1], ['pricing/index', 2]
 }
 assert.ok(sidebar.indexOf('Fields') > sidebar.indexOf('Configuration'));
 assert.ok(sidebar.indexOf('Framework guides') > sidebar.indexOf('Fields'));
+const comparePage = new JSDOM(readFileSync('dist/compare/index.html', 'utf8')).window.document;
+const compareMarkdown = readFileSync('dist/compare.md', 'utf8');
+const compareGraph = JSON.parse(comparePage.querySelector('script[type="application/ld+json"]').textContent)['@graph'];
+const compareItems = compareGraph.find(node => node['@type'] === 'ItemList').itemListElement;
+const compareCards = comparePage.querySelectorAll('main ul[aria-label="Comparisons"] > li');
+assert.equal(compareCards.length, compareItems.length);
+compareCards.forEach((card, index) => {
+  const { name, url } = compareItems[index];
+  const action = card.querySelector('a.btn[data-variant="outline"]');
+  assert.equal(action.textContent.trim(), name);
+  assert.equal(new URL(action.getAttribute('href'), origin).href, url);
+  checkLinkIcon(action);
+  assert.ok(existsSync('dist' + card.querySelector('h2 img').getAttribute('src')));
+  assert.ok(card.querySelector('p').textContent.trim(), name);
+  assert.ok(compareMarkdown.includes(`[${name}](${url})`), name);
+
+  const path = new URL(url).pathname;
+  const comparison = new JSDOM(readFileSync('dist' + path + 'index.html', 'utf8')).window.document;
+  assert.equal(comparison.querySelector('main header').firstElementChild.tagName, 'H1');
+  assert.equal(comparison.querySelector('h1').textContent, name);
+  const table = comparison.querySelector('main table');
+  const columns = [...table.querySelectorAll('th[scope="col"]')].map(cell => cell.textContent.trim());
+  assert.deepEqual(columns, ['Feature', ...name.split(' vs ')]);
+  assert.ok(table.tBodies[0].rows.length);
+  for (const row of table.tBodies[0].rows) {
+    assert.ok(row.querySelector('th[scope="row"]'));
+    const labels = [...row.querySelectorAll('td [aria-hidden="true"]')].map(el => el.textContent.trim());
+    assert.deepEqual(labels, columns.slice(1), path);
+  }
+  const markdown = readFileSync('dist' + path.slice(0, -1) + '.md', 'utf8');
+  assert.ok(markdown.includes('| ' + columns.join(' | ') + ' |'), path);
+  assert.ok(comparison.querySelector('main a[href="/compare/"]'));
+  comparison.defaultView.close();
+});
+comparePage.defaultView.close();
+
 const guideLinks = [...home.querySelectorAll('footer nav[aria-labelledby="footer-frameworks"] a')];
 assert.deepEqual(guideLinks.map(link => link.getAttribute('href')).sort(),
   [...paths].filter(path => path.startsWith('/docs/integrations/')).sort());

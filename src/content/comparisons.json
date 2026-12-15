@@ -2,6 +2,7 @@
   {
     "slug": "decap",
     "name": "Decap CMS",
+    "summary": "Decap adds an editor to your site where teams can review drafts before publishing.",
     "description": "Pages CMS vs Decap CMS (formerly Netlify CMS): a hosted editor with email invites versus a site-installed editor. Features, pricing and migration.",
     "tagline": "Keep your GitHub content and site build. Choose between a site-installed editor and a standalone CMS for your team.",
     "sources": [
@@ -195,6 +196,7 @@
   {
     "slug": "sveltia",
     "name": "Sveltia CMS",
+    "summary": "Sveltia works with Decap-style configuration files and supports GitHub, GitLab, Gitea and Forgejo.",
     "description": "Pages CMS vs Sveltia CMS: two Git-based editors compared on Git hosts, sign-in, editorial workflow, previews, configuration and migration.",
     "tagline": "Both edit files in Git. The choice is your configuration, Git provider, and the way your team accesses the editor.",
     "sources": [
@@ -398,6 +400,7 @@
   {
     "slug": "tina",
     "name": "TinaCMS",
+    "summary": "Tina lets writers edit content directly on a page and stores their changes in Git.",
     "description": "Pages CMS vs TinaCMS: a standalone YAML-configured editor versus Tina’s GraphQL layer and visual editing in React. Features, pricing and migration.",
     "tagline": "Both keep content in Git. Choose a standalone file editor or Tina’s query layer and site-integrated visual editing.",
     "sources": [
@@ -587,6 +590,7 @@
   {
     "slug": "sanity",
     "name": "Sanity",
+    "summary": "Editors work in Sanity Studio. Your site queries documents in Sanity’s Content Lake with GROQ.",
     "description": "Pages CMS vs Sanity: content as files in your GitHub repository versus a hosted Content Lake with GROQ. Architecture, pricing and migration.",
     "tagline": "Repository files or a queryable content backend? Choose the content architecture your project actually needs.",
     "sources": [
@@ -777,6 +781,7 @@
   {
     "slug": "contentful",
     "name": "Contentful",
+    "summary": "Teams use APIs to share the same content and images across websites and apps.",
     "description": "Pages CMS vs Contentful: Git-tracked files in your repository versus entries delivered through APIs. Content model, pricing and migration.",
     "tagline": "Keep content in your repository, or deliver shared entries through Contentful. Start with how your applications use content.",
     "sources": [
@@ -967,6 +972,7 @@
   {
     "slug": "wordpress",
     "name": "WordPress",
+    "summary": "WordPress runs your site with a block editor, themes and plugins.",
     "description": "Pages CMS vs WordPress: an editor for the site you already build versus a CMS that also renders it. Hosting, plugins, pricing and migration.",
     "tagline": "An editor for a site you build, or a CMS that also runs the website? These are different starting points.",
     "sources": [
