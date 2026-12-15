@@ -6,14 +6,15 @@ interface Props {
   download?: boolean;
   target?: string;
   large?: boolean;
+  primary?: boolean;
   class?: string;
 }
-const { href, download, target, large, class: className } = Astro.props;
+const { href, download, target, large, primary, class: className } = Astro.props;
 const icon = href.startsWith('/docs/') ? 'book' : 'arrow-right';
 ---
 <a {href} {download} {target} rel={target === '_blank' ? 'noopener noreferrer' : undefined}
   class:list={['btn min-w-0 max-w-full whitespace-normal max-sm:min-h-10', className]}
-  data-size={large ? 'lg' : undefined} data-variant="outline">
+  data-size={large ? 'lg' : undefined} data-variant={primary ? undefined : 'outline'}>
   <slot />
   <Fragment set:html={hugeicon(icon, 'size-4 shrink-0')} />
 </a>

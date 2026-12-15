@@ -35,26 +35,15 @@ const astro: Framework = {
       { name: '.pages.yml', depth: 0 },
       { name: 'package.json', depth: 0 },
     ],
-    entries: demo.articles.slice(0, 4).map(post => ({ title: post.title.en, image: post.image, date: post.date })),
+    entries: demo.articles.slice(0, 4).map(post => ({ title: post.title.en, image: post.image, author: post.author })),
   },
 
-  comparison: {
-    heading: 'Which CMS fits your Astro site?',
-    lead: 'The choice comes down to where your content lives and what writers need to see as they edit.',
-    columns: ['Where content lives', 'How editors work', 'Choose it when'],
-    rows: [
-      { name: 'Pages CMS', cells: ['Files in GitHub', 'Forms and rich text in a separate app', 'Your writers need email access to Markdown you already have.'] },
-      { name: 'Keystatic', cells: ['Local files or GitHub', 'An admin area inside your Astro site', 'You want to configure the editor in TypeScript and run it locally.'] },
-      { name: 'TinaCMS', href: '/compare/tina/', cells: ['Files in Git', 'Visual editing for connected components', 'Editors need to see the page layout as they write.'] },
-      { name: 'Sanity', href: '/compare/sanity/', cells: ['Sanity’s Content Lake', 'A customizable studio', 'The same structured content feeds your website and other apps.'] },
-    ],
-    reviewed: 'December 2026',
-    sources: [
-      { label: 'Keystatic', href: 'https://keystatic.com/docs/installation-astro' },
-      { label: 'TinaCMS', href: 'https://tina.io/docs/frameworks/astro' },
-      { label: 'Sanity', href: 'https://www.sanity.io/docs/astro/introduction' },
-    ],
+  benefits: {
+    content: 'Your Markdown and images stay in GitHub. Astro reads them through the same content collections.',
+    editor: 'Invite writers by email to change a title, set a date or replace a cover without editing front matter.',
+    deployment: 'Each save creates a Git commit. Your next Astro build checks the post against your collection schema.',
   },
+  starter: 'The starter shows four stories on one page, newest first. Change a date to reorder them or replace a cover to see Astro optimize the new image.',
 
   faqs: [
     { question: 'Will this work with my existing Astro content collections?', answer: 'Yes, if they read files from GitHub. Match a glob() loader to a collection or a file() loader to a data file. Your Astro schema still runs at build time. Content fetched from a remote API stays with that provider.' },

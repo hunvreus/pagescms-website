@@ -1,0 +1,87 @@
+---
+import MarketingPage from '../layouts/MarketingPage.astro';
+import BlockAction from '../components/BlockAction.astro';
+import { frameworks } from '../content/frameworks';
+import starters from '../content/frameworks/starters.json';
+import { pages } from '../generated/documentation.json';
+import { hugeicon } from '../lib/hugeicons.js';
+import { appUrl, templateUrl } from '../lib/app-url.js';
+import { docUrl } from '../lib/menu.js';
+import { breadcrumbs, origin } from '../lib/structured-data.js';
+
+const guides = Object.entries(starters).map(([id, starter]) => {
+  const { kind, description, logo } = starter;
+  const repo = `https://github.com/pagescms/${id}-${kind}-template`;
+  const slug = 'integrations/' + id;
+  const guide = pages[slug as keyof typeof pages];
+  // A new starter can ship with its own guide before the next core docs release.
+  const title = guide?.title ?? ('title' in starter && starter.title);
+  if (!title) throw new Error('Missing framework guide for ' + id);
+  const href = guide ? docUrl(slug) : `${repo}/blob/HEAD/GUIDE.md`;
+  const overview = Object.hasOwn(frameworks, id) ? '/' + id + '-cms/' : null;
+  return { id, title, description, logo, overview, href, source: repo, create: templateUrl(`${id}-${kind}`) };
+});
+const directory = {
+  '@type': 'ItemList',
+  itemListElement: guides.map((guide, index) => ({
+    '@type': 'ListItem', position: index + 1, name: guide.title, url: new URL(guide.href, origin).href,
+  })),
+};
+// Match the apparent size of narrow and square marks without changing their proportions.
+const size: Record<string, string> = {
+  jekyll: 'size-6', hugo: 'size-6', nuxt: 'size-6', vuepress: 'size-6', vitepress: 'size-6',
+};
+const resourceLink = 'inline-flex min-h-7 items-center underline decoration-current/50 underline-offset-4 hover:decoration-current focus-visible:decoration-current';
+---
+<MarketingPage title="Frameworks and setup guides"
+  description="Choose a blog or documentation template for Pages CMS, or follow the setup guide for your existing site."
+  structuredData={[breadcrumbs([['Home', '/'], ['Frameworks', '/frameworks/']]), directory]} fullWidth bottomPadding={false}>
+  <header class="mx-auto max-w-3xl text-center">
+    <h1 class="text-balance text-4xl font-medium leading-[1.1] tracking-tight sm:text-5xl">Use Pages CMS with your framework.</h1>
+    <p class="mx-auto mt-6 max-w-2xl text-pretty text-lg leading-relaxed text-muted-foreground">
+      Start with a template on GitHub or follow a guide for your existing site.
+      Pages CMS commits your edits. Your framework builds the site and your host deploys it.
+    </p>
+  </header>
+
+  <ul class="mt-12 grid grid-cols-1 gap-px overflow-hidden rounded-xl border bg-border sm:mt-16 sm:grid-cols-2 lg:grid-cols-3 min-[74rem]:grid-cols-4" aria-label="Framework guides and templates">
+    {guides.map(({ id, title, logo, overview, description, href, create, source }) => (
+      <li class="flex min-w-0 flex-col bg-background p-6" data-framework={id}>
+        <h2 class="flex items-center gap-2 text-base font-medium">
+          <span class="grid size-6 shrink-0 place-items-center">
+            <img width="24" height="24" src={'/logos/' + logo} alt=""
+              class:list={['object-contain', size[id] ?? 'size-5', {
+                'dark:hidden': id === 'astro',
+                'dark:invert': id === 'nextjs' || id === 'eleventy',
+                'dark:brightness-150': id === 'gatsby',
+              }]} />
+            {id === 'astro' && <img width="24" height="24" src="/logos/svgl/astro-icon-dark.svg" alt="" class="hidden size-5 object-contain dark:block" />}
+          </span>
+          {overview ? <a href={overview} class="underline-offset-4 hover:underline">{title}</a> : title}
+        </h2>
+        <p class="mt-3 text-sm leading-relaxed text-muted-foreground">{description}</p>
+        <div class="mt-auto flex items-center gap-2 pt-2 text-sm text-muted-foreground">
+          <a href={href} class={resourceLink} aria-label={`Docs for ${title}`}>Docs</a>
+          <span>·</span>
+          <a href={source} class={resourceLink} aria-label={`GitHub source for ${title}`}>GitHub</a>
+        </div>
+        <a href={create} class="btn mt-4 w-full" data-variant="outline">
+          Create {title} site
+          <Fragment set:html={hugeicon('arrow-right', 'size-4')} />
+        </a>
+      </li>
+    ))}
+  </ul>
+
+  <section class="mx-auto max-w-2xl py-20 text-center sm:py-32" aria-labelledby="other-framework">
+    <h2 id="other-framework" class="text-3xl font-medium tracking-tight sm:text-4xl">Using another framework?</h2>
+    <p class="mx-auto mt-5 max-w-xl text-pretty text-base leading-relaxed text-muted-foreground">
+      If your site reads Markdown, YAML, JSON or TOML files from GitHub, you can use Pages CMS.
+      Add a <code>.pages.yml</code> file to tell the editor where your content lives and which fields to show.
+    </p>
+    <div class="mt-10 flex flex-wrap justify-center gap-2 max-sm:[&>.btn]:w-48">
+      <BlockAction large primary href={appUrl}>Get started</BlockAction>
+      <BlockAction large href="/docs/how-it-works/">How it works</BlockAction>
+    </div>
+  </section>
+</MarketingPage>

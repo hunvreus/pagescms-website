@@ -5,7 +5,7 @@ import FeatureGrid from './FeatureGrid.astro';
 
 const { home, shared, locale } = siteCopy(Astro.url.pathname);
 // Framework pages exist in English only.
-const frameworkLinks: Record<string, { href: string; label: string }> = locale === 'en' ? { stack: { href: '/astro-cms/', label: 'Use Pages CMS with Astro' } } : {};
+const frameworkLinks: Record<string, { href: string; label: string }> = locale === 'en' ? { stack: { href: '/frameworks/', label: 'Explore frameworks' } } : {};
 const features = Object.entries(home.features).map(([preview, copy]) => ({
   ...copy, preview, badge: preview === 'storage' ? 'Pro' : undefined, link: frameworkLinks[preview],
 }));

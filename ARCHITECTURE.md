@@ -31,3 +31,11 @@ External links, same-page anchors, downloads, Markdown/JSON endpoints, and links
 ## Rendering boundaries
 
 Keep product-specific adaptation in `scripts/sync-docs.mjs` and website slots. Use the public ReallySimpleDocs API so package upgrades do not discard local changes. Preserve hosted and plan metadata in search and text exports as well as HTML. See [theme and layout](README.md#theme-and-layout) for translations and shared styles.
+
+## Framework templates
+
+The [Pages CMS template repositories](https://github.com/pagescms) own the runnable projects. Link directly to each repository so the source link and the creation flow use the same default branch. The website stores only the configuration and code samples it displays in `src/content/frameworks/examples/`. When updating a landing page, check these files against the template’s `.pages.yml` and the first example post (or `src/content.config.ts` for Astro). Builds run offline.
+
+The directory links to the guide in the published docs when available. Until then, a template with its own title must provide a GUIDE.md in its repository. The directory and landing pages link to the configured app URL with `?template=<framework>-<kind>`. The open-source dashboard checks this ID against its list of templates and asks the user to confirm the copy. Ship the matching app catalog and merge template updates before publishing the corresponding site changes.
+
+Use [SVGL](https://svgl.app/) icons where available. The square [Hugo](https://github.com/devicons/devicon/blob/master/icons/hugo/hugo-original.svg) and [Jekyll](https://github.com/devicons/devicon/blob/master/icons/jekyll/jekyll-original.svg) marks come from Devicon. [VuePress](https://vuepress.vuejs.org/images/hero.png), [VitePress](https://vitepress.dev/vitepress-logo-mini.svg) and [Zola](https://www.getzola.org/logos/Zola-icon-cream-on-coffee.svg) supply their own marks. Eleventy uses the existing monochrome mark.

@@ -1,0 +1,22 @@
+media:
+  input: assets/uploads
+  output: /assets/uploads
+content:
+  - name: posts
+    label: Posts
+    type: collection
+    path: _posts
+    filename: '{year}-{month}-{day}-{primary}.md'
+    fields:
+      - { name: title, type: string, required: true }
+      - { name: description, type: text }
+      - { name: author, type: string }
+      - { name: cover, type: image }
+      - { name: layout, type: string, default: post }
+      - { name: published, type: boolean, default: true }
+      - name: body
+        type: rich-text
+        options:
+          preserve:
+            - { start: '{{', end: '}}' }
+            - { start: '{%', end: '%}' }

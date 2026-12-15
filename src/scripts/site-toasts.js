@@ -33,7 +33,7 @@ flushSync(renderToaster);
 new MutationObserver(renderToaster).observe(document.documentElement, { attributes: true, attributeFilter: ['class'] });
 
 export function showCopyToast(message) {
-  toast.success(message, { id: 'setup-prompt-copied' });
+  toast.success(message, { id: 'setup-prompt-copied', duration: 8000 });
 }
 
 const languageToastId = 'site-language-suggestion';

@@ -64,7 +64,7 @@ The slugs match the queries. Each page uses one template:
 2. A `.pages.yml` example for that framework, with real paths (Astro: `src/content/`, content collections, MDX).
 3. Setup in three steps, including the setup prompt.
 4. Framework specifics, such as frontmatter, images, i18n and deploy.
-5. A short comparison table of the realistic options for that framework.
+5. Show how the same posts look in GitHub and Pages CMS. Keep competitor comparisons on the Compare pages.
 6. FAQ, visible on the page and mirrored in JSON-LD.
 7. A reviewed date.
 
@@ -79,7 +79,7 @@ The slugs match the queries. Each page uses one template:
 | `/github-pages-cms/` | github pages cms, cms for github pages |
 | `/git-based-cms/` | git based cms, github cms. Fold into `/static-site-cms/` if the content overlaps too much. |
 
-The Astro page shows the editor and offers a downloadable blog with matching configuration. After publication, track non-brand Astro queries, clicks to the app and pricing visits. Next come the static-site hub, GitHub Pages, Hugo and Jekyll. Use real configurations from the community where we can link them.
+The Astro page shows the editor and links to a GitHub blog template with matching configuration. After publication, track non-brand Astro queries, clicks to the app and pricing visits. Next come the static-site hub, GitHub Pages, Hugo and Jekyll. Use real configurations from the community where we can link them.
 
 ## AI and agents
 

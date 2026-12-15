@@ -2,14 +2,15 @@
 import RepositoryIcon from '../assets/repository.svg?raw';
 import { hugeicon } from '../lib/hugeicons.js';
 const Star = hugeicon('star');
+import CodePreview from './CodePreview.astro';
 import EditorToolbarPreview from './EditorToolbarPreview.astro';
 import LogoPreview from './LogoPreview.astro';
 import PreviewIcon from './PreviewIcon.astro';
 import PreviewCheckbox from './PreviewCheckbox.astro';
 interface Activity { message: string; meta: string; removed: string[]; added: string[] }
-interface Props { kind: string; embedded?: boolean; large?: boolean; postsOnly?: boolean; role?: string; activity?: Activity }
+interface Props { kind: string; repo?: string; config?: string; embedded?: boolean; large?: boolean; postsOnly?: boolean; role?: string; activity?: Activity }
 const {
-  kind, embedded = false, large = false, postsOnly = false, role = 'Content editor',
+  kind, repo = 'astro-blog', config, embedded = false, large = false, postsOnly = false, role = 'Content editor',
   activity = { message: 'Update welcome.md', meta: 'a3f81d2 · content/posts/welcome.md', removed: ['title: Hello, world'], added: ['title: A fresh start', 'description: Good things start here.'] },
 } = Astro.props;
 // Static excerpts of app components; sample data and portraits only.
@@ -31,7 +32,7 @@ const gallery = [['studio.jpg','94 KB'],['coast.jpg','70 KB'],['interior.jpg','1
       <div class="space-y-2"><div class="flex min-h-6 items-center justify-between gap-2"><span class="font-medium">Body</span><div class="inline-flex h-8 items-center rounded-lg bg-muted p-[3px] text-muted-foreground"><span class="inline-flex h-full items-center rounded-md border border-transparent bg-background px-2 font-medium text-foreground shadow-sm dark:border-input dark:bg-input/30">Editor</span><span class="px-2 font-medium">Source</span></div></div>
       <div class="relative min-h-32 rounded-md border border-input bg-transparent px-3 pb-2 pt-12 text-sm leading-[1.75] shadow-xs dark:bg-input/30 [&_p+p]:mt-[1.25em] [&_strong]:font-semibold"><EditorToolbarPreview /><p>Good things start with <strong class="bg-blue-500/20">a simple idea.</strong></p><p>Make room for what comes next, and <span class="font-medium underline decoration-foreground/30">share your story.</span></p><p>Our first stories take you inside the places where we work and introduce the people who make them feel like home.</p><p>We’ll share field notes, interviews, and ideas you can try yourself. Check back next week for a look at our new studio.</p></div></div>
     </div>}
-    {kind === 'repositories' && <ul class="w-[400px] max-w-full rounded-md border px-3">{[['astro-blog','just now'],['docs','3 days ago'],['website','last week']].map(([repo,time]) => <li class="flex items-center gap-2 border-b py-2 text-sm last:border-b-0"><img src="/demo/acme/logo.svg" alt="" width="20" height="20" class="size-5 shrink-0 rounded" /><span class="truncate font-medium">{repo}</span><span class="truncate text-muted-foreground">{time}</span><span class="btn ml-auto h-6 px-2 text-xs" data-variant="outline" data-size="sm">Open</span></li>)}</ul>}
+    {kind === 'repositories' && <ul class="w-[400px] max-w-full rounded-md border px-3">{[[repo,'just now'],['docs','3 days ago'],['website','last week']].map(([repo,time]) => <li class="flex items-center gap-2 border-b py-2 text-sm last:border-b-0"><img src="/demo/acme/logo.svg" alt="" width="20" height="20" class="size-5 shrink-0 rounded" /><span class="truncate font-medium">{repo}</span><span class="truncate text-muted-foreground">{time}</span><span class="btn ml-auto h-6 px-2 text-xs" data-variant="outline" data-size="sm">Open</span></li>)}</ul>}
     {kind === 'invite' && <div class="w-[400px] max-w-full"><span class={label}>Email addresses</span><div class="flex min-h-8 flex-wrap items-center gap-1 rounded-lg border border-input bg-transparent px-1 py-1 text-sm dark:bg-input/30">{['nadia@acme.com','elliot@acme.com'].map(email => <span class="flex h-[21px] w-fit items-center gap-1 rounded-sm bg-muted px-1.5 text-xs font-medium whitespace-nowrap text-foreground dark:bg-foreground/10">{email}<PreviewIcon name="Cancel01Icon" class="size-3 text-muted-foreground" /></span>)}</div><p class="mt-2 text-sm text-muted-foreground">Invitations expire after 24 hours.</p><span class="btn mt-4" data-size="sm">Send invitations</span></div>}
     {kind === 'form' && <div class="grid w-full max-w-[420px] grid-cols-[minmax(0,1fr)_auto] gap-x-6 gap-y-4">
       <div class="col-span-2"><span class={label}>Title</span><input class="input" value="Notes from the coast" readonly tabindex="-1" /></div>
@@ -55,7 +56,12 @@ const gallery = [['studio.jpg','94 KB'],['coast.jpg','70 KB'],['interior.jpg','1
         <p class="text-balance text-xl font-medium">ChatGPT is requesting access to your Pages CMS account</p>
       </div>
     </div>}
-    {kind === 'assistant' && <div class="w-full max-w-[390px] rounded-lg border bg-background p-4"><p class="font-medium">Configure your project</p><p class="mt-2 text-sm leading-relaxed text-muted-foreground">Write it yourself or let the AI assistant draft one for you.</p><div class="mt-3"><button class="btn" data-size="sm" disabled tabindex="-1"><PreviewIcon name="LoaderIcon" class="size-4" />Generating configuration...</button></div></div>}
+    {kind === 'assistant' && <div class="w-full max-w-[390px] overflow-hidden rounded-lg border bg-background">
+      <div class="border-b bg-muted/40 px-4 py-2 font-mono text-xs">.pages.yml</div>
+      <div class="p-4">
+        <CodePreview lang="yaml" class="whitespace-pre-wrap [overflow-wrap:anywhere]" code={config ?? 'content:\n  - name: posts\n    type: collection\n    path: content/posts\n    fields:\n      - { name: title, type: string }\n      - { name: body, type: rich-text }'} />
+      </div>
+    </div>}
     {kind === 'opensource' && <div class="w-full min-w-0">
       <p class="flex items-center gap-2 text-base font-medium [&_svg]:size-4 [&_svg]:shrink-0 [&_svg]:fill-current"><Fragment set:html={RepositoryIcon} /><a href="https://github.com/hunvreus/pagescms" class="text-ring hover:underline">hunvreus/pagescms</a></p>
       <p class="mt-2 overflow-hidden whitespace-nowrap text-base leading-relaxed text-foreground [mask-image:linear-gradient(to_right,black_80%,transparent)]" title="The simplest CMS you’ll ever need. Manage content and media right in your GitHub repository.">The simplest CMS you'll ever need. Manage content and media right in your GitHub repository.</p>

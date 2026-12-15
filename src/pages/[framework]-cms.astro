@@ -1,0 +1,16 @@
+---
+import FrameworkPage from '../components/FrameworkPage.astro';
+import FrameworkStarter from '../components/FrameworkStarter.astro';
+import { frameworks } from '../content/frameworks';
+import { starter, type Blog } from '../lib/blog-starter';
+
+export function getStaticPaths() {
+  return Object.keys(frameworks).map(framework => ({ params: { framework } }));
+}
+const id = Astro.params.framework as Blog;
+const framework = frameworks[id];
+const data = starter(id);
+---
+<FrameworkPage {framework} config={data.config}>
+  <FrameworkStarter {data} {id} name={framework.name} intro={framework.starter} />
+</FrameworkPage>

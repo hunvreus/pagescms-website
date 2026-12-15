@@ -17,8 +17,8 @@
   "testimonialsTitle": "Un petit CMS très apprécié.",
   "testimonialsIntro": "Plus de 4 000 étoiles sur GitHub, et les témoignages continuent d’arriver.",
   "originalPost": "Lire la publication originale de {name}",
-  "copyPrompt": "Copier la consigne de configuration",
-  "copied": "Consigne de configuration copiée",
+  "copyPrompt": "Copier le prompt IA",
+  "copied": "Prompt copié. Ouvrez votre dépôt dans Codex ou Claude Code et collez le prompt dans le chat.",
   "prompt": "Lis https://pagescms.org/docs/reference.md. Examine ensuite ce dépôt, repère les contenus et les médias, puis crée à la racine un fichier .pages.yml pour que l’équipe puisse les gérer dans Pages CMS. Utilise uniquement les champs et options documentés et laisse les fichiers existants à leur emplacement. Une fois terminé, invite-moi à vérifier .pages.yml, à créer un commit, puis à ouvrir une entrée existante dans Pages CMS pour vérifier la configuration.",
   "features": {
     "gallery": {
@@ -138,5 +138,5 @@
   "languageSuggestion": "Cette page est aussi disponible en français.",
   "languageSuggestionDismiss": "Ignorer",
   "languageSuggestionLink": "Voir en français",
-  "copyManually": "Sélectionnez et copiez la consigne de configuration."
+  "copyManually": "Copiez le prompt et collez-le dans Codex ou Claude Code après avoir ouvert votre dépôt."
 }

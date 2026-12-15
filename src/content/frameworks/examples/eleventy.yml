@@ -1,0 +1,16 @@
+media:
+  input: src/images
+  output: /images
+content:
+  - name: posts
+    label: Posts
+    type: collection
+    path: src/posts
+    filename: '{primary}.md'
+    fields:
+      - { name: title, type: string, required: true }
+      - { name: description, type: text }
+      - { name: author, type: string }
+      - { name: cover, type: image }
+      - { name: date, type: date, required: true }
+      - { name: body, type: rich-text }

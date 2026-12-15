@@ -1,0 +1,36 @@
+---
+import BlockAction from './BlockAction.astro';
+import { templateUrl } from '../lib/app-url.js';
+import CodePreview from './CodePreview.astro';
+import type { starter, Blog } from '../lib/blog-starter';
+
+interface Props { data: ReturnType<typeof starter>; id: Blog; name: string; intro: string }
+const { id, name, intro, data } = Astro.props;
+const { config, posts, example } = data;
+const source = 'https://github.com/pagescms/' + id + '-blog-template';
+const examples = [
+  { path: '.pages.yml', lang: 'yaml', code: config },
+  id === 'astro'
+    ? { path: 'src/content.config.ts', lang: 'ts', code: example }
+    : { path: posts[0].name, lang: 'yaml', code: example },
+] as const;
+---
+<section class="pb-20 sm:pb-32" aria-labelledby="starter-title">
+  <h2 id="starter-title" class="mx-auto max-w-3xl text-center text-3xl font-medium leading-tight tracking-tight sm:text-4xl">Try the {name} blog starter.</h2>
+  <p class="mx-auto mt-5 max-w-xl text-center text-base leading-relaxed text-muted-foreground">{intro}</p>
+  <div class="mt-10 flex flex-wrap justify-center gap-2 max-sm:[&>.btn]:w-56">
+    <BlockAction large primary href={templateUrl(`${id}-blog`)}>Create {name} site</BlockAction>
+    <BlockAction large href={`/docs/integrations/${id}/`}>Read the {name} guide</BlockAction>
+  </div>
+  <p class="mt-4 text-center text-sm text-muted-foreground">Reviewed December 2026 · <a class="inline-flex min-h-10 items-center underline underline-offset-4 hover:text-foreground" href={source}>View source on GitHub</a></p>
+  <div class="mt-12 grid min-w-0 overflow-hidden rounded-xl border sm:mt-16 md:grid-cols-2">
+    {examples.map(({path, lang, code}) => (
+      <figure class="min-w-0 border-b last:border-0 md:border-b-0 md:border-r">
+        <figcaption class="[overflow-wrap:anywhere] border-b bg-muted/40 px-5 py-3 font-mono text-sm">{path}</figcaption>
+        <div tabindex="0" role="region" aria-label={path} class="overflow-x-auto p-5 sm:p-6">
+          <CodePreview {code} {lang} class="whitespace-pre-wrap [overflow-wrap:anywhere]" />
+        </div>
+      </figure>
+    ))}
+  </div>
+</section>
