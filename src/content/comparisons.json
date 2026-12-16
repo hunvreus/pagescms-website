@@ -76,7 +76,7 @@
       },
       {
         "title": "Convert",
-        "text": "In Configuration, choose Import… to convert supported config.yml settings. Review the draft before saving."
+        "text": "In Configuration, choose Import to convert supported config.yml settings. Review the draft before saving."
       },
       {
         "title": "Review",
@@ -271,7 +271,7 @@
       },
       {
         "title": "Convert",
-        "text": "In Configuration, choose Import… to convert supported Sveltia settings to .pages.yml. If conversion fails, the editor keeps your draft."
+        "text": "In Configuration, choose Import to convert supported Sveltia settings to .pages.yml. If conversion fails, the editor keeps your draft."
       },
       {
         "title": "Review",
