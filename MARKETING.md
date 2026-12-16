@@ -38,7 +38,7 @@ What the evidence supports, as of November 2026:
 1. **AI search runs on regular search.** Google's [guide for generative AI features](https://developers.google.com/search/docs/fundamentals/ai-optimization-guide) (May 2026) says AI Overviews and AI Mode use the same ranking and retrieval systems as Search. It says llms.txt, content chunking, AI-specific rewriting and special schema are not needed. ChatGPT search leans on Bing's index. Crawlable, indexed, fast pages come first.
 2. **One page per question we want to answer.** Recommendation prompts ("best CMS for Astro") are answered from pages about exactly that. A homepage that mentions Astro once doesn't win them.
 3. **Extractable and verifiable.** Lead each section with a self-contained answer that still makes sense when quoted. Use tables for differences, concrete facts (formats, prices, limits) and a "when to pick something else" section. AI answers favour pages that compare honestly over pages that promote.
-4. **Fresh.** Every comparison and framework page shows a reviewed date (`reviewed` in `comparisons.json`) and is checked each quarter.
+4. **Fresh.** Check comparison and landing pages each quarter. Show the review date only on comparison pages.
 5. **Off-site signals matter as much as our pages.** Third-party pages (Reddit, roundups, directories, reviews) supply a large share of AI citations. Models recommend what the internet already recommends.
 6. **llms.txt is cheap and unproven.** Google ignores it, and crawler logs show few requests. We keep it because coding agents and assistants read it when pointed at it, which is how the setup prompt uses it. We don't expect ranking gains from it.
 
@@ -66,7 +66,6 @@ The slugs match the queries. Each page uses one template:
 4. Framework specifics, such as frontmatter, images, i18n and deploy.
 5. Show how the same posts look in GitHub and Pages CMS. Keep competitor comparisons on the Compare pages.
 6. FAQ, visible on the page and mirrored in JSON-LD.
-7. A reviewed date.
 
 | URL | Target queries |
 | --- | --- |

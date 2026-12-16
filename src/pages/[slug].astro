@@ -49,10 +49,10 @@ const h2 = 'mx-auto max-w-3xl text-center text-3xl font-medium leading-tight tra
         <CodePreview code={code} lang="yaml" class="whitespace-pre-wrap p-5 [overflow-wrap:anywhere] sm:p-6" />
       </figure>)}
     </div>
-    <div class="mt-8 flex flex-wrap justify-center gap-2">
+    <div class="mt-8 flex flex-wrap justify-center gap-2 max-sm:[&>.btn]:w-72">
       {page.links.map(([label, href]) => <BlockAction href={href} large>{label}</BlockAction>)}
+      <BlockAction large href={'https://github.com/pagescms/' + page.example + '-blog-template'}>View source on GitHub</BlockAction>
     </div>
-    <p class="mt-4 text-center text-sm text-muted-foreground">Reviewed December 2026 · <a class="inline-flex min-h-10 items-center underline underline-offset-4 hover:text-foreground" href={'https://github.com/pagescms/' + page.example + '-blog-template'}>View the {framework.name} example on GitHub</a></p>
   </section>
   <section class="mx-auto max-w-3xl" aria-labelledby="common-questions">
     <h2 id="common-questions" class:list={[h2, 'mb-10']}>Common questions.</h2>

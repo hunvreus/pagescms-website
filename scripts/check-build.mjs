@@ -200,6 +200,14 @@ for (const [slug, platform] of hosting) {
 }
 const frameworkIds = ['astro', 'hugo', 'jekyll', 'eleventy', 'nextjs'];
 const landingPaths = frameworkIds.map(id => `/${id}-cms/`);
+function checkExampleLink(doc, markdown, slug) {
+  assert.doesNotMatch(doc.querySelector('main').textContent, /Reviewed /, slug);
+  assert.doesNotMatch(markdown, /Reviewed /, slug);
+  const link = doc.querySelector('main a.btn[data-variant="outline"][href^="https://github.com/pagescms/"][href$="-blog-template"]');
+  assert.ok(link, slug);
+  assert.ok(markdown.includes(link.href), slug);
+  checkLinkIcon(link);
+}
 for (const slug of useCases) {
   assert.ok(paths.has('/' + slug + '/'), slug);
   const doc = new JSDOM(readFileSync('dist/' + slug + '/index.html', 'utf8')).window.document;
@@ -214,6 +222,7 @@ for (const slug of useCases) {
     [...doc.querySelectorAll('.accordion details')].map(item =>
       ['summary', 'p'].map(selector => item.querySelector(selector).textContent.trim())));
   const exported = readFileSync('dist/' + slug + '.md', 'utf8');
+  checkExampleLink(doc, exported, slug);
   assert.ok(exported.includes(doc.querySelector('h1').textContent));
   assert.ok(directory.includes('](https://pagescms.org/' + slug + '.md)'), slug);
 }
@@ -240,6 +249,7 @@ compareCards.forEach((card, index) => {
   const comparison = new JSDOM(readFileSync('dist' + path + 'index.html', 'utf8')).window.document;
   assert.equal(comparison.querySelector('main header').firstElementChild.tagName, 'H1');
   assert.equal(comparison.querySelector('h1').textContent, name);
+  assert.ok(comparison.querySelector('main time[datetime]')?.parentElement.textContent.includes('Reviewed '), path);
   const table = comparison.querySelector('main table');
   const columns = [...table.querySelectorAll('th[scope="col"]')].map(cell => cell.textContent.trim());
   assert.deepEqual(columns, ['Feature', ...name.split(' vs ')]);
@@ -326,7 +336,7 @@ for (const slug of [...frameworkIds.map(id => id + '-cms'), 'agencies']) {
   assert.equal(guide.querySelectorAll('h1').length, 1);
   checkBlockActions(guide, slug === 'agencies' ? 5 : 0);
   const ctas = guide.querySelectorAll('main [aria-labelledby="starter-title"] a.btn, main [aria-labelledby="agency-pricing"] a.btn');
-  assert.equal(ctas.length, 2);
+  assert.equal(ctas.length, slug === 'agencies' ? 2 : 3);
   assert.ok(ctas[0].matches('[data-size="lg"]:not([data-variant])'));
   assert.ok(ctas[1].matches('[data-size="lg"][data-variant="outline"]'));
   ctas.forEach(checkLinkIcon);
@@ -391,7 +401,8 @@ for (const slug of [...frameworkIds.map(id => id + '-cms'), 'agencies']) {
     create.searchParams.set('template', root);
     assert.equal(ctas[0].getAttribute('href'), create.href);
     assert.ok(exported.includes(create.href));
-    assert.ok(guide.querySelector(`a[href="https://github.com/pagescms/${root}-template"]`));
+    checkExampleLink(guide, exported, slug);
+    assert.equal(ctas[2].href, `https://github.com/pagescms/${root}-template`);
     assert.ok(!guide.querySelector('main a[download]'));
     assert.ok(!exported.includes('/' + root + '.zip'));
     assert.ok(guide.querySelector(`a[href="/docs/integrations/${id}/"]`));
