@@ -1,7 +1,7 @@
 ### Migration checklist
 
 1. **Keep** your existing content files, repository history, and site build. Resolve any open Decap drafts or pull requests before switching.
-2. **Convert** supported settings from `config.yml` to `.pages.yml` with [hosted Auto-configure](/docs/guides/auto-configure/). Review custom widgets, localization, and external media. If you self-host, use the [configuration reference](/docs/configuration/).
+2. **Convert** supported settings from `config.yml` to `.pages.yml` with [Import without AI](/docs/guides/import/) during hosted setup. Review custom widgets, localization, and external media. If you self-host, use the [configuration reference](/docs/configuration/).
 3. **Verify** an edit on a test branch. Check the saved diff for filenames, frontmatter, rich text, and media paths, then build the site. Once your team has verified the editing flow, retire the old admin route and any authentication setup it no longer needs.
 
 ### What we tested

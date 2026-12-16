@@ -23,8 +23,8 @@
         "url": "/docs/configuration/"
       },
       {
-        "label": "Pages CMS auto-configure",
-        "url": "/docs/guides/auto-configure/"
+        "label": "Import without AI",
+        "url": "/docs/guides/import/"
       },
       {
         "label": "Pages CMS features and plans",
@@ -76,7 +76,7 @@
       },
       {
         "title": "Convert",
-        "text": "Use the hosted assistant to convert supported config.yml settings. Unsupported configurations can fall back to an AI-generated draft rather than a partial conversion. Review the result before saving."
+        "text": "During hosted setup, choose Import without AI to convert supported config.yml settings. Review the draft before saving."
       },
       {
         "title": "Review",
@@ -97,7 +97,7 @@
       },
       {
         "question": "What if my configuration cannot be converted?",
-        "answer": "The assistant does not apply a partial conversion. It can fall back to an AI-generated draft based on repository files, with notes about unsupported settings. Review custom widgets, localized configuration, and external media integrations manually before saving."
+        "answer": "Import without AI stops and leaves the draft unchanged. Map custom widgets, localization and external media manually. The separate Auto-generate action can send file samples to AI."
       },
       {
         "question": "Can I keep Decap’s editorial workflow?",
@@ -213,8 +213,8 @@
         "url": "/docs/configuration/"
       },
       {
-        "label": "Pages CMS auto-configure",
-        "url": "/docs/guides/auto-configure/"
+        "label": "Import without AI",
+        "url": "/docs/guides/import/"
       },
       {
         "label": "Pages CMS features and plans",
@@ -271,7 +271,7 @@
       },
       {
         "title": "Convert",
-        "text": "Hosted Auto-configure converts supported Sveltia settings to .pages.yml. Supported imports do not consume AI credits. If the settings cannot be converted safely, the assistant can generate an AI draft."
+        "text": "During hosted setup, choose Import without AI to convert supported Sveltia settings to .pages.yml. If conversion fails, the editor keeps your draft."
       },
       {
         "title": "Review",
@@ -296,7 +296,7 @@
       },
       {
         "question": "What if my configuration cannot be converted?",
-        "answer": "The assistant does not apply a partial conversion. It can fall back to an AI-generated draft based on repository files, with notes about unsupported settings. Review custom widgets, localized configuration, and external media integrations manually before saving."
+        "answer": "Import without AI stops and leaves the draft unchanged. Map custom widgets, localization and external media manually. The separate Auto-generate action can send file samples to AI."
       },
       {
         "question": "Will localized content still work?",
