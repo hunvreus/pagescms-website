@@ -189,12 +189,17 @@ const footerLinks = id => [...footerGroups.querySelectorAll(`nav[aria-labelledby
 assert.deepEqual(footerLinks('product'), [
   '/#repository-heading', '/pricing/', '/docs/quick-start/', '/docs/self-hosting/', '/docs/api/', '/docs/mcp/', process.env.PUBLIC_APP_URL || 'https://app.pagescms.org',
 ]);
-assert.deepEqual(footerLinks('use-cases'), [
-  '/static-site-cms/', '/git-based-cms/', '/github-pages-cms/', '/vercel-cms/', '/agencies/',
-]);
+const hosting = [
+  ['github-pages-cms', 'GitHub Pages'], ['vercel-cms', 'Vercel'],
+  ['netlify-cms', 'Netlify'], ['cloudflare-pages-cms', 'Cloudflare Pages'],
+];
+const useCases = ['static-site-cms', 'git-based-cms', ...hosting.map(([slug]) => slug)];
+assert.deepEqual(footerLinks('use-cases'), [...useCases.map(slug => '/' + slug + '/'), '/agencies/']);
+for (const [slug, platform] of hosting) {
+  assert.equal(footerGroups.querySelector(`a[href="/${slug}/"]`).textContent.trim(), 'CMS for ' + platform);
+}
 const frameworkIds = ['astro', 'hugo', 'jekyll', 'eleventy', 'nextjs'];
 const landingPaths = frameworkIds.map(id => `/${id}-cms/`);
-const useCases = ['vercel-cms', 'github-pages-cms', 'static-site-cms', 'git-based-cms'];
 for (const slug of useCases) {
   assert.ok(paths.has('/' + slug + '/'), slug);
   const doc = new JSDOM(readFileSync('dist/' + slug + '/index.html', 'utf8')).window.document;

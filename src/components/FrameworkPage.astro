@@ -36,6 +36,13 @@ export interface Framework {
 }
 interface Props { id: Blog; framework: Framework; config: string }
 const { id, framework: f, config } = Astro.props;
+const hosting = {
+  nextjs: { href: '/vercel-cms/', label: 'Preview changes on Vercel' },
+  jekyll: { href: '/github-pages-cms/', label: 'Publish on GitHub Pages' },
+  eleventy: { href: '/netlify-cms/', label: 'Preview changes on Netlify' },
+  hugo: { href: '/cloudflare-pages-cms/', label: 'Publish on Cloudflare Pages' },
+  astro: null,
+}[id];
 const h2 = 'mx-auto max-w-3xl text-center text-3xl font-medium leading-tight tracking-tight sm:text-4xl';
 ---
 <MarketingPage title={f.title} fullTitle description={f.description} fullWidth bottomPadding={false}
@@ -49,8 +56,8 @@ const h2 = 'mx-auto max-w-3xl text-center text-3xl font-medium leading-tight tra
   <SetupSteps id="setup-heading" heading={f.setup.heading} intro={f.setup.intro} steps={f.setup.steps} repo={f.files.repo} config={config.slice(config.indexOf('content:'))} />
   <RepositoryFiles data={f.files} />
   <slot />
-  {(id === 'nextjs' || id === 'jekyll') && <div class="-mt-10 flex justify-center pb-20 sm:-mt-20 sm:pb-32">
-    {id === 'nextjs' ? <BlockAction href="/vercel-cms/">Preview changes on Vercel</BlockAction> : <BlockAction href="/github-pages-cms/">Publish on GitHub Pages</BlockAction>}
+  {hosting && <div class="-mt-10 flex justify-center pb-20 sm:-mt-20 sm:pb-32">
+    <BlockAction href={hosting.href}>{hosting.label}</BlockAction>
   </div>}
 
   <FeatureGrid id="framework-benefits" heading={`Why Pages CMS for ${f.name}?`} small={[

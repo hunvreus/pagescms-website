@@ -32,8 +32,10 @@ const groups = [
     links: [
       [shared.staticSiteCms, '/static-site-cms/'],
       [shared.gitBasedCms, '/git-based-cms/'],
-      ['GitHub Pages', '/github-pages-cms/'],
-      ['Vercel', '/vercel-cms/'],
+      [shared.cmsFor.replace('{platform}', 'GitHub Pages'), '/github-pages-cms/'],
+      [shared.cmsFor.replace('{platform}', 'Vercel'), '/vercel-cms/'],
+      [shared.cmsFor.replace('{platform}', 'Netlify'), '/netlify-cms/'],
+      [shared.cmsFor.replace('{platform}', 'Cloudflare Pages'), '/cloudflare-pages-cms/'],
       [shared.agencies, '/agencies/'],
     ],
   },
@@ -69,7 +71,7 @@ const groups = [
 ];
 ---
 <footer lang={locale} data-site-nav class="mx-auto w-[calc(100%-2.5rem)] max-w-6xl border-t pb-8 pt-12 md:w-[calc(100%-6rem)]">
-  <div class="grid grid-cols-2 gap-x-6 gap-y-8 sm:grid-cols-3 md:grid-cols-5 md:gap-x-4 lg:gap-x-6 xl:grid-cols-[1.6fr_repeat(5,minmax(0,1fr))]">
+  <div class="grid grid-cols-2 gap-x-6 gap-y-8 sm:grid-cols-3 md:grid-cols-[0.85fr_1.15fr_repeat(3,minmax(0,1fr))] md:gap-x-4 lg:gap-x-6 xl:grid-cols-[1.6fr_0.85fr_1.15fr_repeat(3,minmax(0,1fr))]">
     <div class="min-w-0 md:col-span-full xl:col-span-1">
       <a href={localize("/")} class="inline-flex items-center gap-2 text-sm font-semibold max-lg:min-h-10" aria-label={shared.home}>
         <img src="/assets/favicon.svg" alt="" width="20" height="20" class="size-5" />
@@ -83,7 +85,7 @@ const groups = [
         <ul class="mt-2 text-sm text-muted-foreground md:text-[13px] lg:mt-3">
           {links.map(([label, href]) => (
             <li>
-              <a href={localize(href)} class="flex min-h-10 items-center py-1 transition-colors hover:text-foreground lg:min-h-8">{label}</a>
+              <a href={localize(href)} class="flex min-h-10 items-center py-1 text-balance transition-colors hover:text-foreground lg:min-h-8">{label}</a>
             </li>
           ))}
         </ul>

@@ -14,6 +14,7 @@
   "useCases": "Use cases",
   "staticSiteCms": "Static site CMS",
   "gitBasedCms": "Git-based CMS",
+  "cmsFor": "CMS for {platform}",
   "agencies": "For agencies",
   "quick": "Quick start",
   "selfHost": "Self-host",

@@ -14,6 +14,7 @@
   "useCases": "使用场景",
   "staticSiteCms": "静态网站 CMS",
   "gitBasedCms": "基于 Git 的 CMS",
+  "cmsFor": "适用于 {platform} 的 CMS",
   "agencies": "面向代理商",
   "quick": "快速入门",
   "selfHost": "自行部署",

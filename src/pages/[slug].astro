@@ -30,6 +30,11 @@ const h2 = 'mx-auto max-w-3xl text-center text-3xl font-medium leading-tight tra
     <Fragment slot="logo">
       {slug === 'github-pages-cms' && <img src="/logos/svgl/github.svg" alt="" class="mx-auto mb-5 size-10 dark:invert sm:mb-6 sm:size-12" />}
       {slug === 'vercel-cms' && <svg aria-hidden="true" viewBox="0 0 32 32" class="mx-auto mb-5 size-10 fill-current sm:mb-6 sm:size-12"><path d="M16 2 32 30H0Z" /></svg>}
+      {slug === 'netlify-cms' && <>
+        <img src="/logos/svgl/netlify_light.svg" alt="" class="mx-auto mb-5 size-10 dark:hidden sm:mb-6 sm:size-12" />
+        <img src="/logos/svgl/netlify_dark.svg" alt="" class="mx-auto mb-5 hidden size-10 dark:block sm:mb-6 sm:size-12" />
+      </>}
+      {slug === 'cloudflare-pages-cms' && <img src="/logos/svgl/cloudflare.svg" alt="" class="mx-auto mb-5 h-10 w-16 object-contain sm:mb-6 sm:h-12 sm:w-20" />}
     </Fragment>
     <AcmeAppDemo demo={framework.demo} />
   </Hero>
