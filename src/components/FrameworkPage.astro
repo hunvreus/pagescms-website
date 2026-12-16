@@ -2,6 +2,8 @@
 // Shared layout for /<framework>-cms/ pages, modelled on what Git-based CMS framework pages cover:
 // product demo, setup steps, the files the framework builds from, starter, benefits and FAQ.
 import MarketingPage from '../layouts/MarketingPage.astro';
+import FrameworkLogo from './FrameworkLogo.astro';
+import type { Blog } from '../lib/blog-starter';
 import Hero from './Hero.astro';
 import CommunityLogos from './CommunityLogos.astro';
 import AcmeAppDemo from './AcmeAppDemo.astro';
@@ -32,13 +34,16 @@ export interface Framework {
   starter: string;
   closing: string;
 }
-interface Props { framework: Framework; config: string }
-const { framework: f, config } = Astro.props;
+interface Props { id: Blog; framework: Framework; config: string }
+const { id, framework: f, config } = Astro.props;
 const h2 = 'mx-auto max-w-3xl text-center text-3xl font-medium leading-tight tracking-tight sm:text-4xl';
 ---
 <MarketingPage title={f.title} fullTitle description={f.description} fullWidth bottomPadding={false}
   structuredData={[breadcrumbs([['Home', '/'], ['Frameworks', '/frameworks/'], [`CMS for ${f.name}`, `/${f.slug}/`]]), faqPage(f.faqs)]}>
-  <Hero heading={f.heading} intro={f.intro}><AcmeAppDemo demo={f.demo} /></Hero>
+  <Hero heading={f.heading} intro={f.intro}>
+    <FrameworkLogo slot="logo" {id} hero />
+    <AcmeAppDemo demo={f.demo} />
+  </Hero>
   <CommunityLogos />
 
   <SetupSteps id="setup-heading" heading={f.setup.heading} intro={f.setup.intro} steps={f.setup.steps} repo={f.files.repo} config={config.slice(config.indexOf('content:'))} />

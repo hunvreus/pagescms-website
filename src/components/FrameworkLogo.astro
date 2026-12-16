@@ -1,0 +1,20 @@
+---
+import starters from '../content/frameworks/starters.json';
+
+interface Props { id: keyof typeof starters; hero?: boolean }
+const { id, hero = false } = Astro.props;
+const { logo } = starters[id];
+// Match the apparent size of narrow and square marks without changing their proportions.
+const size: Record<string, string> = {
+  jekyll: 'size-6', hugo: 'size-6', nuxt: 'size-6', vuepress: 'size-6', vitepress: 'size-6',
+};
+const mark = hero ? 'size-10 sm:size-12' : size[id] ?? 'size-5';
+---
+<span class:list={['grid shrink-0 place-items-center', hero ? 'mb-5 sm:mb-6' : 'size-6']}>
+  <img src={'/logos/' + logo} alt="" class:list={['object-contain', mark, {
+    'dark:hidden': id === 'astro',
+    'dark:invert': id === 'nextjs' || id === 'eleventy',
+    'dark:brightness-150': id === 'gatsby',
+  }]} />
+  {id === 'astro' && <img src="/logos/svgl/astro-icon-dark.svg" alt="" class:list={['hidden object-contain dark:block', mark]} />}
+</span>

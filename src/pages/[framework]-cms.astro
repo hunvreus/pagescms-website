@@ -11,6 +11,6 @@ const id = Astro.params.framework as Blog;
 const framework = frameworks[id];
 const data = starter(id);
 ---
-<FrameworkPage {framework} config={data.config}>
+<FrameworkPage {id} {framework} config={data.config}>
   <FrameworkStarter {data} {id} name={framework.name} intro={framework.starter} />
 </FrameworkPage>

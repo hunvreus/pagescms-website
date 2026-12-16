@@ -321,6 +321,11 @@ for (const slug of [...frameworkIds.map(id => id + '-cms'), 'agencies']) {
   }
   if (slug !== 'agencies') {
     const id = slug.slice(0, -4);
+    const logos = guide.querySelector('main h1').previousElementSibling.querySelectorAll('img');
+    const expectedLogos = ['/logos/' + starters[id].logo];
+    if (id === 'astro') expectedLogos.push('/logos/svgl/astro-icon-dark.svg');
+    assert.deepEqual([...logos].map(img => img.getAttribute('src')), expectedLogos, slug);
+    for (const logo of logos) assert.equal(logo.getAttribute('alt'), '', slug);
     const root = id + '-blog';
     const readExample = file => readFileSync('src/content/frameworks/examples/' + file, 'utf8');
     const config = readExample(id + '.yml');
