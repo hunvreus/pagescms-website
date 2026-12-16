@@ -202,13 +202,13 @@
           "slug": "guides/collaborators"
         },
         {
+          "slug": "guides/import"
+        },
+        {
           "slug": "guides/publishing"
         },
         {
           "slug": "guides/auto-configure"
-        },
-        {
-          "slug": "guides/import"
         },
         {
           "slug": "guides/roles"

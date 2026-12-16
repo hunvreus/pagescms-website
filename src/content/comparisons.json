@@ -23,7 +23,7 @@
         "url": "/docs/configuration/"
       },
       {
-        "label": "Import without AI",
+        "label": "Import configuration",
         "url": "/docs/guides/import/"
       },
       {
@@ -76,7 +76,7 @@
       },
       {
         "title": "Convert",
-        "text": "During hosted setup, choose Import without AI to convert supported config.yml settings. Review the draft before saving."
+        "text": "In Configuration, choose Import… to convert supported config.yml settings. Review the draft before saving."
       },
       {
         "title": "Review",
@@ -97,7 +97,7 @@
       },
       {
         "question": "What if my configuration cannot be converted?",
-        "answer": "Import without AI stops and leaves the draft unchanged. Map custom widgets, localization and external media manually. The separate Auto-generate action can send file samples to AI."
+        "answer": "Import stops and leaves the draft unchanged. Map custom widgets, localization and external media manually. The separate hosted Auto-generate action can send file samples to AI."
       },
       {
         "question": "Can I keep Decap’s editorial workflow?",
@@ -213,7 +213,7 @@
         "url": "/docs/configuration/"
       },
       {
-        "label": "Import without AI",
+        "label": "Import configuration",
         "url": "/docs/guides/import/"
       },
       {
@@ -271,7 +271,7 @@
       },
       {
         "title": "Convert",
-        "text": "During hosted setup, choose Import without AI to convert supported Sveltia settings to .pages.yml. If conversion fails, the editor keeps your draft."
+        "text": "In Configuration, choose Import… to convert supported Sveltia settings to .pages.yml. If conversion fails, the editor keeps your draft."
       },
       {
         "title": "Review",
@@ -296,7 +296,7 @@
       },
       {
         "question": "What if my configuration cannot be converted?",
-        "answer": "Import without AI stops and leaves the draft unchanged. Map custom widgets, localization and external media manually. The separate Auto-generate action can send file samples to AI."
+        "answer": "Import stops and leaves the draft unchanged. Map custom widgets, localization and external media manually. The separate hosted Auto-generate action can send file samples to AI."
       },
       {
         "question": "Will localized content still work?",
