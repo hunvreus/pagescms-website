@@ -143,46 +143,6 @@
     },
     {
       "type": "group",
-      "id": "integrations",
-      "label": "Framework guides",
-      "items": [
-        {
-          "slug": "integrations/astro"
-        },
-        {
-          "slug": "integrations/hugo"
-        },
-        {
-          "slug": "integrations/jekyll"
-        },
-        {
-          "slug": "integrations/eleventy"
-        },
-        {
-          "slug": "integrations/nextjs"
-        },
-        {
-          "slug": "integrations/nuxt"
-        },
-        {
-          "slug": "integrations/sveltekit"
-        },
-        {
-          "slug": "integrations/docusaurus"
-        },
-        {
-          "slug": "integrations/vitepress"
-        },
-        {
-          "slug": "integrations/vuepress"
-        },
-        {
-          "slug": "integrations/gatsby"
-        }
-      ]
-    },
-    {
-      "type": "group",
       "id": "guides",
       "label": "Guides",
       "items": [
@@ -200,6 +160,90 @@
         },
         {
           "slug": "guides/collaborators"
+        },
+        {
+          "type": "submenu",
+          "id": "integrations",
+          "label": "Frameworks",
+          "items": [
+            {
+              "slug": "integrations/astro"
+            },
+            {
+              "slug": "integrations/hugo"
+            },
+            {
+              "slug": "integrations/jekyll"
+            },
+            {
+              "slug": "integrations/eleventy"
+            },
+            {
+              "slug": "integrations/nextjs"
+            },
+            {
+              "slug": "integrations/nuxt"
+            },
+            {
+              "slug": "integrations/sveltekit"
+            },
+            {
+              "slug": "integrations/docusaurus"
+            },
+            {
+              "slug": "integrations/vitepress"
+            },
+            {
+              "slug": "integrations/vuepress"
+            },
+            {
+              "slug": "integrations/gatsby"
+            }
+          ]
+        },
+        {
+          "type": "submenu",
+          "id": "migration",
+          "label": "Migration",
+          "items": [
+            {
+              "slug": "migration/decap"
+            },
+            {
+              "slug": "migration/sveltia"
+            },
+            {
+              "slug": "migration/wordpress"
+            },
+            {
+              "slug": "migration/tina"
+            },
+            {
+              "slug": "migration/sanity"
+            },
+            {
+              "slug": "migration/contentful"
+            }
+          ]
+        },
+        {
+          "type": "submenu",
+          "id": "publishing",
+          "label": "Publishing",
+          "items": [
+            {
+              "slug": "publishing/vercel"
+            },
+            {
+              "slug": "publishing/github-pages"
+            },
+            {
+              "slug": "publishing/cloudflare-pages"
+            },
+            {
+              "slug": "publishing/netlify"
+            }
+          ]
         },
         {
           "slug": "guides/auto-configure"

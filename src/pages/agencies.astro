@@ -1,5 +1,4 @@
 ---
-import BlockAction from '../components/BlockAction.astro';
 import MarketingPage from '../layouts/MarketingPage.astro';
 import Hero from '../components/Hero.astro';
 import AcmeAppDemo from '../components/AcmeAppDemo.astro';
@@ -36,14 +35,6 @@ const heading = 'mx-auto max-w-3xl text-center text-3xl font-medium leading-tigh
       { title: 'The client manages all content', text: 'Free includes email invitations. By default collaborators can edit all configured content and media and run configured actions on every branch. They don’t need GitHub access.', preview: 'collaborators', previewProps: { role: 'Full access' }, link: { href: '/docs/guides/collaborators/#what-collaborators-can-do', label: 'Check default access' } },
       { title: 'The writer only edits posts', badge: 'Pro', text: 'Create a writer role. Allow View and Edit for Posts, leave other resources unchecked and restrict it to the draft branch. Replace Full access with this role when inviting the writer.', preview: 'permissions', previewProps: { postsOnly: true }, link: { href: '/docs/guides/roles/', label: 'Set up a writer role' } }
     ]} />
-  <section class="mx-auto max-w-3xl pb-20 text-center sm:pb-32" aria-labelledby="agency-pricing">
-    <h2 class={heading} id="agency-pricing">Twelve client sites. Two on Pro.<br />$58 a month.</h2>
-    <p class="mx-auto mt-5 max-w-xl text-base leading-relaxed text-muted-foreground">Keep ten projects on Free. Upgrade the two that need custom roles for US$29 each per month, or US$288 each per year. One project covers one repository, all its branches and everyone you invite.</p>
-    <div class="mt-10 flex flex-wrap justify-center gap-2 max-sm:[&>.btn]:w-48">
-      <BlockAction large primary href="/pricing/">Compare plans</BlockAction>
-      <BlockAction large href="/docs/billing/#take-over-billing">Hand over billing</BlockAction>
-    </div>
-  </section>
   <section class="mx-auto max-w-3xl" aria-labelledby="agency-questions">
     <h2 id="agency-questions" class:list={[heading, 'mb-10']}>Questions about client projects.</h2>
     <FAQ items={questions} label="Client projects" />

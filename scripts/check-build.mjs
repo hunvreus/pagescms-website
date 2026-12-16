@@ -179,12 +179,69 @@ for (const [file, count] of [['help/index', 4], ['404', 1], ['pricing/index', 2]
   page.close();
 }
 assert.ok(sidebar.indexOf('Fields') > sidebar.indexOf('Configuration'));
-assert.ok(sidebar.indexOf('Framework guides') > sidebar.indexOf('Fields'));
+assert.ok(sidebar.indexOf('Guides') > sidebar.indexOf('Fields'));
+const sidebarGroups = [...JSDOM.fragment(sidebar).querySelectorAll('[role="group"]')];
+const groupByTitle = title => sidebarGroups.find(group => group.querySelector('h3')?.textContent.trim() === title);
+const guides = groupByTitle('Guides');
+assert.ok(groupByTitle('Self-hosting'));
+for (const [slug, section] of [
+  ['integrations', 'Frameworks'],
+  ['migration', 'Migration'],
+  ['publishing', 'Publishing'],
+]) {
+  const menu = guides.querySelector(`a[href^="/docs/${slug}/"]`).closest('details');
+  assert.equal(menu.querySelector('summary').textContent.trim(), section);
+}
 const footerGroups = home.querySelector('footer nav[aria-labelledby="footer-product"]').parentElement;
 const guideLinks = [...footerGroups.querySelectorAll(':scope > nav[aria-labelledby="footer-frameworks"] a')];
-assert.ok(footerGroups.querySelector('nav[aria-labelledby="footer-docs"] a[href="/docs/quick-start/"]'));
+assert.deepEqual([...footerGroups.querySelectorAll(':scope > nav h2')].map(heading => heading.textContent),
+  ['Product', 'Use cases', 'Frameworks', 'Compare', 'Project']);
+const footerLinks = id => [...footerGroups.querySelectorAll(`nav[aria-labelledby="footer-${id}"] a`)]
+  .map(link => link.getAttribute('href'));
+assert.deepEqual(footerLinks('product'), [
+  '/#repository-heading', '/pricing/', '/docs/quick-start/', '/docs/self-hosting/', '/docs/api/', '/docs/mcp/', process.env.PUBLIC_APP_URL || 'https://app.pagescms.org',
+]);
+const hosting = [
+  ['github-pages-cms', 'GitHub Pages'], ['vercel-cms', 'Vercel'],
+  ['netlify-cms', 'Netlify'], ['cloudflare-pages-cms', 'Cloudflare Pages'],
+];
+const useCases = ['static-site-cms', 'git-based-cms', ...hosting.map(([slug]) => slug)];
+assert.deepEqual(footerLinks('use-cases'), [...useCases.map(slug => '/' + slug + '/'), '/agencies/']);
+for (const [slug, platform] of hosting) {
+  assert.equal(footerGroups.querySelector(`a[href="/${slug}/"]`).textContent.trim(), 'CMS for ' + platform);
+}
 const frameworkIds = ['astro', 'hugo', 'jekyll', 'eleventy', 'nextjs'];
 const landingPaths = frameworkIds.map(id => `/${id}-cms/`);
+function checkExampleLink(doc, markdown, slug) {
+  assert.doesNotMatch(doc.querySelector('main').textContent, /Reviewed /, slug);
+  assert.doesNotMatch(markdown, /Reviewed /, slug);
+  const link = doc.querySelector('main a.btn[data-variant="outline"][href^="https://github.com/pagescms/"][href$="-blog-template"]');
+  assert.ok(link, slug);
+  assert.ok(markdown.includes(link.href), slug);
+  checkLinkIcon(link);
+}
+for (const slug of useCases) {
+  assert.ok(paths.has('/' + slug + '/'), slug);
+  const doc = new JSDOM(readFileSync('dist/' + slug + '/index.html', 'utf8')).window.document;
+  assert.equal(doc.querySelectorAll('main h1').length, 1);
+  assert.equal(doc.querySelectorAll('main #setup ol > li').length, 3);
+  assert.deepEqual([...doc.querySelectorAll('main figure pre code')].map(code => code.dataset.language), ['yaml', 'markdown']);
+  const length = doc.querySelector('meta[name="description"]').content.length;
+  assert.ok(length >= 120 && length <= 160, slug + ' description length: ' + length);
+  const graph = JSON.parse(doc.querySelector('script[type="application/ld+json"]').textContent)['@graph'];
+  const faq = graph.find(node => node['@type'] === 'FAQPage');
+  assert.deepEqual(faq.mainEntity.map(item => [item.name, item.acceptedAnswer.text]),
+    [...doc.querySelectorAll('.accordion details')].map(item =>
+      ['summary', 'p'].map(selector => item.querySelector(selector).textContent.trim())));
+  const exported = readFileSync('dist/' + slug + '.md', 'utf8');
+  checkExampleLink(doc, exported, slug);
+  if (hosting.some(([id]) => id === slug)) {
+    const guide = '/docs/publishing/' + slug.replace(/-cms$/, '') + '/';
+    assert.ok(paths.has(guide) && doc.querySelector(`main a[href="${guide}"]`), guide);
+  }
+  assert.ok(exported.includes(doc.querySelector('h1').textContent));
+  assert.ok(directory.includes('](https://pagescms.org/' + slug + '.md)'), slug);
+}
 const expectedLinks = [...landingPaths, '/frameworks/'];
 assert.ok(home.querySelector('main a[href="/frameworks/"]'));
 assert.equal(guideLinks.at(-1).textContent.trim(), 'All frameworks');
@@ -208,6 +265,9 @@ compareCards.forEach((card, index) => {
   const comparison = new JSDOM(readFileSync('dist' + path + 'index.html', 'utf8')).window.document;
   assert.equal(comparison.querySelector('main header').firstElementChild.tagName, 'H1');
   assert.equal(comparison.querySelector('h1').textContent, name);
+  const migration = path.replace('/compare/', '/docs/migration/');
+  assert.ok(paths.has(migration) && comparison.querySelector(`main a[href="${migration}"]`), migration);
+  assert.ok(comparison.querySelector('main time[datetime]')?.parentElement.textContent.includes('Reviewed '), path);
   const table = comparison.querySelector('main table');
   const columns = [...table.querySelectorAll('th[scope="col"]')].map(cell => cell.textContent.trim());
   assert.deepEqual(columns, ['Feature', ...name.split(' vs ')]);
@@ -293,11 +353,6 @@ for (const slug of [...frameworkIds.map(id => id + '-cms'), 'agencies']) {
   const guide = new JSDOM(readFileSync(`dist/${slug}/index.html`, 'utf8')).window.document;
   assert.equal(guide.querySelectorAll('h1').length, 1);
   checkBlockActions(guide, slug === 'agencies' ? 5 : 0);
-  const ctas = guide.querySelectorAll('main [aria-labelledby="starter-title"] a.btn, main [aria-labelledby="agency-pricing"] a.btn');
-  assert.equal(ctas.length, 2);
-  assert.ok(ctas[0].matches('[data-size="lg"]:not([data-variant])'));
-  assert.ok(ctas[1].matches('[data-size="lg"][data-variant="outline"]'));
-  ctas.forEach(checkLinkIcon);
   const rows = guide.querySelectorAll('[data-demo-row]');
   assert.equal(rows.length, home.querySelectorAll('[data-demo-row]').length, slug);
   assert.equal(new Set([...rows].map(row => row.querySelector('[data-demo-entry]').textContent)).size, rows.length);
@@ -320,6 +375,11 @@ for (const slug of [...frameworkIds.map(id => id + '-cms'), 'agencies']) {
     assert.ok(exported.includes('](' + origin + link.getAttribute('href') + ')'), link.outerHTML);
   }
   if (slug !== 'agencies') {
+    const ctas = guide.querySelectorAll('main [aria-labelledby="starter-title"] a.btn');
+    assert.equal(ctas.length, 3);
+    assert.ok(ctas[0].matches('[data-size="lg"]:not([data-variant])'));
+    assert.ok(ctas[1].matches('[data-size="lg"][data-variant="outline"]'));
+    ctas.forEach(checkLinkIcon);
     const id = slug.slice(0, -4);
     const logos = guide.querySelector('main h1').previousElementSibling.querySelectorAll('img');
     const expectedLogos = ['/logos/' + starters[id].logo];
@@ -359,7 +419,8 @@ for (const slug of [...frameworkIds.map(id => id + '-cms'), 'agencies']) {
     create.searchParams.set('template', root);
     assert.equal(ctas[0].getAttribute('href'), create.href);
     assert.ok(exported.includes(create.href));
-    assert.ok(guide.querySelector(`a[href="https://github.com/pagescms/${root}-template"]`));
+    checkExampleLink(guide, exported, slug);
+    assert.equal(ctas[2].href, `https://github.com/pagescms/${root}-template`);
     assert.ok(!guide.querySelector('main a[download]'));
     assert.ok(!exported.includes('/' + root + '.zip'));
     assert.ok(guide.querySelector(`a[href="/docs/integrations/${id}/"]`));
@@ -414,7 +475,7 @@ for (const page of translatedPages) {
 }
 
 // Language switches on English-only pages serve the original content at the selected prefix.
-for (const base of [...paths].filter(path => [...landingPaths, '/frameworks/', '/agencies/', '/terms/', '/privacy/', '/data-processing/'].includes(path) || path.startsWith('/compare/'))) {
+for (const base of [...paths].filter(path => [...useCases.map(slug => '/' + slug + '/'), ...landingPaths, '/frameworks/', '/agencies/', '/terms/', '/privacy/', '/data-processing/'].includes(path) || path.startsWith('/compare/'))) {
   for (const { code } of languages.filter(language => language.code !== 'en')) {
     const localized = localePath(code, base);
     const html = readFileSync(`dist${localized}index.html`, 'utf8');

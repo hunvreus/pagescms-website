@@ -1,6 +1,6 @@
 ### Can Pages CMS import a Decap configuration?
 
-Yes. Hosted [Auto-configure](/docs/guides/auto-configure/) converts supported Decap and Netlify CMS settings to `.pages.yml` on Free without consuming AI credits. Unsupported settings may need manual mapping or an AI-generated draft, subject to your plan’s allowances.
+Yes. Choose [Configuration → Import](/docs/migration/decap/) to convert a Decap or Netlify CMS YAML file to a .pages.yml draft in your browser. Review the draft before saving. Custom widgets, localization and external media may need manual setup.
 
 ### Do editors need GitHub accounts?
 

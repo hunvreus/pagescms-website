@@ -23,8 +23,8 @@
         "url": "/docs/configuration/"
       },
       {
-        "label": "Pages CMS auto-configure",
-        "url": "/docs/guides/auto-configure/"
+        "label": "Migrate from Decap CMS",
+        "url": "/docs/migration/decap/"
       },
       {
         "label": "Pages CMS features and plans",
@@ -59,7 +59,7 @@
       },
       {
         "title": "Configuration you can convert",
-        "text": "The hosted Pages CMS assistant converts supported Decap collections and fields into .pages.yml. Custom widgets, localization settings, and external media integrations need manual mapping."
+        "text": "Pages CMS imports supported Decap collections and fields into .pages.yml in your browser. Custom widgets, localization settings, and external media integrations need manual mapping."
       },
       {
         "title": "Different publishing workflows",
@@ -76,7 +76,9 @@
       },
       {
         "title": "Convert",
-        "text": "Use the hosted assistant to convert supported config.yml settings. Unsupported configurations can fall back to an AI-generated draft rather than a partial conversion. Review the result before saving."
+        "text": "In Configuration, choose Import to convert supported config.yml settings. Review the draft before saving.",
+        "url": "/docs/migration/decap/",
+        "link": "Read the migration guide"
       },
       {
         "title": "Review",
@@ -93,11 +95,11 @@
     "faqs": [
       {
         "question": "Can I use my Decap config.yml unchanged?",
-        "answer": "No. Pages CMS uses .pages.yml. The hosted assistant converts supported configuration; it does not run Decap configuration directly. Custom widgets and unsupported settings need manual work."
+        "answer": "No. Pages CMS uses .pages.yml. Use Import to convert the supported settings in your browser. Custom widgets and unsupported settings need manual work."
       },
       {
         "question": "What if my configuration cannot be converted?",
-        "answer": "The assistant does not apply a partial conversion. It can fall back to an AI-generated draft based on repository files, with notes about unsupported settings. Review custom widgets, localized configuration, and external media integrations manually before saving."
+        "answer": "Import stops and leaves the draft unchanged. Map custom widgets, localization and external media manually. The separate hosted Auto-generate action can send file samples to AI."
       },
       {
         "question": "Can I keep Decap’s editorial workflow?",
@@ -213,8 +215,8 @@
         "url": "/docs/configuration/"
       },
       {
-        "label": "Pages CMS auto-configure",
-        "url": "/docs/guides/auto-configure/"
+        "label": "Migrate from Sveltia CMS",
+        "url": "/docs/migration/sveltia/"
       },
       {
         "label": "Pages CMS features and plans",
@@ -250,7 +252,7 @@
     "differences": [
       {
         "title": "A different configuration model",
-        "text": "Sveltia follows the Netlify/Decap configuration model. Pages CMS uses .pages.yml; its hosted assistant can convert supported configurations, with manual mapping for unsupported settings."
+        "text": "Sveltia follows the Netlify/Decap configuration model. Pages CMS imports supported settings into .pages.yml in your browser. Map any remaining fields manually."
       },
       {
         "title": "GitHub today, other forges planned",
@@ -271,7 +273,9 @@
       },
       {
         "title": "Convert",
-        "text": "Hosted Auto-configure converts supported Sveltia settings to .pages.yml. Supported imports do not consume AI credits. If the settings cannot be converted safely, the assistant can generate an AI draft."
+        "text": "In Configuration, choose Import to convert supported Sveltia settings to .pages.yml. If conversion fails, the editor keeps your draft.",
+        "url": "/docs/migration/sveltia/",
+        "link": "Read the migration guide"
       },
       {
         "title": "Review",
@@ -296,7 +300,7 @@
       },
       {
         "question": "What if my configuration cannot be converted?",
-        "answer": "The assistant does not apply a partial conversion. It can fall back to an AI-generated draft based on repository files, with notes about unsupported settings. Review custom widgets, localized configuration, and external media integrations manually before saving."
+        "answer": "Import stops and leaves the draft unchanged. Map custom widgets, localization and external media manually. The separate hosted Auto-generate action can send file samples to AI."
       },
       {
         "question": "Will localized content still work?",
@@ -466,7 +470,9 @@
       },
       {
         "title": "Map",
-        "text": "There is no automated Tina import. Translate tina/config.ts fields to .pages.yml. Test references, rich-text components, and custom MDX rendering."
+        "text": "There is no automated Tina import. Translate tina/config.ts fields to .pages.yml. Test references, rich-text components, and custom MDX rendering.",
+        "url": "/docs/migration/tina/",
+        "link": "Read the migration guide"
       },
       {
         "title": "Replace",
@@ -662,7 +668,9 @@
       },
       {
         "title": "Convert",
-        "text": "Design collections and fields in .pages.yml. Convert Portable Text blocks, links, and annotations with rendering tests."
+        "text": "Design collections and fields in .pages.yml. Convert Portable Text blocks, links, and annotations with rendering tests.",
+        "url": "/docs/migration/sanity/",
+        "link": "Read the migration guide"
       },
       {
         "title": "Replace",
@@ -853,7 +861,9 @@
       },
       {
         "title": "Convert",
-        "text": "Map types and locales to .pages.yml. Convert Rich Text JSON without dropping embedded entries, inline links, or images."
+        "text": "Map types and locales to .pages.yml. Convert Rich Text JSON without dropping embedded entries, inline links, or images.",
+        "url": "/docs/migration/contentful/",
+        "link": "Read the migration guide"
       },
       {
         "title": "Replace",
@@ -1038,7 +1048,9 @@
     "migration": [
       {
         "title": "Inventory",
-        "text": "List the theme and plugin behavior the site needs, including forms, commerce, SEO metadata, comments, redirects, and plugin-owned database tables. Decide what replaces each dependency."
+        "text": "List the theme and plugin behavior the site needs, including forms, commerce, SEO metadata, comments, redirects, and plugin-owned database tables. Decide what replaces each dependency.",
+        "url": "/docs/migration/wordpress/",
+        "link": "Read the migration guide"
       },
       {
         "title": "Convert",

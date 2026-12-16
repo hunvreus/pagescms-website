@@ -21,8 +21,8 @@ const examples = [
   <div class="mt-10 flex flex-wrap justify-center gap-2 max-sm:[&>.btn]:w-56">
     <BlockAction large primary href={templateUrl(`${id}-blog`)}>Create {name} site</BlockAction>
     <BlockAction large href={`/docs/integrations/${id}/`}>Read the {name} guide</BlockAction>
+    <BlockAction large href={source}>View source on GitHub</BlockAction>
   </div>
-  <p class="mt-4 text-center text-sm text-muted-foreground">Reviewed December 2026 · <a class="inline-flex min-h-10 items-center underline underline-offset-4 hover:text-foreground" href={source}>View source on GitHub</a></p>
   <div class="mt-12 grid min-w-0 overflow-hidden rounded-xl border sm:mt-16 md:grid-cols-2">
     {examples.map(({path, lang, code}) => (
       <figure class="min-w-0 border-b last:border-0 md:border-b-0 md:border-r">
