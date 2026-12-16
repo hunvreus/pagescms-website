@@ -21,7 +21,10 @@ const { page } = Astro.props;
 const { slug } = Astro.params;
 const framework = frameworks[page.example];
 const { config, example, posts, folder } = starter(page.example);
-const files = [['.pages.yml', config], [folder + '/' + posts[0].name, example]];
+const files = [
+  ['.pages.yml', config, 'yaml'],
+  [folder + '/' + posts[0].name, example, 'markdown'],
+] as const;
 const h2 = 'mx-auto max-w-3xl text-center text-3xl font-medium leading-tight tracking-tight sm:text-4xl';
 ---
 <MarketingPage title={page.title} description={page.description} fullWidth bottomPadding={false}
@@ -44,9 +47,9 @@ const h2 = 'mx-auto max-w-3xl text-center text-3xl font-medium leading-tight tra
     <h2 id="example-heading" class={h2}>{page.detail}</h2>
     <p class="mx-auto mt-5 max-w-2xl text-center text-base leading-relaxed text-muted-foreground [&_code]:[overflow-wrap:anywhere] [&_code]:text-[.9em] [&_code]:text-foreground"><Fragment set:html={page.explanation} /></p>
     <div class="mt-10 grid overflow-hidden rounded-xl border md:grid-cols-2">
-      {files.map(([path, code]) => <figure class="min-w-0 border-b last:border-0 md:border-b-0 md:border-r">
+      {files.map(([path, code, lang]) => <figure class="min-w-0 border-b last:border-0 md:border-b-0 md:border-r">
         <figcaption class="border-b bg-muted/40 px-5 py-3 font-mono text-sm [overflow-wrap:anywhere]">{path}</figcaption>
-        <CodePreview code={code} lang="yaml" class="whitespace-pre-wrap p-5 [overflow-wrap:anywhere] sm:p-6" />
+        <CodePreview code={code} lang={lang} class="whitespace-pre-wrap p-5 [overflow-wrap:anywhere] sm:p-6" />
       </figure>)}
     </div>
     <div class="mt-8 flex flex-wrap justify-center gap-2 max-sm:[&>.btn]:w-72">

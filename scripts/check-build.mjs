@@ -179,7 +179,19 @@ for (const [file, count] of [['help/index', 4], ['404', 1], ['pricing/index', 2]
   page.close();
 }
 assert.ok(sidebar.indexOf('Fields') > sidebar.indexOf('Configuration'));
-assert.ok(sidebar.indexOf('Framework guides') > sidebar.indexOf('Fields'));
+assert.ok(sidebar.indexOf('Guides') > sidebar.indexOf('Fields'));
+const sidebarGroups = [...JSDOM.fragment(sidebar).querySelectorAll('[role="group"]')];
+const groupByTitle = title => sidebarGroups.find(group => group.querySelector('h3')?.textContent.trim() === title);
+const guides = groupByTitle('Guides');
+assert.ok(groupByTitle('Self-hosting'));
+for (const [slug, section] of [
+  ['integrations', 'Frameworks'],
+  ['migration', 'Migration'],
+  ['publishing', 'Publishing'],
+]) {
+  const menu = guides.querySelector(`a[href^="/docs/${slug}/"]`).closest('details');
+  assert.equal(menu.querySelector('summary').textContent.trim(), section);
+}
 const footerGroups = home.querySelector('footer nav[aria-labelledby="footer-product"]').parentElement;
 const guideLinks = [...footerGroups.querySelectorAll(':scope > nav[aria-labelledby="footer-frameworks"] a')];
 assert.deepEqual([...footerGroups.querySelectorAll(':scope > nav h2')].map(heading => heading.textContent),
@@ -213,7 +225,7 @@ for (const slug of useCases) {
   const doc = new JSDOM(readFileSync('dist/' + slug + '/index.html', 'utf8')).window.document;
   assert.equal(doc.querySelectorAll('main h1').length, 1);
   assert.equal(doc.querySelectorAll('main #setup ol > li').length, 3);
-  assert.equal(doc.querySelectorAll('main figure pre').length, 2);
+  assert.deepEqual([...doc.querySelectorAll('main figure pre code')].map(code => code.dataset.language), ['yaml', 'markdown']);
   const length = doc.querySelector('meta[name="description"]').content.length;
   assert.ok(length >= 120 && length <= 160, slug + ' description length: ' + length);
   const graph = JSON.parse(doc.querySelector('script[type="application/ld+json"]').textContent)['@graph'];
@@ -223,6 +235,10 @@ for (const slug of useCases) {
       ['summary', 'p'].map(selector => item.querySelector(selector).textContent.trim())));
   const exported = readFileSync('dist/' + slug + '.md', 'utf8');
   checkExampleLink(doc, exported, slug);
+  if (hosting.some(([id]) => id === slug)) {
+    const guide = '/docs/publishing/' + slug.replace(/-cms$/, '') + '/';
+    assert.ok(paths.has(guide) && doc.querySelector(`main a[href="${guide}"]`), guide);
+  }
   assert.ok(exported.includes(doc.querySelector('h1').textContent));
   assert.ok(directory.includes('](https://pagescms.org/' + slug + '.md)'), slug);
 }
@@ -249,6 +265,8 @@ compareCards.forEach((card, index) => {
   const comparison = new JSDOM(readFileSync('dist' + path + 'index.html', 'utf8')).window.document;
   assert.equal(comparison.querySelector('main header').firstElementChild.tagName, 'H1');
   assert.equal(comparison.querySelector('h1').textContent, name);
+  const migration = path.replace('/compare/', '/docs/migration/');
+  assert.ok(paths.has(migration) && comparison.querySelector(`main a[href="${migration}"]`), migration);
   assert.ok(comparison.querySelector('main time[datetime]')?.parentElement.textContent.includes('Reviewed '), path);
   const table = comparison.querySelector('main table');
   const columns = [...table.querySelectorAll('th[scope="col"]')].map(cell => cell.textContent.trim());
@@ -335,11 +353,6 @@ for (const slug of [...frameworkIds.map(id => id + '-cms'), 'agencies']) {
   const guide = new JSDOM(readFileSync(`dist/${slug}/index.html`, 'utf8')).window.document;
   assert.equal(guide.querySelectorAll('h1').length, 1);
   checkBlockActions(guide, slug === 'agencies' ? 5 : 0);
-  const ctas = guide.querySelectorAll('main [aria-labelledby="starter-title"] a.btn, main [aria-labelledby="agency-pricing"] a.btn');
-  assert.equal(ctas.length, slug === 'agencies' ? 2 : 3);
-  assert.ok(ctas[0].matches('[data-size="lg"]:not([data-variant])'));
-  assert.ok(ctas[1].matches('[data-size="lg"][data-variant="outline"]'));
-  ctas.forEach(checkLinkIcon);
   const rows = guide.querySelectorAll('[data-demo-row]');
   assert.equal(rows.length, home.querySelectorAll('[data-demo-row]').length, slug);
   assert.equal(new Set([...rows].map(row => row.querySelector('[data-demo-entry]').textContent)).size, rows.length);
@@ -362,6 +375,11 @@ for (const slug of [...frameworkIds.map(id => id + '-cms'), 'agencies']) {
     assert.ok(exported.includes('](' + origin + link.getAttribute('href') + ')'), link.outerHTML);
   }
   if (slug !== 'agencies') {
+    const ctas = guide.querySelectorAll('main [aria-labelledby="starter-title"] a.btn');
+    assert.equal(ctas.length, 3);
+    assert.ok(ctas[0].matches('[data-size="lg"]:not([data-variant])'));
+    assert.ok(ctas[1].matches('[data-size="lg"][data-variant="outline"]'));
+    ctas.forEach(checkLinkIcon);
     const id = slug.slice(0, -4);
     const logos = guide.querySelector('main h1').previousElementSibling.querySelectorAll('img');
     const expectedLogos = ['/logos/' + starters[id].logo];

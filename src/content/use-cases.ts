@@ -31,7 +31,7 @@ export const useCases = {
     ],
     detail: 'Where does Next.js find the post?',
     explanation: 'This Next.js blog reads files from <code>content/posts</code> at build time. If your app lives in <code>apps/web</code>, set the collection path to <code>apps/web/content/posts</code> and the upload folder to <code>apps/web/public/uploads</code>. Keep <code>.pages.yml</code> at the repository root.',
-    links: [['Read the deployment guide', '/docs/guides/publishing/#vercel'], ['Explore Next.js', '/nextjs-cms/']],
+    links: [['Publish to Vercel', '/docs/publishing/vercel/'], ['Explore Next.js', '/nextjs-cms/']],
     faqs: [
       { question: 'Do I have to deploy Pages CMS on Vercel too?', answer: 'No. You can use the hosted editor with the GitHub repository Vercel already builds. Self-hosting the editor is a separate choice.' },
       { question: 'Does Vercel show unsaved edits?', answer: 'Vercel builds a saved commit. Your draft stays in the editor until you save. Check which branch Vercel publishes before making a change.' },
@@ -54,7 +54,7 @@ export const useCases = {
     ],
     detail: 'Keep images working under a project URL.',
     explanation: 'For a site at <code>owner.github.io/travel/</code>, this example stores the cover as <code>/assets/uploads/coast.jpg</code>. Set Jekyll’s base URL to <code>/travel</code> and render the cover with <code>{{ page.cover | relative_url }}</code> so the published path includes the project name exactly once.',
-    links: [['Read the publishing guide', '/docs/guides/publishing/#github-pages'], ['Explore Jekyll', '/jekyll-cms/']],
+    links: [['Publish to GitHub Pages', '/docs/publishing/github-pages/'], ['Explore Jekyll', '/jekyll-cms/']],
     faqs: [
       { question: 'Do writers need GitHub accounts?', answer: 'A project manager connects the repository. Writers can accept an email invitation and edit in Pages CMS without a GitHub account.' },
       { question: 'What if my workflow publishes a gh-pages branch?', answer: 'If that branch contains generated HTML, choose the source branch in Pages CMS. The next build can overwrite changes made directly to generated files.' },
@@ -77,7 +77,7 @@ export const useCases = {
     ],
     detail: 'Which files should writers edit?',
     explanation: 'Eleventy reads <code>src/posts</code> and copies <code>src/images/coast.jpg</code> to <code>_site/images/coast.jpg</code>. Netlify publishes <code>_site</code>, so the browser needs <code>/images/coast.jpg</code>. The two media settings below tell Pages CMS where to put the photo and which path to write into the post.',
-    links: [['Read the Eleventy guide', '/docs/integrations/eleventy/'], ['Netlify Deploy Previews', 'https://docs.netlify.com/deploy/deploy-types/deploy-previews/']],
+    links: [['Read the Eleventy guide', '/docs/integrations/eleventy/'], ['Publish to Netlify', '/docs/publishing/netlify/']],
     faqs: [
       { question: 'Is this the project formerly called Netlify CMS?', answer: 'No. Netlify CMS became Decap CMS. Pages CMS is a separate open-source editor for files in GitHub. You can use the hosted editor without adding an admin page to your Netlify site.' },
       { question: 'Can I keep my current Netlify build settings?', answer: 'Yes, if the site already builds from those files. For this Eleventy starter, the build command is npm run build and the publish directory is _site.' },
@@ -100,7 +100,7 @@ export const useCases = {
     ],
     detail: 'Why is a post missing from the preview?',
     explanation: 'A Cloudflare Pages preview runs your build. Hugo normally skips posts marked as drafts, even on a review branch. In this example, <code>.pages.yml</code> starts new posts with <code>draft: true</code>. The saved post has <code>draft: false</code>, so Hugo can include it once its date arrives.',
-    links: [['Read the Hugo guide', '/docs/integrations/hugo/'], ['Cloudflare preview deployments', 'https://developers.cloudflare.com/pages/configuration/preview-deployments/']],
+    links: [['Read the Hugo guide', '/docs/integrations/hugo/'], ['Publish to Cloudflare Pages', '/docs/publishing/cloudflare-pages/']],
     faqs: [
       { question: 'Which preview URL should I share?', answer: 'For a project named field-notes and a branch named review, share review.field-notes.pages.dev to show the latest successful preview. To review a specific version, copy that deployment’s unique URL instead.' },
       { question: 'Is a preview private?', answer: 'Cloudflare Pages preview URLs are public by default. Configure Cloudflare Access for previews before sharing sensitive work. An invitation to the editor only controls access to Pages CMS.' },

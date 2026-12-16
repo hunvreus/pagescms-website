@@ -120,7 +120,7 @@ Object.assign(rowSources, additionalSources[page.slug]);
     {page.slug === 'wordpress' && <p>Moving from WordPress means rebuilding the site and migrating the content it needs.</p>}
     <ol>
       {page.migration.map(item => (
-        <li><strong>{item.title}.</strong> {item.text}{'url' in item && <> <a href={item.url}>{item.link}</a>.</>}{page.slug === 'sveltia' && item.title === 'Convert' && <> <a href="/docs/guides/auto-configure/">Pages CMS Auto-configure</a>.</>}</li>
+        <li><strong>{item.title}.</strong> {item.text}{'url' in item && <> <a href={item.url}>{item.link}</a>.</>}</li>
       ))}
     </ol>
   </Fragment>

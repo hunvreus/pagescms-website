@@ -13,6 +13,8 @@ const redirects = {
   '/chat/': 'https://discord.com/invite/5UYD7CMZ6H',
   '/tos/': '/terms/',
   '/demo/': '/',
+  '/docs/guides/import/': '/docs/configuration/#import',
+  '/docs/guides/publishing/': '/docs/how-it-works/#publishing',
   // Documentation URLs published before 3.0; keep each one working.
   '/docs/guides/creating-custom-field/': '/docs/extending/custom-field/',
   '/docs/guides/installing/': '/docs/self-hosting/',

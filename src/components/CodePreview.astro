@@ -1,7 +1,7 @@
 ---
 // Static YAML/TypeScript excerpt in the app's @uiw/codemirror-theme-github colors.
 // Deliberately small: enough tokens for marketing excerpts, not a general highlighter.
-interface Props { code: string; lang: 'yaml' | 'ts'; class?: string }
+interface Props { code: string; lang: 'yaml' | 'ts' | 'markdown'; class?: string }
 const { code, lang, class: className } = Astro.props;
 
 const colors = {
@@ -38,6 +38,12 @@ const tsLine = (line: string): Token[] => {
   return tokens;
 };
 
-const lines = code.trimEnd().split('\n').map(lang === 'yaml' ? yamlLine : tsLine);
+const source = code.trimEnd().split('\n');
+const end = lang === 'markdown' && source[0] === '---' ? source.indexOf('---', 1) : -1;
+const lines = source.map((line, index): Token[] => {
+  if (lang === 'ts') return tsLine(line);
+  if (lang === 'yaml' || index <= end) return yamlLine(line);
+  return [[/^#{1,6} /.test(line) ? 'keyword' : 'plain', line]];
+});
 ---
-<pre class:list={['text-xs leading-6', className]}><code>{lines.map((tokens, index) => <>{tokens.map(([kind, text]) => <span class={colors[kind]}>{text}</span>)}{index < lines.length - 1 && '\n'}</>)}</code></pre>
+<pre class:list={['text-xs leading-6', className]}><code data-language={lang}>{lines.map((tokens, index) => <>{tokens.map(([kind, text]) => <span class={colors[kind]}>{text}</span>)}{index < lines.length - 1 && '\n'}</>)}</code></pre>
