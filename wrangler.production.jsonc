@@ -6,7 +6,6 @@
   "workers_dev": true,
   "preview_urls": true,
   "previews": {},
-  "routes": [{ "pattern": "pagescms.org", "custom_domain": true }],
   "assets": {
     "directory": "./dist",
     "binding": "ASSETS",
