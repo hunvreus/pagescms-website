@@ -182,7 +182,16 @@ assert.ok(sidebar.indexOf('Fields') > sidebar.indexOf('Configuration'));
 assert.ok(sidebar.indexOf('Framework guides') > sidebar.indexOf('Fields'));
 const footerGroups = home.querySelector('footer nav[aria-labelledby="footer-product"]').parentElement;
 const guideLinks = [...footerGroups.querySelectorAll(':scope > nav[aria-labelledby="footer-frameworks"] a')];
-assert.ok(footerGroups.querySelector('nav[aria-labelledby="footer-docs"] a[href="/docs/quick-start/"]'));
+assert.deepEqual([...footerGroups.querySelectorAll(':scope > nav h2')].map(heading => heading.textContent),
+  ['Product', 'Use cases', 'Frameworks', 'Compare', 'Project']);
+const footerLinks = id => [...footerGroups.querySelectorAll(`nav[aria-labelledby="footer-${id}"] a`)]
+  .map(link => link.getAttribute('href'));
+assert.deepEqual(footerLinks('product'), [
+  '/#repository-heading', '/pricing/', '/docs/quick-start/', '/docs/self-hosting/', '/docs/api/', '/docs/mcp/', process.env.PUBLIC_APP_URL || 'https://app.pagescms.org',
+]);
+assert.deepEqual(footerLinks('use-cases'), [
+  '/static-site-cms/', '/git-based-cms/', '/github-pages-cms/', '/vercel-cms/', '/agencies/',
+]);
 const frameworkIds = ['astro', 'hugo', 'jekyll', 'eleventy', 'nextjs'];
 const landingPaths = frameworkIds.map(id => `/${id}-cms/`);
 const useCases = ['vercel-cms', 'github-pages-cms', 'static-site-cms', 'git-based-cms'];
