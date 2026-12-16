@@ -49,6 +49,9 @@ const h2 = 'mx-auto max-w-3xl text-center text-3xl font-medium leading-tight tra
   <SetupSteps id="setup-heading" heading={f.setup.heading} intro={f.setup.intro} steps={f.setup.steps} repo={f.files.repo} config={config.slice(config.indexOf('content:'))} />
   <RepositoryFiles data={f.files} />
   <slot />
+  {(id === 'nextjs' || id === 'jekyll') && <div class="-mt-10 flex justify-center pb-20 sm:-mt-20 sm:pb-32">
+    {id === 'nextjs' ? <BlockAction href="/vercel-cms/">Preview changes on Vercel</BlockAction> : <BlockAction href="/github-pages-cms/">Publish on GitHub Pages</BlockAction>}
+  </div>}
 
   <FeatureGrid id="framework-benefits" heading={`Why Pages CMS for ${f.name}?`} small={[
     { title: 'Keep your content', text: f.benefits.content, preview: 'gallery' },

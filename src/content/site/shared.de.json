@@ -11,6 +11,8 @@
   "signup": "Registrieren",
   "closeMenu": "Navigationsmenü schließen",
   "product": "Produkt",
+  "staticSiteCms": "CMS für statische Websites",
+  "gitBasedCms": "Git-basiertes CMS",
   "agencies": "Für Agenturen",
   "quick": "Schnellstart",
   "selfHost": "Selbst hosten",

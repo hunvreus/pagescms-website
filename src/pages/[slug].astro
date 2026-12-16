@@ -1,0 +1,57 @@
+---
+import MarketingPage from '../layouts/MarketingPage.astro';
+import Hero from '../components/Hero.astro';
+import AcmeAppDemo from '../components/AcmeAppDemo.astro';
+import CommunityLogos from '../components/CommunityLogos.astro';
+import SetupSteps from '../components/SetupSteps.astro';
+import CodePreview from '../components/CodePreview.astro';
+import FAQ from '../components/FAQ.astro';
+import BlockAction from '../components/BlockAction.astro';
+import ClosingCTA from '../components/ClosingCTA.astro';
+import { frameworks } from '../content/frameworks';
+import { useCases } from '../content/use-cases';
+import { starter } from '../lib/blog-starter';
+import { breadcrumbs, faqPage } from '../lib/structured-data.js';
+
+export function getStaticPaths() {
+  return Object.entries(useCases).map(([slug, page]) => ({ params: { slug }, props: { page } }));
+}
+
+const { page } = Astro.props;
+const { slug } = Astro.params;
+const framework = frameworks[page.example];
+const { config, example, posts, folder } = starter(page.example);
+const files = [['.pages.yml', config], [folder + '/' + posts[0].name, example]];
+const h2 = 'mx-auto max-w-3xl text-center text-3xl font-medium leading-tight tracking-tight sm:text-4xl';
+---
+<MarketingPage title={page.title} description={page.description} fullWidth bottomPadding={false}
+  structuredData={[breadcrumbs([['Home', '/'], [page.title, '/' + slug + '/']]), faqPage(page.faqs)]}>
+  <Hero heading={page.heading} intro={page.intro}>
+    <Fragment slot="logo">
+      {slug === 'github-pages-cms' && <img src="/logos/svgl/github.svg" alt="" class="mx-auto mb-5 size-10 dark:invert sm:mb-6 sm:size-12" />}
+      {slug === 'vercel-cms' && <svg aria-hidden="true" viewBox="0 0 32 32" class="mx-auto mb-5 size-10 fill-current sm:mb-6 sm:size-12"><path d="M16 2 32 30H0Z" /></svg>}
+    </Fragment>
+    <AcmeAppDemo demo={framework.demo} />
+  </Hero>
+  <CommunityLogos />
+  <SetupSteps id="setup-heading" heading={page.setup} steps={page.steps} repo={framework.files.repo} config={config.slice(config.indexOf('content:'))} />
+  <section class="pb-20 sm:pb-32" aria-labelledby="example-heading">
+    <h2 id="example-heading" class={h2}>{page.detail}</h2>
+    <p class="mx-auto mt-5 max-w-2xl text-center text-base leading-relaxed text-muted-foreground [&_code]:[overflow-wrap:anywhere] [&_code]:text-[.9em] [&_code]:text-foreground"><Fragment set:html={page.explanation} /></p>
+    <div class="mt-10 grid overflow-hidden rounded-xl border md:grid-cols-2">
+      {files.map(([path, code]) => <figure class="min-w-0 border-b last:border-0 md:border-b-0 md:border-r">
+        <figcaption class="border-b bg-muted/40 px-5 py-3 font-mono text-sm [overflow-wrap:anywhere]">{path}</figcaption>
+        <CodePreview code={code} lang="yaml" class="whitespace-pre-wrap p-5 [overflow-wrap:anywhere] sm:p-6" />
+      </figure>)}
+    </div>
+    <div class="mt-8 flex flex-wrap justify-center gap-2">
+      {page.links.map(([label, href]) => <BlockAction href={href} large>{label}</BlockAction>)}
+    </div>
+    <p class="mt-4 text-center text-sm text-muted-foreground">Reviewed December 2026 · <a class="inline-flex min-h-10 items-center underline underline-offset-4 hover:text-foreground" href={'https://github.com/pagescms/' + page.example + '-blog-template'}>View the {framework.name} example on GitHub</a></p>
+  </section>
+  <section class="mx-auto max-w-3xl" aria-labelledby="common-questions">
+    <h2 id="common-questions" class:list={[h2, 'mb-10']}>Common questions.</h2>
+    <FAQ items={page.faqs} label={page.title} />
+  </section>
+  <ClosingCTA title={page.closing} />
+</MarketingPage>

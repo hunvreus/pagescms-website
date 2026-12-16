@@ -3,6 +3,7 @@ import navigation from '../../docs/docs.json';
 import documentation from '../generated/documentation.json';
 import { markdownPath } from 'reallysimpledocs/markdown';
 import { frameworks } from '../content/frameworks';
+import { useCases } from '../content/use-cases';
 import comparisons from '../content/comparisons.json';
 import { docAvailabilityNote } from '../lib/doc-metadata.js';
 
@@ -16,8 +17,9 @@ const summary = [
   '- Works with any site that reads content from repository files: Astro, Hugo, Jekyll, Eleventy, Next.js, Nuxt, SvelteKit, Docusaurus and others. The site\'s build and hosting stay the same.',
   '- [For agencies](https://pagescms.org/agencies.md): client handoff, collaborator roles and per-project billing.',
   '- [Frameworks and setup guides](https://pagescms.org/frameworks.md)',
+  ...Object.entries(useCases).map(([slug, page]) => `- [${page.title}](https://pagescms.org/${slug}.md) — ${page.description}`),
   ...Object.values(frameworks).map(page => `- [CMS for ${page.name}](https://pagescms.org/${page.slug}.md) — ${page.description}`),
-  '- Configured with one `.pages.yml` file at the repository root. Hosted Pages CMS can generate it, or import a Decap or Sveltia configuration.',
+  '- Configured with one `.pages.yml` file at the repository root. Import a Decap or Sveltia configuration in the editor. Hosted Pages CMS can also generate one.',
   '- On the hosted Free plan, invite editors by email without giving them GitHub accounts or repository access.',
   '- Pricing: hosted Free plan; Pro is US$29 per project billed monthly or US$288 billed yearly (custom roles, granular permissions, cloud storage, higher API/MCP/AI allowances). The MIT-licensed core can be self-hosted on Vercel, Netlify, Cloudflare or Node.js.',
   '- AI assistants can read and edit content through the hosted MCP server at https://app.pagescms.org/mcp and the REST API. Changes use the user\'s permissions and are commits. Details: https://pagescms.org/docs/mcp.md',

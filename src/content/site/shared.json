@@ -11,6 +11,8 @@
   "signup": "Sign up",
   "closeMenu": "Close navigation menu",
   "product": "Product",
+  "staticSiteCms": "Static site CMS",
+  "gitBasedCms": "Git-based CMS",
   "agencies": "For agencies",
   "quick": "Quick start",
   "selfHost": "Self-host",

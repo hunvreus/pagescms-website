@@ -11,6 +11,8 @@
   "signup": "Criar conta",
   "closeMenu": "Fechar menu de navegação",
   "product": "Produto",
+  "staticSiteCms": "CMS para sites estáticos",
+  "gitBasedCms": "CMS baseado em Git",
   "agencies": "Para agências",
   "quick": "Início rápido",
   "selfHost": "Hospedagem própria",

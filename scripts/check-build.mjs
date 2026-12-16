@@ -185,6 +185,24 @@ const guideLinks = [...footerGroups.querySelectorAll(':scope > nav[aria-labelled
 assert.ok(footerGroups.querySelector('nav[aria-labelledby="footer-docs"] a[href="/docs/quick-start/"]'));
 const frameworkIds = ['astro', 'hugo', 'jekyll', 'eleventy', 'nextjs'];
 const landingPaths = frameworkIds.map(id => `/${id}-cms/`);
+const useCases = ['vercel-cms', 'github-pages-cms', 'static-site-cms', 'git-based-cms'];
+for (const slug of useCases) {
+  assert.ok(paths.has('/' + slug + '/'), slug);
+  const doc = new JSDOM(readFileSync('dist/' + slug + '/index.html', 'utf8')).window.document;
+  assert.equal(doc.querySelectorAll('main h1').length, 1);
+  assert.equal(doc.querySelectorAll('main #setup ol > li').length, 3);
+  assert.equal(doc.querySelectorAll('main figure pre').length, 2);
+  const length = doc.querySelector('meta[name="description"]').content.length;
+  assert.ok(length >= 120 && length <= 160, slug + ' description length: ' + length);
+  const graph = JSON.parse(doc.querySelector('script[type="application/ld+json"]').textContent)['@graph'];
+  const faq = graph.find(node => node['@type'] === 'FAQPage');
+  assert.deepEqual(faq.mainEntity.map(item => [item.name, item.acceptedAnswer.text]),
+    [...doc.querySelectorAll('.accordion details')].map(item =>
+      ['summary', 'p'].map(selector => item.querySelector(selector).textContent.trim())));
+  const exported = readFileSync('dist/' + slug + '.md', 'utf8');
+  assert.ok(exported.includes(doc.querySelector('h1').textContent));
+  assert.ok(directory.includes('](https://pagescms.org/' + slug + '.md)'), slug);
+}
 const expectedLinks = [...landingPaths, '/frameworks/'];
 assert.ok(home.querySelector('main a[href="/frameworks/"]'));
 assert.equal(guideLinks.at(-1).textContent.trim(), 'All frameworks');
@@ -414,7 +432,7 @@ for (const page of translatedPages) {
 }
 
 // Language switches on English-only pages serve the original content at the selected prefix.
-for (const base of [...paths].filter(path => [...landingPaths, '/frameworks/', '/agencies/', '/terms/', '/privacy/', '/data-processing/'].includes(path) || path.startsWith('/compare/'))) {
+for (const base of [...paths].filter(path => [...useCases.map(slug => '/' + slug + '/'), ...landingPaths, '/frameworks/', '/agencies/', '/terms/', '/privacy/', '/data-processing/'].includes(path) || path.startsWith('/compare/'))) {
   for (const { code } of languages.filter(language => language.code !== 'en')) {
     const localized = localePath(code, base);
     const html = readFileSync(`dist${localized}index.html`, 'utf8');

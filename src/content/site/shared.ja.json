@@ -11,6 +11,8 @@
   "signup": "新規登録",
   "closeMenu": "メニューを閉じる",
   "product": "製品",
+  "staticSiteCms": "静的サイト向けCMS",
+  "gitBasedCms": "GitベースのCMS",
   "agencies": "制作会社向け",
   "quick": "クイックスタート",
   "selfHost": "セルフホスティング",
