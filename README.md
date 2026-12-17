@@ -54,6 +54,8 @@ With production approval, open **Actions → Deploy to production → Run workfl
 
 Keep Workers Builds disabled. Restrict both GitHub environments (`staging` and `production`) to `main` and configure `CLOUDFLARE_API_TOKEN` in each.
 
+Cloudflare manages the custom domain for the `website` Worker. Keep `route` and `routes` out of `wrangler.production.jsonc` so Wrangler skips domain updates on release. If the Worker is recreated, attach `pagescms.org` in Cloudflare before verifying the deployment.
+
 Both [pagescms.org](https://pagescms.org) and [website.pages-cms.workers.dev](https://website.pages-cms.workers.dev) serve production.
 
 Cloudflare builds use the generated public documentation in `release-inputs/public-docs.tar.gz`. Run `npm run docs:update` here to rebuild and check both sibling projects’ references and refresh the archive. Install dependencies in all three repositories first. To package existing references, use `npm run docs:pack` with the same directory overrides as local development.
