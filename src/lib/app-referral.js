@@ -5,11 +5,6 @@ const lifetime = 30 * 60 * 1000;
 const groups = new Map([['/', 'home'], ['/pricing/', 'pricing'], ['/agencies/', 'agencies'], ['/astro-cms/', 'astro']]);
 const allowed = new Set([...groups.values(), 'docs', 'other']);
 
-export function landingPage(pathname) {
-  const { base } = siteRoute(pathname);
-  return base.startsWith('/docs/') ? 'docs' : groups.get(base) ?? 'other';
-}
-
 function referral(view) {
   const url = new URL(view.location.href);
   const referrer = view.document.referrer;
@@ -18,7 +13,8 @@ function referral(view) {
   const now = Date.now();
   let hint;
   if (source === 'chatgpt.com' || (source === null && ['chatgpt.com', 'chat.openai.com'].includes(previous?.hostname))) {
-    const landing = landingPage(url.pathname);
+    const { base } = siteRoute(url.pathname);
+    const landing = base.startsWith('/docs/') ? 'docs' : groups.get(base) ?? 'other';
     hint = { landing, expires: now + lifetime };
   }
   try {
