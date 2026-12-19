@@ -9,11 +9,17 @@ import { readArtifact } from './sync-docs.mjs';
 const core = readArtifact(process.env.PAGESCMS_REFERENCE_DIR || '../pagescms/public/reference', { hosted: false });
 const hosted = readArtifact(process.env.PAGESCMS_HOSTED_REFERENCE_DIR || '../pagescms-hosted/public/reference', { hosted: true });
 const docCards = new Map();
-for (const [path] of [...core.files, ...hosted.files]) {
+for (const [path, source] of [...core.files, ...hosted.files]) {
   const slug = path.replace(/^docs\//, '').replace(/\.md$/, '');
   docCards.set(docUrl(slug), `/og/docs/${slug}.png`);
   assert.ok(existsSync(`dist${docUrl(slug)}index.html`), `Missing HTML: ${slug}`);
   assert.ok(existsSync(`dist/docs/${slug}.md`), `Missing Markdown: ${slug}`);
+  const markdown = readFileSync(`dist/docs/${slug}.md`, 'utf8');
+  assert.ok(!markdown.includes('\0'), `Unresolved Markdown placeholder in ${slug}`);
+  // The renderer must preserve regex anchors and quotes inside validation examples.
+  for (const line of source.split('\n').filter(line => /^\s+(pattern|regex):\s+/.test(line))) {
+    assert.ok(markdown.includes(line), `Changed validation example in ${slug}: ${line}`);
+  }
 }
 const pricingPage = new JSDOM(readFileSync('dist/pricing/index.html', 'utf8')).window.document;
 const proLink = new URL(pricingPage.querySelector('[data-pro-link]').href);
