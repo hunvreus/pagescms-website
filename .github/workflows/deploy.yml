@@ -52,9 +52,6 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm run build:cloudflare
-        env:
-          PUBLIC_POSTHOG_TOKEN: ${{ vars.PUBLIC_POSTHOG_TOKEN }}
-          PUBLIC_POSTHOG_HOST: ${{ vars.PUBLIC_POSTHOG_HOST }}
       - run: npx --yes wrangler@4.171.0 deploy --config wrangler.production.jsonc
         env:
           CLOUDFLARE_ACCOUNT_ID: 019a8d102aaba977c4a62ede7d8c6a7a
