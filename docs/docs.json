@@ -162,6 +162,9 @@
           "slug": "guides/collaborators"
         },
         {
+          "slug": "guides/connect-github"
+        },
+        {
           "type": "submenu",
           "id": "integrations",
           "label": "Frameworks",
