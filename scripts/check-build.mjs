@@ -88,12 +88,17 @@ let checked = 0;
 for (const [path] of [...core.files, ...hosted.files]) {
   const url = docUrl(path.replace(/^docs\//, '').replace(/\.md$/, ''));
   const source = readFileSync(`dist${url}index.html`, 'utf8');
-  for (const [, href] of source.matchAll(/href="(\/docs\/[^"?]*)"/g)) {
-    const [target, fragment] = href.split('#');
+  for (const [, href] of source.matchAll(/href="(\/docs\/[^"?]*|#[^"]+)"/g)) {
+    const [pathPart, fragment] = href.split('#');
+    const target = pathPart || url;
     if (target.endsWith('.md')) { assert.ok(existsSync(`dist${target}`), href); continue; }
     const output = `dist${target.replace(/\/$/, '')}/index.html`;
     assert.ok(existsSync(output), `Broken link in ${url}: ${href}`);
-    if (fragment) assert.ok(readFileSync(output, 'utf8').includes(`id="${decodeURIComponent(fragment)}"`), `Missing anchor in ${url}: ${href}`);
+    if (fragment) {
+      const html = target === url ? source : readFileSync(output, 'utf8');
+      const id = decodeURIComponent(fragment);
+      assert.equal(html.split(` id="${id}"`).length - 1, 1, `Expected one anchor in ${url}: ${href}`);
+    }
     checked++;
   }
 }

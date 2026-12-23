@@ -101,6 +101,9 @@
           "slug": "configuration/fields/string"
         },
         {
+          "slug": "configuration/fields/color"
+        },
+        {
           "slug": "configuration/fields/text"
         },
         {
