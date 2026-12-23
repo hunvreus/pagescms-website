@@ -2,7 +2,10 @@
 import { DocsLayout } from 'reallysimpledocs/components';
 import { Content, getHeadings, frontmatter } from '../../../docs/reference.md';
 const page = { slug: 'reference', title: frontmatter.title, description: frontmatter.description, path: '/docs/reference/', markdownPath: '/docs/reference.md' };
+const headings = getHeadings()
+  .filter(h => h.depth === 2 || h.depth === 3)
+  .map(h => ({ ...h, id: h.slug }));
 ---
-<DocsLayout page={page} headings={getHeadings().filter(h => h.depth === 2 || h.depth === 3)}>
+<DocsLayout page={page} headings={headings}>
   <Content />
 </DocsLayout>
