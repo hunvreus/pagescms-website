@@ -171,10 +171,10 @@ See section 3.
 
 | Subprocessor | Purpose | Location | Transfer safeguard |
 | --- | --- | --- | --- |
-| Cloudflare, Inc. | Application hosting, database, background jobs and logs | The production database is in Cloudflare's Asia-Pacific region. Requests are handled in Cloudflare's [global network](https://www.cloudflare.com/network/). See [Cloudflare's subprocessors](https://www.cloudflare.com/subprocessors/). | [Cloudflare Customer DPA](https://www.cloudflare.com/cloudflare-customer-dpa/), including SCCs |
+| Cloudflare, Inc. | Application hosting, database, background jobs, logs and delivery of sign-in codes, collaborator invitations and service notifications by email | The production database is in Cloudflare's Asia-Pacific region. Requests are handled in Cloudflare's [global network](https://www.cloudflare.com/network/). See [Cloudflare's subprocessors](https://www.cloudflare.com/subprocessors/). | [Cloudflare Customer DPA](https://www.cloudflare.com/cloudflare-customer-dpa/), including SCCs |
 | OpenAI OpCo, LLC | Optional AI configuration generation | United States and the locations in [OpenAI's subprocessor list](https://openai.com/policies/sub-processor-list/) | [OpenAI Data Processing Addendum](https://openai.com/policies/data-processing-addendum/), including SCCs |
-| Plus Five Five, Inc. (Resend) | Sign-in code, invitation and notification emails | United States. See [Resend's subprocessors](https://resend.com/legal/subprocessors). | [Resend DPA](https://resend.com/legal/dpa), including SCCs |
+| Plus Five Five, Inc. (Resend) | Former email provider. Resend may retain past delivery records and is available as a backup. | United States. See [Resend's subprocessors](https://resend.com/legal/subprocessors). | [Resend DPA](https://resend.com/legal/dpa), including SCCs |
 
 The production database runs in an Asia-Pacific location. Pages CMS does not currently offer an EU data residency option.
 
-*Last updated: December 7, 2026*
+*Last updated: December 27, 2026*
