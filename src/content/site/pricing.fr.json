@@ -9,14 +9,18 @@
     "storage": "Stockage externe des médias",
     "workflows": "Workflows GitHub et actions par webhook",
     "integrations": "API REST et MCP",
-    "ai": "Générations de configuration par IA"
+    "ai": "Générations de configuration par IA",
+    "savedPages": "Ouvrir les pages enregistrées",
+    "livePreview": "Aperçu du site en direct",
+    "deployments": "État du déploiement",
+    "editMenu": "Menu de modification sur votre site"
   },
   "monthlyAllowance": "Quota mensuel",
   "higherAllowance": "Quota mensuel supérieur",
   "freeGenerations": "3 par compte",
   "proGenerations": "Aucun plafond total",
   "title": "Tarifs",
-  "description": "Démarrez gratuitement avec Pages CMS. Passez à Pro pour affiner les permissions et utiliser le stockage cloud, ou hébergez vous-même le cœur open source.",
+  "description": "Démarrez gratuitement avec Pages CMS. Pro ajoute l’aperçu du site en direct, les permissions détaillées et le stockage cloud. Vous pouvez aussi héberger la version open source.",
   "heading": "Commencez gratuitement.",
   "subheading": "Évoluez à votre rythme.",
   "intro": "Un éditeur simple pour votre projet, avec des tarifs clairs. Utilisez notre service hébergé ou hébergez Pages CMS vous-même.",
@@ -45,6 +49,7 @@
         "Recherche",
         "Médias dans Git",
         "Historique des versions",
+        "Ouvrir les pages enregistrées",
         "Quotas pour l’API, MCP et la configuration par IA",
         "Collaboration de base"
       ],
@@ -54,6 +59,9 @@
       "cta": "Choisir Pro",
       "items": [
         "Tout le contenu de Free",
+        "Aperçu du site en direct",
+        "État du déploiement",
+        "Menu de modification sur votre site",
         "Rôles personnalisés",
         "Permissions par branche",
         "Permissions par collection, fichier et média",

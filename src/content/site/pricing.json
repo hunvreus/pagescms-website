@@ -9,14 +9,18 @@
     "storage": "External cloud media storage",
     "workflows": "GitHub workflow and webhook actions",
     "integrations": "REST API & MCP",
-    "ai": "AI configuration generations"
+    "ai": "AI configuration generations",
+    "savedPages": "Open saved pages",
+    "livePreview": "Live website preview",
+    "deployments": "Deployment status",
+    "editMenu": "Edit menu on your website"
   },
   "monthlyAllowance": "Monthly allowance",
   "higherAllowance": "Higher monthly allowance",
   "freeGenerations": "3 per account",
   "proGenerations": "No total generation cap",
   "title": "Pricing",
-  "description": "Start free with Pages CMS. Add granular permissions and cloud storage with Pro, or self-host the open-source core.",
+  "description": "Start free with Pages CMS. Pro adds live website preview, granular permissions and cloud storage. You can also self-host the open-source core.",
   "heading": "Start free.",
   "subheading": "Grow on your terms.",
   "intro": "A simple editor for your project, without a complicated plan. Use our hosted service or run Pages CMS yourself.",
@@ -45,6 +49,7 @@
         "Search",
         "Git media",
         "Version history",
+        "Open saved pages",
         "API, MCP and AI setup allowances",
         "Basic collaborators"
       ],
@@ -54,6 +59,9 @@
       "cta": "Get Pro",
       "items": [
         "Everything in Free",
+        "Live website preview",
+        "Deployment status",
+        "Edit menu on your website",
         "Custom collaborator roles",
         "Branch permissions",
         "Collection, file and media permissions",

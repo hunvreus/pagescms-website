@@ -22,6 +22,19 @@ for (const [path, source] of [...core.files, ...hosted.files]) {
   }
 }
 const pricingPage = new JSDOM(readFileSync('dist/pricing/index.html', 'utf8')).window.document;
+const siteFeatures = [
+  ['Open saved pages', 'Included'],
+  ['Live website preview', 'Not included'],
+  ['Deployment status', 'Not included'],
+  ['Edit menu on your website', 'Not included'],
+];
+for (const [feature, free] of siteFeatures) {
+  const row = [...pricingPage.querySelectorAll('tbody tr')].find(item => item.querySelector('th')?.textContent.trim() === feature);
+  assert.ok(row, `Missing pricing row for ${feature}`);
+  const card = pricingPage.querySelectorAll('article')[free === 'Included' ? 0 : 1];
+  assert.ok([...card.querySelectorAll('li')].some(item => item.textContent.trim() === feature), `Missing plan benefit: ${feature}`);
+  assert.deepEqual([...row.querySelectorAll('td')].map(cell => cell.textContent.trim()), [free, 'Included'], feature);
+}
 const proLink = new URL(pricingPage.querySelector('[data-pro-link]').href);
 assert.equal(proLink.pathname, '/');
 assert.equal(proLink.searchParams.get('upgrade'), pricingPage.querySelector('input[name="billing-period"]:checked').value);
