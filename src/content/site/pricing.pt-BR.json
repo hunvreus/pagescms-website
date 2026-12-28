@@ -9,14 +9,18 @@
     "storage": "Armazenamento externo de mídia",
     "workflows": "Workflows do GitHub e ações por webhook",
     "integrations": "API REST e MCP",
-    "ai": "Gerações de configuração com IA"
+    "ai": "Gerações de configuração com IA",
+    "savedPages": "Abrir páginas salvas",
+    "livePreview": "Prévia do site em tempo real",
+    "deployments": "Status da implantação",
+    "editMenu": "Menu de edição no seu site"
   },
   "monthlyAllowance": "Cota mensal",
   "higherAllowance": "Cota mensal ampliada",
   "freeGenerations": "3 por conta",
   "proGenerations": "Sem limite total de gerações",
   "title": "Preços",
-  "description": "Comece a usar o Pages CMS de graça. Tenha permissões detalhadas e armazenamento em nuvem com o Pro ou hospede você mesmo o núcleo de código aberto.",
+  "description": "Comece grátis com o Pages CMS. O Pro inclui prévia do site em tempo real, permissões detalhadas e armazenamento em nuvem. Você também pode hospedar a versão de código aberto.",
   "heading": "Comece de graça.",
   "subheading": "Cresça no seu ritmo.",
   "intro": "Um editor simples para seu projeto, com planos fáceis de entender. Use nosso serviço hospedado ou hospede o Pages CMS por conta própria.",
@@ -45,6 +49,7 @@
         "Busca",
         "Mídia no Git",
         "Histórico de versões",
+        "Abrir páginas salvas",
         "Cotas de API, MCP e configuração com IA",
         "Colaboração básica"
       ],
@@ -54,6 +59,9 @@
       "cta": "Assinar o Pro",
       "items": [
         "Tudo do Free",
+        "Prévia do site em tempo real",
+        "Status da implantação",
+        "Menu de edição no seu site",
         "Funções personalizadas para colaboradores",
         "Permissões por branch",
         "Permissões por coleção, arquivo e mídia",

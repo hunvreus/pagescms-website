@@ -9,14 +9,18 @@
     "storage": "Externer Cloud-Speicher für Medien",
     "workflows": "GitHub-Workflows und Webhook-Aktionen",
     "integrations": "REST-API und MCP",
-    "ai": "KI-generierte Konfigurationen"
+    "ai": "KI-generierte Konfigurationen",
+    "savedPages": "Gespeicherte Seiten öffnen",
+    "livePreview": "Live-Vorschau der Website",
+    "deployments": "Deployment-Status",
+    "editMenu": "Bearbeitungsmenü auf deiner Website"
   },
   "monthlyAllowance": "Monatliches Kontingent",
   "higherAllowance": "Höheres monatliches Kontingent",
   "freeGenerations": "3 pro Konto",
   "proGenerations": "Keine Gesamtobergrenze",
   "title": "Preise",
-  "description": "Starte kostenlos mit Pages CMS. Pro bietet detaillierte Berechtigungen und Cloud-Speicher. Den quelloffenen Kern kannst du auch selbst hosten.",
+  "description": "Starte kostenlos mit Pages CMS. Pro bietet eine Live-Vorschau deiner Website, detaillierte Berechtigungen und Cloud-Speicher. Du kannst die Open-Source-Version auch selbst hosten.",
   "heading": "Kostenlos starten.",
   "subheading": "Im eigenen Tempo wachsen.",
   "intro": "Ein einfacher Editor für dein Projekt mit übersichtlichen Tarifen. Nutze unseren Dienst oder hoste Pages CMS selbst.",
@@ -45,6 +49,7 @@
         "Suche",
         "Medien in Git",
         "Versionsverlauf",
+        "Gespeicherte Seiten öffnen",
         "Kontingente für API, MCP und KI-Einrichtung",
         "Einfache Zusammenarbeit"
       ],
@@ -54,6 +59,9 @@
       "cta": "Pro wählen",
       "items": [
         "Alles aus Free",
+        "Live-Vorschau der Website",
+        "Deployment-Status",
+        "Bearbeitungsmenü auf deiner Website",
         "Eigene Rollen für Mitwirkende",
         "Branch-Berechtigungen",
         "Rechte für Sammlungen, Dateien und Medien",

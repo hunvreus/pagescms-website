@@ -9,14 +9,18 @@
     "storage": "外部云媒体存储",
     "workflows": "GitHub 工作流和 Webhook 操作",
     "integrations": "REST API 和 MCP",
-    "ai": "AI 配置生成"
+    "ai": "AI 配置生成",
+    "savedPages": "打开已保存的页面",
+    "livePreview": "网站实时预览",
+    "deployments": "部署状态",
+    "editMenu": "网站上的编辑菜单"
   },
   "monthlyAllowance": "每月额度",
   "higherAllowance": "更高的每月额度",
   "freeGenerations": "每个账户 3 次",
   "proGenerations": "无累计生成次数上限",
   "title": "价格",
-  "description": "免费开始使用 Pages CMS。升级 Pro 可使用细粒度权限和云存储，也可自行部署开源核心版。",
+  "description": "免费开始使用 Pages CMS。Pro 提供网站实时预览、细粒度权限和云存储。你也可以自行部署开源核心版。",
   "heading": "免费起步。",
   "subheading": "按需升级。",
   "intro": "为项目选一个简单的编辑器和清晰的套餐。你可以使用托管服务，也可以自行部署 Pages CMS。",
@@ -45,6 +49,7 @@
         "搜索",
         "Git 媒体管理",
         "版本历史",
+        "打开已保存的页面",
         "API、MCP 和 AI 配置额度",
         "基础协作"
       ],
@@ -54,6 +59,9 @@
       "cta": "选择 Pro",
       "items": [
         "Free 套餐的全部功能",
+        "网站实时预览",
+        "部署状态",
+        "网站上的编辑菜单",
         "自定义协作者角色",
         "分支权限",
         "集合、文件和媒体权限",
