@@ -4,6 +4,7 @@ import Hero from '../components/Hero.astro';
 import AcmeAppDemo from '../components/AcmeAppDemo.astro';
 import CommunityLogos from '../components/CommunityLogos.astro';
 import FeatureGrid from '../components/FeatureGrid.astro';
+import BlockAction from '../components/BlockAction.astro';
 import FAQ from '../components/FAQ.astro';
 import ClosingCTA from '../components/ClosingCTA.astro';
 import { breadcrumbs, faqPage } from '../lib/structured-data.js';
@@ -12,7 +13,8 @@ const questions = [
   { question: 'Does the client need a GitHub account?', answer: 'No. A project manager invites them by email under Collaborators. They sign in with that address. Email invitations are free.' },
   { question: 'Who owns the repository?', answer: 'It stays with the GitHub account or organization that owns it. If the client needs to own the site from day one, use their organization and give your developers write access.' },
   { question: 'Can a client pay for their own project?', answer: 'Yes. A client with collaborator access can start a subscription. The person who pays manages invoices. A project manager can take over an existing subscription under Admin → Billing. Paying does not grant repository access.' },
-  { question: 'Can my developers review every change?', answer: 'On Pro, restrict the client’s role to a draft branch. Saves commit there. Your team can open a pull request in GitHub, check the deploy preview if your host provides one, and merge when ready.' },
+  { question: 'Can my developers review every change?', answer: 'Yes. On Pro, restrict the client’s collaborator role to a draft branch and require pull request reviews in GitHub before merging into your production branch. Anyone with GitHub write access keeps full manager access in Pages CMS.' },
+  { question: 'What happens when a client leaves the agency?', answer: 'If the client owns the repository, their project stays in place. Have a client manager check access and take over billing if needed. Remove agency collaborators in Pages CMS and revoke your team’s GitHub access. Your other client projects keep their settings and subscriptions.' },
   { question: 'What happens if we cancel Pro?', answer: 'The project returns to Free at the end of the paid period. Existing restrictions stay in force. Managers can remove collaborators, but changing roles or assignments requires Pro.' },
 ];
 const heading = 'mx-auto max-w-3xl text-center text-3xl font-medium leading-tight tracking-tight sm:text-4xl';
@@ -35,6 +37,30 @@ const heading = 'mx-auto max-w-3xl text-center text-3xl font-medium leading-tigh
       { title: 'The client manages all content', text: 'Free includes email invitations. By default collaborators can edit all configured content and media and run configured actions on every branch. They don’t need GitHub access.', preview: 'collaborators', previewProps: { role: 'Full access' }, link: { href: '/docs/guides/collaborators/#what-collaborators-can-do', label: 'Check default access' } },
       { title: 'The writer only edits posts', badge: 'Pro', text: 'Create a writer role. Allow View and Edit for Posts, leave other resources unchecked and restrict it to the draft branch. Replace Full access with this role when inviting the writer.', preview: 'permissions', previewProps: { postsOnly: true }, link: { href: '/docs/guides/roles/', label: 'Set up a writer role' } }
     ]} />
+  <section class="mx-auto max-w-3xl pb-20 sm:pb-32" aria-labelledby="client-sites">
+    <h2 id="client-sites" class:list={[heading, "text-balance"]}>12 client sites. Two need Pro.</h2>
+    <p class="mx-auto mt-5 max-w-xl text-center text-base leading-relaxed text-muted-foreground">
+      In this example, each client owns a GitHub repository and gives your developers write access. Reuse the same <code>.pages.yml</code> for similar sites and invite each client only to their own project.
+    </p>
+    <div class="mt-10 divide-y border-y">
+      <article class="grid gap-2 py-6 sm:grid-cols-[12rem_1fr] sm:gap-6">
+        <h3 class="text-lg font-medium">10 sites on Free</h3>
+        <p class="leading-relaxed text-muted-foreground">Each client can edit all configured content on every branch. A café owner updates the menu on <code>main</code> and the site’s existing deployment workflow publishes it.</p>
+      </article>
+      <article class="grid gap-2 py-6 sm:grid-cols-[12rem_1fr] sm:gap-6">
+        <h3 class="text-lg font-medium">A magazine on Pro</h3>
+        <p class="leading-relaxed text-muted-foreground">The agency pays US$29 a month. Writers can only edit existing posts on <code>draft</code>. Your developer opens a pull request in GitHub, checks the host’s deploy preview and merges into <code>main</code> to publish.</p>
+      </article>
+      <article class="grid gap-2 py-6 sm:grid-cols-[12rem_1fr] sm:gap-6">
+        <h3 class="text-lg font-medium">A hotel on Pro</h3>
+        <p class="leading-relaxed text-muted-foreground">The hotel pays US$29 a month directly. Its events team can update the calendar on <code>main</code> while room rates stay locked. The hotel gets its own invoices.</p>
+      </article>
+    </div>
+    <div class="mt-6 flex flex-wrap items-center justify-between gap-4">
+      <p class="font-medium">US$58 a month across all 12 sites.</p>
+      <BlockAction href="/pricing/">Compare plans</BlockAction>
+    </div>
+  </section>
   <section class="mx-auto max-w-3xl" aria-labelledby="agency-questions">
     <h2 id="agency-questions" class:list={[heading, 'mb-10']}>Questions about client projects.</h2>
     <FAQ items={questions} label="Client projects" />

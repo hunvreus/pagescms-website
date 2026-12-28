@@ -385,7 +385,15 @@ for (const slug of [...frameworkIds.map(id => id + '-cms'), 'agencies']) {
   for (const link of guide.querySelectorAll('main a.btn[href^="/"]')) {
     assert.ok(exported.includes('](' + origin + link.getAttribute('href') + ')'), link.outerHTML);
   }
-  if (slug !== 'agencies') {
+  if (slug === 'agencies') {
+    const example = guide.querySelector('section[aria-labelledby="client-sites"]');
+    checkLinkIcon(example.querySelector('a.btn[href="/pricing/"]'));
+    for (const copy of [example.textContent, exported]) {
+      assert.ok(copy.includes('10 sites on Free'));
+      assert.ok(copy.includes('pull request in GitHub'));
+      assert.ok(copy.includes('US$58 a month across all 12 sites'));
+    }
+  } else {
     const ctas = guide.querySelectorAll('main [aria-labelledby="starter-title"] a.btn');
     assert.equal(ctas.length, 3);
     assert.ok(ctas[0].matches('[data-size="lg"]:not([data-variant])'));
