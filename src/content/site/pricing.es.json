@@ -11,7 +11,7 @@
     "integrations": "API REST y MCP",
     "ai": "Generación de configuración con IA",
     "savedPages": "Abrir páginas guardadas",
-    "livePreview": "Vista previa en vivo del sitio",
+    "livePreview": "Vista previa en vivo",
     "deployments": "Estado del despliegue",
     "editMenu": "Menú de edición en tu sitio"
   },
@@ -50,6 +50,7 @@
         "Archivos multimedia en Git",
         "Historial de versiones",
         "Abrir páginas guardadas",
+        "Menú de edición en tu sitio",
         "Cuotas para la API, MCP y la configuración con IA",
         "Colaboración básica"
       ],
@@ -59,9 +60,8 @@
       "cta": "Elegir Pro",
       "items": [
         "Todo lo incluido en Free",
-        "Vista previa en vivo del sitio",
+        "Vista previa en vivo",
         "Estado del despliegue",
-        "Menú de edición en tu sitio",
         "Roles personalizados de colaborador",
         "Permisos por rama",
         "Permisos por colección, archivo y biblioteca multimedia",

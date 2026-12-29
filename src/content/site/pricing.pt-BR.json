@@ -11,7 +11,7 @@
     "integrations": "API REST e MCP",
     "ai": "Gerações de configuração com IA",
     "savedPages": "Abrir páginas salvas",
-    "livePreview": "Prévia do site em tempo real",
+    "livePreview": "Prévia ao vivo",
     "deployments": "Status da implantação",
     "editMenu": "Menu de edição no seu site"
   },
@@ -50,6 +50,7 @@
         "Mídia no Git",
         "Histórico de versões",
         "Abrir páginas salvas",
+        "Menu de edição no seu site",
         "Cotas de API, MCP e configuração com IA",
         "Colaboração básica"
       ],
@@ -59,9 +60,8 @@
       "cta": "Assinar o Pro",
       "items": [
         "Tudo do Free",
-        "Prévia do site em tempo real",
+        "Prévia ao vivo",
         "Status da implantação",
-        "Menu de edição no seu site",
         "Funções personalizadas para colaboradores",
         "Permissões por branch",
         "Permissões por coleção, arquivo e mídia",

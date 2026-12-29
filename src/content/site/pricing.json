@@ -11,9 +11,9 @@
     "integrations": "REST API & MCP",
     "ai": "AI configuration generations",
     "savedPages": "Open saved pages",
-    "livePreview": "Live website preview",
+    "livePreview": "Live preview",
     "deployments": "Deployment status",
-    "editMenu": "Edit menu on your website"
+    "editMenu": "Admin menu on your website"
   },
   "monthlyAllowance": "Monthly allowance",
   "higherAllowance": "Higher monthly allowance",
@@ -50,6 +50,7 @@
         "Git media",
         "Version history",
         "Open saved pages",
+        "Admin menu on your website",
         "API, MCP and AI setup allowances",
         "Basic collaborators"
       ],
@@ -59,9 +60,8 @@
       "cta": "Get Pro",
       "items": [
         "Everything in Free",
-        "Live website preview",
+        "Live preview",
         "Deployment status",
-        "Edit menu on your website",
         "Custom collaborator roles",
         "Branch permissions",
         "Collection, file and media permissions",

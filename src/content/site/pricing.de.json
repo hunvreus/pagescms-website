@@ -11,7 +11,7 @@
     "integrations": "REST-API und MCP",
     "ai": "KI-generierte Konfigurationen",
     "savedPages": "Gespeicherte Seiten öffnen",
-    "livePreview": "Live-Vorschau der Website",
+    "livePreview": "Live-Vorschau",
     "deployments": "Deployment-Status",
     "editMenu": "Bearbeitungsmenü auf deiner Website"
   },
@@ -50,6 +50,7 @@
         "Medien in Git",
         "Versionsverlauf",
         "Gespeicherte Seiten öffnen",
+        "Bearbeitungsmenü auf deiner Website",
         "Kontingente für API, MCP und KI-Einrichtung",
         "Einfache Zusammenarbeit"
       ],
@@ -59,9 +60,8 @@
       "cta": "Pro wählen",
       "items": [
         "Alles aus Free",
-        "Live-Vorschau der Website",
+        "Live-Vorschau",
         "Deployment-Status",
-        "Bearbeitungsmenü auf deiner Website",
         "Eigene Rollen für Mitwirkende",
         "Branch-Berechtigungen",
         "Rechte für Sammlungen, Dateien und Medien",

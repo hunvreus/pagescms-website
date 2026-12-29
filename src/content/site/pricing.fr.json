@@ -11,7 +11,7 @@
     "integrations": "API REST et MCP",
     "ai": "Générations de configuration par IA",
     "savedPages": "Ouvrir les pages enregistrées",
-    "livePreview": "Aperçu du site en direct",
+    "livePreview": "Aperçu en direct",
     "deployments": "État du déploiement",
     "editMenu": "Menu de modification sur votre site"
   },
@@ -50,6 +50,7 @@
         "Médias dans Git",
         "Historique des versions",
         "Ouvrir les pages enregistrées",
+        "Menu de modification sur votre site",
         "Quotas pour l’API, MCP et la configuration par IA",
         "Collaboration de base"
       ],
@@ -59,9 +60,8 @@
       "cta": "Choisir Pro",
       "items": [
         "Tout le contenu de Free",
-        "Aperçu du site en direct",
+        "Aperçu en direct",
         "État du déploiement",
-        "Menu de modification sur votre site",
         "Rôles personnalisés",
         "Permissions par branche",
         "Permissions par collection, fichier et média",
