@@ -1,0 +1,74 @@
+---
+import { siteCopy } from '../lib/site-copy';
+import demo from '../content/acme-demo.json';
+import BlockAction from './BlockAction.astro';
+
+const { home, pricing, locale } = siteCopy(Astro.url.pathname);
+const copy = home.website;
+const labels = demo.labels[locale];
+const covers = demo.articles.slice(0, 4);
+const [article] = covers;
+const cards = [
+  { title: pricing.features.editMenu, plan: 'Free', text: copy.menu, guide: 'admin-menu', link: copy.menuLink },
+  { title: pricing.features.deployments, plan: 'Pro', text: copy.status, guide: 'deployment-status', link: copy.statusLink },
+];
+---
+<article class="grid min-w-0 border-b sm:col-span-2 md:grid-cols-2 lg:col-span-6" data-live-preview>
+  <div class="flex min-w-0 flex-col items-start justify-center p-6 sm:p-8">
+    <div class="flex items-center gap-2">
+      <h3 class="text-xl font-medium leading-tight tracking-tight">{pricing.features.livePreview}</h3>
+      <span class="badge border-transparent bg-ring/15 text-ring">Pro</span>
+    </div>
+    <p class="mt-3 text-sm leading-relaxed text-muted-foreground">{copy.preview}</p>
+    <div class="my-6 w-full space-y-4" data-markdown-exclude>
+      <label class="block text-sm font-medium">{labels.title}
+        <input class="input mt-2 w-full max-md:min-h-10" value={article.title[locale]} maxlength="90" autocomplete="off" data-title />
+      </label>
+      <fieldset class="min-w-0">
+        <legend class="mb-2 text-sm font-medium">{labels.cover}</legend>
+        <div class="flex gap-2">
+          {covers.map((item, i) => (
+            <label class="min-w-0 cursor-pointer">
+              <input class="peer sr-only" type="radio" name="demo-cover" value={'/demo/acme/' + item.image} checked={i === 0} aria-label={item.title[locale]} />
+              <img loading="lazy" src={'/demo/acme/' + item.image} alt="" width="60" height="48" class="h-12 w-15 rounded-md object-cover ring-offset-background peer-checked:ring-2 peer-checked:ring-ring peer-checked:ring-offset-2 peer-focus-visible:outline-2 peer-focus-visible:outline-offset-4" />
+            </label>
+          ))}
+        </div>
+      </fieldset>
+    </div>
+    <BlockAction href="/docs/guides/website-preview/">{copy.previewLink}</BlockAction>
+  </div>
+  <div class="flex min-w-0 items-center bg-muted/50 p-5 sm:p-8 md:border-l" data-markdown-exclude>
+    <div class="w-full overflow-hidden rounded-lg border bg-background shadow-sm">
+      <img loading="lazy" src={'/demo/acme/' + article.image} alt="" width="640" height="320" class="aspect-[2/1] w-full object-cover" data-cover />
+      <div class="p-5 sm:p-6">
+        <p class="font-serif text-2xl leading-tight tracking-tight wrap-anywhere sm:text-3xl" data-headline>{article.title[locale]}</p>
+        <p class="mt-2 text-sm text-muted-foreground">{article.description[locale]}</p>
+      </div>
+    </div>
+  </div>
+</article>
+{cards.map((card, index) => (
+  <article class:list={['flex min-w-0 flex-col items-start border-b p-6 sm:p-8 lg:col-span-3', index && 'sm:border-l']}>
+    <div class="flex items-center gap-2">
+      <h3 class="font-medium">{card.title}</h3>
+      <span class:list={['badge', card.plan === 'Pro' && 'border-transparent bg-ring/15 text-ring']}>{card.plan}</span>
+    </div>
+    <p class="mt-3 mb-5 text-sm leading-relaxed text-muted-foreground">{card.text}</p>
+    <BlockAction class="mt-auto" href={'/docs/guides/' + card.guide + '/'}>{card.link}</BlockAction>
+  </article>
+))}
+<script>
+  for (const demo of document.querySelectorAll('[data-live-preview]')) {
+    const title = demo.querySelector<HTMLInputElement>('[data-title]')!;
+    const headline = demo.querySelector<HTMLElement>('[data-headline]')!;
+    const image = demo.querySelector<HTMLImageElement>('[data-cover]')!;
+    function update() {
+      headline.textContent = title.value;
+      const cover = demo.querySelector<HTMLInputElement>('input:checked')!;
+      if (image.getAttribute('src') !== cover.value) image.src = cover.value;
+    }
+    demo.addEventListener('input', update);
+    update();
+  }
+</script>

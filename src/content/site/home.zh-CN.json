@@ -85,20 +85,12 @@
       "text": "提前准备文章和更新，选择上线时间。按计划发布，无需每次守在电脑前。"
     },
     {
-      "title": "实时预览",
-      "text": "边编辑边查看内容在网站上的效果。在发布前检查整个页面。"
-    },
-    {
       "title": "GitHub Enterprise",
       "text": "连接组织的 GitHub Enterprise 实例上的仓库，在现有代码、基础设施和访问策略下管理内容。"
     },
     {
       "title": "团队管理",
       "text": "将成员分组并管理共享权限，方便同事加入项目，也方便更新成员名单。"
-    },
-    {
-      "title": "构建与部署集成",
-      "text": "连接 Cloudflare、Netlify、Next.js 等构建系统，在编辑内容时查看构建状态和部署反馈。"
     }
   ],
   "faqs": [
@@ -138,5 +130,14 @@
   "languageSuggestion": "此页面也有简体中文版。",
   "languageSuggestionDismiss": "关闭",
   "languageSuggestionLink": "查看简体中文版",
-  "copyManually": "复制下方提示词，在 Codex 或 Claude Code 中打开仓库，然后粘贴到对话框中。"
+  "copyManually": "复制下方提示词，在 Codex 或 Claude Code 中打开仓库，然后粘贴到对话框中。",
+  "website": {
+    "label": "网站",
+    "preview": "保存前即可查看更改在网站上的效果。试着修改标题或更换封面。",
+    "previewLink": "设置实时预览",
+    "menu": "在页面网址末尾加上 #admin，选择“Edit this page”即可在 Pages CMS 中打开对应的内容。",
+    "menuLink": "设置菜单",
+    "status": "查看 GitHub 报告的部署状态，了解更改已上线、正在部署还是部署失败。",
+    "statusLink": "连接 GitHub Deployments"
+  }
 }

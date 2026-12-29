@@ -67,7 +67,13 @@ export function mountAcmeDemo(root: HTMLElement) {
     frame = requestAnimationFrame(tick);
   }
   function start() { previous = 0; if (visible && !reduced.matches && !frame) frame = requestAnimationFrame(tick); }
-  new ResizeObserver(resize).observe(root);
+  // Updating the observed height inside the callback causes a resize loop in WebKit.
+  let lastWidth = root.clientWidth;
+  new ResizeObserver(() => {
+    if (root.clientWidth === lastWidth) return;
+    lastWidth = root.clientWidth;
+    requestAnimationFrame(resize);
+  }).observe(root);
   new IntersectionObserver(([entry]) => { visible = entry.isIntersecting; start(); }, {threshold: .1}).observe(root);
   reduced.addEventListener('change', () => { elapsed = 0; phase = -1; render(0); start(); });
   resize(); render(0);

@@ -492,6 +492,23 @@ for (const page of translatedPages) {
     const section = page.split('/')[1] || 'home';
     const suffix = lang.code === 'en' ? '' : '.' + lang.code;
     const copy = JSON.parse(readFileSync(`src/content/site/${section}${suffix}.json`, 'utf8'));
+    if (section === 'home') {
+      const page = new JSDOM(html).window.document;
+      const { features } = JSON.parse(readFileSync(`src/content/site/pricing${suffix}.json`, 'utf8'));
+      for (const [title, plan, guide] of [
+        [features.livePreview, 'Pro', 'website-preview'],
+        [features.editMenu, 'Free', 'admin-menu'],
+        [features.deployments, 'Pro', 'deployment-status'],
+      ]) {
+        const card = page.querySelector(`main a[href="/docs/guides/${guide}/"]`)?.closest('article');
+        assert.equal(card?.querySelector('h3')?.textContent, title, path);
+        assert.equal(card.querySelector('.badge')?.textContent, plan, path);
+        assert.ok(!copy.roadmap.some(item => item.title === title), title);
+      }
+      assert.ok(page.querySelector('[data-live-preview] input[data-title]'), path);
+      assert.ok(page.querySelector('[data-demo-sidebar="' + copy.website.label + '"]'), path);
+      page.defaultView.close();
+    }
     const title = section === 'home' ? copy.title : copy.title + ' | Pages CMS';
     assert.equal(document.title, title, path);
     for (const selector of ['meta[name="description"]', 'meta[property="og:description"]', 'meta[name="twitter:description"]']) {

@@ -85,20 +85,12 @@
       "text": "Préparez vos articles et mises à jour à l’avance, puis choisissez leur date de publication. Inutile d’être en ligne à chaque sortie."
     },
     {
-      "title": "Aperçus en direct",
-      "text": "Visualisez les modifications sur votre site pendant la rédaction. Vérifiez la page en contexte avant de publier."
-    },
-    {
       "title": "GitHub Enterprise",
       "text": "Connectez les dépôts de votre instance GitHub Enterprise. La rédaction s’intègre à votre code, à votre infrastructure et à vos règles d’accès."
     },
     {
       "title": "Gestion des équipes",
       "text": "Regroupez les personnes en équipes et gérez les accès partagés. Ajoutez des collègues aux projets et tenez les groupes à jour."
-    },
-    {
-      "title": "Intégrations de compilation et de déploiement",
-      "text": "Connectez Cloudflare, Netlify, Next.js ou d’autres systèmes. Suivez compilations et déploiements depuis votre environnement de rédaction."
     }
   ],
   "faqs": [
@@ -138,5 +130,14 @@
   "languageSuggestion": "Cette page est aussi disponible en français.",
   "languageSuggestionDismiss": "Ignorer",
   "languageSuggestionLink": "Voir en français",
-  "copyManually": "Copiez le prompt et collez-le dans Codex ou Claude Code après avoir ouvert votre dépôt."
+  "copyManually": "Copiez le prompt et collez-le dans Codex ou Claude Code après avoir ouvert votre dépôt.",
+  "website": {
+    "label": "Site web",
+    "preview": "Visualisez vos changements avant d’enregistrer. Essayez de modifier le titre ou de choisir une autre couverture.",
+    "previewLink": "Configurer l’aperçu",
+    "menu": "Ajoutez #admin à l’URL d’une page et choisissez « Edit this page » pour ouvrir l’entrée dans Pages CMS.",
+    "menuLink": "Configurer le menu",
+    "status": "Vérifiez si GitHub signale que le déploiement de vos modifications est terminé, en cours ou en échec.",
+    "statusLink": "Connecter GitHub Deployments"
+  }
 }

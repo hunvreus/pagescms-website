@@ -1,14 +1,14 @@
 ---
+import { siteCopy } from '../lib/site-copy';
 import acmeDemo from '../content/acme-demo.json';
 import { hugeicon } from '../lib/hugeicons.js';
 import MarkdownIt from 'markdown-it';
 import uiLabels from '../content/demo-ui.generated.json';
-import { siteRoute } from '../lib/site-locales.js';
 
 // Framework pages pass their own data (English only) in the same shape as acme-demo.json.
 interface Props { demo?: unknown }
 const demo = (Astro.props.demo ?? acmeDemo) as typeof acmeDemo;
-const locale = siteRoute(Astro.url.pathname).language.code as keyof typeof uiLabels;
+const { locale, home } = siteCopy(Astro.url.pathname);
 const ui = uiLabels[locale];
 const labels = demo.labels[locale];
 const dateFormat = new Intl.DateTimeFormat(locale, { dateStyle: 'medium', timeZone: 'UTC' });
@@ -23,7 +23,7 @@ const navGroups = [
   { label: ui.Media, items: [['folder', ui.Media]] },
   { label: ui.Admin, items: [
     ['settings', ui.Configuration], ['users', ui.Collaborators], ['user', ui['permissions.label.roles']],
-    ['cloud', ui['media-s3.label.storage']], ['code', ui['integrations.label.integrations']], ['billing', ui['billing.label.billing']],
+    ['website', home.website.label], ['cloud', ui['media-s3.label.storage']], ['code', ui['integrations.label.integrations']], ['billing', ui['billing.label.billing']],
   ] },
 ];
 ---
@@ -37,7 +37,7 @@ const navGroups = [
           <path d="M0,38.395c2.332-4.318,4.948-8.555,7.485-12.763c2.493,4.24,5.128,8.419,7.489,12.724C9.988,38.448,4.983,38.428,0,38.395z" fill="currentColor" />
         </svg>
       </svg><div class="min-w-0 flex-1 leading-tight"><p class="truncate font-medium">{demo.repo.split('/').at(-1)}</p><p class="text-xs text-muted-foreground">{demo.branch}</p></div><span class="text-muted-foreground"><Fragment set:html={hugeicon('sort','size-4')} /></span></div></div>
-      <nav class="min-h-0 flex-1 overflow-hidden">{navGroups.map(group=><section class="p-2">{group.label && <p class="flex h-8 items-center px-2 text-xs font-medium text-sidebar-foreground/70">{group.label}</p>}<div class="space-y-px">{group.items.map(([icon,label])=><div class:list={['flex h-8 items-center gap-2 rounded-md p-2 text-sm',label===labels.articles?'bg-sidebar-accent font-medium text-sidebar-accent-foreground':'font-normal']} data-demo-sidebar={label}><Fragment set:html={hugeicon(icon,'size-4 shrink-0')} />{label}</div>)}</div></section>)}</nav>
+      <nav class="min-h-0 flex-1 overflow-hidden">{navGroups.map(group=><section class="px-2 py-1">{group.label && <p class="flex h-8 items-center px-2 text-xs font-medium text-sidebar-foreground/70">{group.label}</p>}<div class="space-y-px">{group.items.map(([icon,label])=><div class:list={['flex h-8 items-center gap-2 rounded-md p-2 text-sm',label===labels.articles?'bg-sidebar-accent font-medium text-sidebar-accent-foreground':'font-normal']} data-demo-sidebar={label}><Fragment set:html={hugeicon(icon,'size-4 shrink-0')} />{label}</div>)}</div></section>)}</nav>
       <div class="flex h-[45px] shrink-0 items-center justify-between gap-2 border-t border-transparent p-2"><span class="flex size-7 items-center justify-center rounded-full"><img src="/previews/person-alex.jpg" alt="" class="size-6 rounded-full object-cover" width="24" height="24" /></span><span class="flex size-6 items-center justify-center rounded-md bg-muted-foreground/35 text-sidebar"><svg class="size-4" viewBox="0 0 24 24" aria-hidden="true"><path d="M0 4.8A4.8 4.8 0 0 1 4.8 0h7.212a4.8 4.8 0 0 1 3.394 1.406l7.188 7.188A4.8 4.8 0 0 1 24 11.988V19.2a4.8 4.8 0 0 1-4.8 4.8H4.8A4.8 4.8 0 0 1 0 19.2V4.8Z" fill="currentColor" /></svg></span></div>
     </aside>
     <div class="relative min-w-0 flex-1">

@@ -40,8 +40,10 @@ import Info from '@hugeicons/core-free-icons/InformationCircleIcon';
 import Star from '@hugeicons/core-free-icons/StarIcon';
 import Menu from '@hugeicons/core-free-icons/Menu01Icon';
 import Close from '@hugeicons/core-free-icons/Cancel01Icon';
+import AppWindowMacIcon from '@hugeicons/core-free-icons/AppWindowMacIcon';
 
 const icons = {
+  website: AppWindowMacIcon,
   book: Book,
   'checkmark-circle-02': CheckmarkCircle02,
   'delete': AppDeleteIcon,

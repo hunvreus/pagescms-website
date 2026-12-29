@@ -85,20 +85,12 @@
       "text": "Bereite Beiträge vor und lege fest, wann sie online gehen. So musst du nicht bei jeder Veröffentlichung anwesend sein."
     },
     {
-      "title": "Live-Vorschau",
-      "text": "Sieh schon beim Bearbeiten, wie Änderungen auf der Website aussehen. Prüfe die Seite vor der Veröffentlichung."
-    },
-    {
       "title": "GitHub Enterprise",
       "text": "Verbinde Repositories deiner GitHub-Enterprise-Instanz. Inhalte, Infrastruktur und Zugriffsregeln bleiben an einem Ort."
     },
     {
       "title": "Teamverwaltung",
       "text": "Organisiere Personen in Teams und verwalte gemeinsame Rechte. Füge Kollegen zu Projekten hinzu und halte Mitgliedschaften aktuell."
-    },
-    {
-      "title": "Build- und Deployment-Integrationen",
-      "text": "Binde Cloudflare, Netlify, Next.js und weitere Build-Systeme ein. Sieh Build-Status und Deployment-Rückmeldungen direkt im Redaktionsablauf."
     }
   ],
   "faqs": [
@@ -138,5 +130,14 @@
   "languageSuggestion": "Diese Seite ist auch auf Deutsch verfügbar.",
   "languageSuggestionDismiss": "Ausblenden",
   "languageSuggestionLink": "Auf Deutsch ansehen",
-  "copyManually": "Kopiere den Prompt und füge ihn bei geöffnetem Repository in Codex oder Claude Code ein."
+  "copyManually": "Kopiere den Prompt und füge ihn bei geöffnetem Repository in Codex oder Claude Code ein.",
+  "website": {
+    "label": "Website",
+    "preview": "Sieh dir Änderungen vor dem Speichern auf deiner Website an. Ändere hier den Titel oder wähle ein anderes Titelbild.",
+    "previewLink": "Live-Vorschau einrichten",
+    "menu": "Hänge #admin an die Seiten-URL an und wähle „Edit this page“, um den passenden Eintrag in Pages CMS zu öffnen.",
+    "menuLink": "Menü einrichten",
+    "status": "Sieh nach, ob GitHub deine Änderungen als veröffentlicht, in Bearbeitung oder fehlgeschlagen meldet.",
+    "statusLink": "GitHub Deployments verbinden"
+  }
 }

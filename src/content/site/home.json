@@ -84,20 +84,12 @@
       "text": "Prepare posts and updates ahead of time, then choose when they go live. Keep your publishing calendar moving without being online for every release."
     },
     {
-      "title": "Live previews",
-      "text": "See how content changes will look on your site while you edit. Check the page in context before publishing your update."
-    },
-    {
       "title": "GitHub Enterprise",
       "text": "Connect repositories on your organization’s GitHub Enterprise instance. Keep content editing alongside your existing code, infrastructure, and access policies."
     },
     {
       "title": "Team management",
       "text": "Organize people into teams and manage shared access. Make it easier to bring colleagues into projects and keep membership up to date."
-    },
-    {
-      "title": "Build & deploy integrations",
-      "text": "Connect Cloudflare, Netlify, Next.js, and other build systems. Bring build status and deployment feedback into your content editing workflow."
     }
   ],
   "faqs": [
@@ -137,5 +129,14 @@
   "languageSuggestion": "This page is also available in English.",
   "languageSuggestionDismiss": "Dismiss",
   "languageSuggestionLink": "View in English",
-  "copyManually": "Copy the prompt below and paste it into Codex or Claude Code with your repository open."
+  "copyManually": "Copy the prompt below and paste it into Codex or Claude Code with your repository open.",
+  "website": {
+    "label": "Website",
+    "preview": "See changes on your site before you save. Try editing the title or choosing a different cover below.",
+    "previewLink": "Set up live preview",
+    "menu": "Add #admin to a page URL, then choose Edit this page to open the matching entry in Pages CMS.",
+    "menuLink": "Set up the menu",
+    "status": "See when GitHub reports that your changes are live, still deploying or failed.",
+    "statusLink": "Connect GitHub Deployments"
+  }
 }

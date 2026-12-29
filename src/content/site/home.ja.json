@@ -85,20 +85,12 @@
       "text": "記事や更新を事前に用意し、公開日時を指定。公開時にオンラインで待機する必要がありません。"
     },
     {
-      "title": "ライブプレビュー",
-      "text": "編集中に変更がサイトでどう見えるかを確認し、公開前にページ全体をチェックできます。"
-    },
-    {
       "title": "GitHub Enterprise",
       "text": "組織の GitHub Enterprise にあるリポジトリを接続。既存のコード、インフラ、アクセスポリシーと一緒にコンテンツを管理できます。"
     },
     {
       "title": "チーム管理",
       "text": "メンバーをチームにまとめてアクセスを管理。プロジェクトへの追加やメンバーの更新がしやすくなります。"
-    },
-    {
-      "title": "ビルド・デプロイ連携",
-      "text": "Cloudflare、Netlify、Next.js などを接続。編集画面でビルド状況やデプロイ結果を確認できます。"
     }
   ],
   "faqs": [
@@ -138,5 +130,14 @@
   "languageSuggestion": "このページは日本語でもご覧いただけます。",
   "languageSuggestionDismiss": "閉じる",
   "languageSuggestionLink": "日本語で見る",
-  "copyManually": "以下のプロンプトをコピーし、Codex または Claude Code でリポジトリを開いて貼り付けてください。"
+  "copyManually": "以下のプロンプトをコピーし、Codex または Claude Code でリポジトリを開いて貼り付けてください。",
+  "website": {
+    "label": "ウェブサイト",
+    "preview": "保存する前にサイトで変更を確認できます。タイトルやカバー画像を変えてみましょう。",
+    "previewLink": "プレビューを設定",
+    "menu": "ページの URL に #admin を付けて「Edit this page」を選ぶと、該当する記事が Pages CMS で開きます。",
+    "menuLink": "メニューを設定",
+    "status": "GitHub が報告するデプロイ状況を確認できます。公開済み、処理中、失敗のいずれかがわかります。",
+    "statusLink": "GitHub Deployments を接続"
+  }
 }

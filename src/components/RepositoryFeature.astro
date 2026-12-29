@@ -1,5 +1,6 @@
 ---
 import { siteCopy } from '../lib/site-copy';
+import WebsiteFeatures from './WebsiteFeatures.astro';
 import AudienceSection from './AudienceSection.astro';
 import FeatureGrid from './FeatureGrid.astro';
 
@@ -23,5 +24,7 @@ const roadmap = home.roadmap;
   small={features}
   soon={roadmap}
   soonLabel={shared.soon}
-/>
+>
+  <WebsiteFeatures slot="featured" />
+</FeatureGrid>
 <AudienceSection />

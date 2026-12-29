@@ -85,20 +85,12 @@
       "text": "Prepara artículos y actualizaciones y elige cuándo se publican. Cumple tu calendario sin tener que conectarte en cada publicación."
     },
     {
-      "title": "Vistas previas en directo",
-      "text": "Comprueba cómo quedarán los cambios en el sitio mientras editas. Revisa la página en contexto antes de publicar."
-    },
-    {
       "title": "GitHub Enterprise",
       "text": "Conecta repositorios de la instancia de GitHub Enterprise de tu organización. Edita contenidos con la infraestructura, el código y las políticas de acceso que ya usas."
     },
     {
       "title": "Gestión de equipos",
       "text": "Agrupa a las personas en equipos y gestiona el acceso compartido. Incorpora compañeros a los proyectos y actualiza los miembros de cada grupo."
-    },
-    {
-      "title": "Integraciones de compilación y despliegue",
-      "text": "Conecta Cloudflare, Netlify, Next.js y otros sistemas. Consulta el estado de la compilación y el resultado del despliegue durante la edición."
     }
   ],
   "faqs": [
@@ -138,5 +130,14 @@
   "languageSuggestion": "Esta página también está disponible en español.",
   "languageSuggestionDismiss": "Descartar",
   "languageSuggestionLink": "Ver en español",
-  "copyManually": "Copia el prompt y pégalo en Codex o Claude Code con tu repositorio abierto."
+  "copyManually": "Copia el prompt y pégalo en Codex o Claude Code con tu repositorio abierto.",
+  "website": {
+    "label": "Sitio web",
+    "preview": "Ve los cambios en tu sitio antes de guardar. Prueba a editar el título o elegir otra portada.",
+    "previewLink": "Configurar la vista previa",
+    "menu": "Añade #admin a la URL de una página y elige «Edit this page» para abrir la entrada en Pages CMS.",
+    "menuLink": "Configurar el menú",
+    "status": "Consulta si GitHub indica que tus cambios ya están publicados, siguen en proceso o han fallado.",
+    "statusLink": "Conectar GitHub Deployments"
+  }
 }
