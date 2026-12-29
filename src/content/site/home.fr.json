@@ -10,7 +10,7 @@
   "editorTitle": "Un éditeur conçu pour vos contenus.",
   "teamTitle": "Invitez votre équipe et définissez ses droits.",
   "repositoryIntro": "Votre équipe dispose de formulaires, de texte enrichi et d’une médiathèque. Votre dépôt conserve son Markdown, sa compilation et son historique.",
-  "editorText": "Rédigez avec des champs structurés, du texte enrichi et des blocs réutilisables. Choisissez une image et enregistrez le tout dans le dépôt.",
+  "editorText": "Rédigez avec des champs structurés, du texte enrichi et des blocs réutilisables. Ouvrez les pages associées depuis le menu d’administration de votre site, même avec Hosted Free.",
   "teamText": "Invitez vos collègues par e-mail. Avec les rôles Pro, gérez leur accès aux contenus, médias, branches et actions.",
   "stars": "Des développeurs de ces entreprises nous ont attribué une étoile",
   "profile": "{name} — profil du développeur",
@@ -75,6 +75,8 @@
       "cta": "Découvrir la collaboration"
     }
   },
+  "livePreview": "Visualisez vos modifications sur votre site à mesure que vous écrivez, avant d’enregistrer ou de publier.",
+  "deploymentStatus": "Consultez GitHub Deployments dans l’éditeur pour savoir si le déploiement est terminé, en attente ou en échec.",
   "roadmap": [
     {
       "title": "GitLab et Forgejo",
@@ -85,20 +87,12 @@
       "text": "Préparez vos articles et mises à jour à l’avance, puis choisissez leur date de publication. Inutile d’être en ligne à chaque sortie."
     },
     {
-      "title": "Aperçus en direct",
-      "text": "Visualisez les modifications sur votre site pendant la rédaction. Vérifiez la page en contexte avant de publier."
-    },
-    {
       "title": "GitHub Enterprise",
       "text": "Connectez les dépôts de votre instance GitHub Enterprise. La rédaction s’intègre à votre code, à votre infrastructure et à vos règles d’accès."
     },
     {
       "title": "Gestion des équipes",
       "text": "Regroupez les personnes en équipes et gérez les accès partagés. Ajoutez des collègues aux projets et tenez les groupes à jour."
-    },
-    {
-      "title": "Intégrations de compilation et de déploiement",
-      "text": "Connectez Cloudflare, Netlify, Next.js ou d’autres systèmes. Suivez compilations et déploiements depuis votre environnement de rédaction."
     }
   ],
   "faqs": [

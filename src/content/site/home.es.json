@@ -10,7 +10,7 @@
   "editorTitle": "Un editor adaptado a tu contenido.",
   "teamTitle": "Invita a tu equipo y decide qué puede hacer.",
   "repositoryIntro": "Tu equipo dispone de formularios, texto enriquecido y una biblioteca multimedia. Tu repositorio conserva su Markdown, su proceso de compilación y su historial.",
-  "editorText": "Escribe con campos estructurados, texto enriquecido y bloques reutilizables. Elige una imagen y guarda directamente en el repositorio.",
+  "editorText": "Escribe con campos estructurados, texto enriquecido y bloques reutilizables. Abre las páginas vinculadas desde el menú de administración de tu sitio, incluso con Hosted Free.",
   "teamText": "Invita a tus colaboradores por correo. Usa los roles Pro para gestionar el acceso a contenidos, archivos multimedia, ramas y acciones.",
   "stars": "Desarrolladores de estas empresas nos han dado una estrella",
   "profile": "{name}: perfil de desarrollo",
@@ -75,6 +75,8 @@
       "cta": "Descubrir la colaboración"
     }
   },
+  "livePreview": "Ve los cambios en tu sitio mientras escribes, antes de guardar o publicar.",
+  "deploymentStatus": "Consulta GitHub Deployments desde el editor para ver si tus cambios ya están publicados, siguen pendientes o han fallado.",
   "roadmap": [
     {
       "title": "GitLab y Forgejo",
@@ -85,20 +87,12 @@
       "text": "Prepara artículos y actualizaciones y elige cuándo se publican. Cumple tu calendario sin tener que conectarte en cada publicación."
     },
     {
-      "title": "Vistas previas en directo",
-      "text": "Comprueba cómo quedarán los cambios en el sitio mientras editas. Revisa la página en contexto antes de publicar."
-    },
-    {
       "title": "GitHub Enterprise",
       "text": "Conecta repositorios de la instancia de GitHub Enterprise de tu organización. Edita contenidos con la infraestructura, el código y las políticas de acceso que ya usas."
     },
     {
       "title": "Gestión de equipos",
       "text": "Agrupa a las personas en equipos y gestiona el acceso compartido. Incorpora compañeros a los proyectos y actualiza los miembros de cada grupo."
-    },
-    {
-      "title": "Integraciones de compilación y despliegue",
-      "text": "Conecta Cloudflare, Netlify, Next.js y otros sistemas. Consulta el estado de la compilación y el resultado del despliegue durante la edición."
     }
   ],
   "faqs": [

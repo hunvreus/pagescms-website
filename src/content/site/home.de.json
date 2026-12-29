@@ -10,7 +10,7 @@
   "editorTitle": "Ein Editor für deine Inhalte.",
   "teamTitle": "Lade dein Team ein und lege seine Rechte fest.",
   "repositoryIntro": "Dein Team bekommt Formulare, Rich Text und eine Mediathek. Markdown, Build und Verlauf bleiben in deinem Repository.",
-  "editorText": "Strukturierte Felder, Rich Text und wiederverwendbare Inhaltsblöcke. Schreib einen Text, wähle ein Bild und speichere direkt im Repository.",
+  "editorText": "Schreibe mit strukturierten Feldern, Rich Text und wiederverwendbaren Blöcken. Öffne verknüpfte Seiten direkt über das Admin-Menü deiner Website, auch mit Hosted Free.",
   "teamText": "Lade Mitwirkende per E-Mail ein. Mit Pro-Rollen steuerst du den Zugriff auf Inhalte, Medien, Branches und Aktionen.",
   "stars": "GitHub-Sterne von Entwicklern bei",
   "profile": "{name} – Entwicklerprofil",
@@ -75,6 +75,8 @@
       "cta": "Zusammenarbeit entdecken"
     }
   },
+  "livePreview": "Sieh beim Schreiben direkt auf deiner Website, wie deine Änderungen aussehen, bevor du speicherst oder veröffentlichst.",
+  "deploymentStatus": "Prüfe im Editor über GitHub Deployments, ob deine Änderungen live sind, noch ausstehen oder fehlgeschlagen sind.",
   "roadmap": [
     {
       "title": "GitLab und Forgejo",
@@ -85,20 +87,12 @@
       "text": "Bereite Beiträge vor und lege fest, wann sie online gehen. So musst du nicht bei jeder Veröffentlichung anwesend sein."
     },
     {
-      "title": "Live-Vorschau",
-      "text": "Sieh schon beim Bearbeiten, wie Änderungen auf der Website aussehen. Prüfe die Seite vor der Veröffentlichung."
-    },
-    {
       "title": "GitHub Enterprise",
       "text": "Verbinde Repositories deiner GitHub-Enterprise-Instanz. Inhalte, Infrastruktur und Zugriffsregeln bleiben an einem Ort."
     },
     {
       "title": "Teamverwaltung",
       "text": "Organisiere Personen in Teams und verwalte gemeinsame Rechte. Füge Kollegen zu Projekten hinzu und halte Mitgliedschaften aktuell."
-    },
-    {
-      "title": "Build- und Deployment-Integrationen",
-      "text": "Binde Cloudflare, Netlify, Next.js und weitere Build-Systeme ein. Sieh Build-Status und Deployment-Rückmeldungen direkt im Redaktionsablauf."
     }
   ],
   "faqs": [

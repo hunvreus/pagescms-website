@@ -10,7 +10,7 @@
   "editorTitle": "让编辑器适应你的内容。",
   "teamTitle": "邀请成员，自由分配权限。",
   "repositoryIntro": "团队可以使用表单、富文本和媒体库。Markdown 文件、构建流程和历史记录都保留在仓库中。",
-  "editorText": "使用结构化字段、富文本和可复用的内容块来写作。选好图片，直接保存到仓库。",
+  "editorText": "使用结构化字段、富文本和可复用的内容块写作。即使使用 Hosted Free，也能从网站管理菜单直接打开关联页面进行编辑。",
   "teamText": "通过电子邮件邀请成员。使用 Pro 角色控制内容、媒体、分支和操作的访问权限。",
   "stars": "来自这些公司的开发者在 GitHub 上为我们点了星",
   "profile": "{name} 的开发者主页",
@@ -75,6 +75,8 @@
       "cta": "了解协作功能"
     }
   },
+  "livePreview": "边写边看更改在网站上的效果，无需先保存或发布。",
+  "deploymentStatus": "在编辑器中查看 GitHub Deployments，确认更改已上线、仍在等待还是部署失败。",
   "roadmap": [
     {
       "title": "GitLab 和 Forgejo",
@@ -85,20 +87,12 @@
       "text": "提前准备文章和更新，选择上线时间。按计划发布，无需每次守在电脑前。"
     },
     {
-      "title": "实时预览",
-      "text": "边编辑边查看内容在网站上的效果。在发布前检查整个页面。"
-    },
-    {
       "title": "GitHub Enterprise",
       "text": "连接组织的 GitHub Enterprise 实例上的仓库，在现有代码、基础设施和访问策略下管理内容。"
     },
     {
       "title": "团队管理",
       "text": "将成员分组并管理共享权限，方便同事加入项目，也方便更新成员名单。"
-    },
-    {
-      "title": "构建与部署集成",
-      "text": "连接 Cloudflare、Netlify、Next.js 等构建系统，在编辑内容时查看构建状态和部署反馈。"
     }
   ],
   "faqs": [

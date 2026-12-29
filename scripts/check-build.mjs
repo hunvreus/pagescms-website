@@ -492,6 +492,16 @@ for (const page of translatedPages) {
     const section = page.split('/')[1] || 'home';
     const suffix = lang.code === 'en' ? '' : '.' + lang.code;
     const copy = JSON.parse(readFileSync(`src/content/site/${section}${suffix}.json`, 'utf8'));
+    if (section === 'home') {
+      const page = new JSDOM(html).window.document;
+      const { features } = JSON.parse(readFileSync(`src/content/site/pricing${suffix}.json`, 'utf8'));
+      const cards = [...page.querySelectorAll('main article')];
+      for (const title of [features.livePreview, features.deployments]) {
+        const matching = cards.filter(card => card.querySelector('h3')?.textContent === title);
+        assert.deepEqual(matching.map(card => card.querySelector('.badge')?.textContent), ['Pro'], path);
+      }
+      page.defaultView.close();
+    }
     const title = section === 'home' ? copy.title : copy.title + ' | Pages CMS';
     assert.equal(document.title, title, path);
     for (const selector of ['meta[name="description"]', 'meta[property="og:description"]', 'meta[name="twitter:description"]']) {

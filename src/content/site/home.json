@@ -10,7 +10,7 @@
   "editorTitle": "An editor built around your content.",
   "teamTitle": "Bring your team. Choose what they can do.",
   "repositoryIntro": "Your team gets forms, rich text and a media library. Your repo keeps its Markdown, its build and its history.",
-  "editorText": "Structured fields, rich text, and reusable content blocks. Write, pick an image, and save it straight to your repository.",
+  "editorText": "Write with structured fields, rich text and reusable blocks. Open any mapped page in the editor from your site’s admin menu, even on Hosted Free.",
   "teamText": "Invite people by email. Use Pro roles to control access to content, media, branches, and actions.",
   "stars": "Starred by developers at",
   "profile": "{name} — developer profile",
@@ -74,6 +74,8 @@
       "cta": "Hand off a client site"
     }
   },
+  "livePreview": "See your edits on your site as you type, before you save or publish.",
+  "deploymentStatus": "Check GitHub Deployments from the editor to see whether your changes are live, pending or failed.",
   "roadmap": [
     {
       "title": "GitLab & Forgejo",
@@ -84,20 +86,12 @@
       "text": "Prepare posts and updates ahead of time, then choose when they go live. Keep your publishing calendar moving without being online for every release."
     },
     {
-      "title": "Live previews",
-      "text": "See how content changes will look on your site while you edit. Check the page in context before publishing your update."
-    },
-    {
       "title": "GitHub Enterprise",
       "text": "Connect repositories on your organization’s GitHub Enterprise instance. Keep content editing alongside your existing code, infrastructure, and access policies."
     },
     {
       "title": "Team management",
       "text": "Organize people into teams and manage shared access. Make it easier to bring colleagues into projects and keep membership up to date."
-    },
-    {
-      "title": "Build & deploy integrations",
-      "text": "Connect Cloudflare, Netlify, Next.js, and other build systems. Bring build status and deployment feedback into your content editing workflow."
     }
   ],
   "faqs": [

@@ -10,7 +10,7 @@
   "editorTitle": "Um editor feito para o seu conteúdo.",
   "teamTitle": "Convide sua equipe e defina o que cada pessoa pode fazer.",
   "repositoryIntro": "Sua equipe ganha formulários, texto rico e uma biblioteca de mídia. O Markdown, o processo de build e o histórico continuam no repositório.",
-  "editorText": "Escreva com campos estruturados, texto rico e blocos reutilizáveis. Escolha uma imagem e salve tudo direto no repositório.",
+  "editorText": "Escreva com campos estruturados, texto rico e blocos reutilizáveis. Abra páginas vinculadas pelo menu de administração do seu site, mesmo no Hosted Free.",
   "teamText": "Convide colaboradores por e-mail. Com as funções Pro, controle o acesso a conteúdo, mídia, branches e ações.",
   "stars": "Desenvolvedores destas empresas deram uma estrela no GitHub",
   "profile": "{name} — perfil de desenvolvimento",
@@ -75,6 +75,8 @@
       "cta": "Conhecer a colaboração"
     }
   },
+  "livePreview": "Veja as alterações no site enquanto digita, antes de salvar ou publicar.",
+  "deploymentStatus": "Consulte o GitHub Deployments no editor para saber se as alterações estão no ar, pendentes ou se houve uma falha.",
   "roadmap": [
     {
       "title": "GitLab e Forgejo",
@@ -85,20 +87,12 @@
       "text": "Prepare artigos e atualizações com antecedência e escolha a hora de publicar. Siga seu calendário sem precisar estar online a cada publicação."
     },
     {
-      "title": "Prévia ao vivo",
-      "text": "Veja como as alterações aparecem no site enquanto edita. Confira a página no contexto antes de publicar."
-    },
-    {
       "title": "GitHub Enterprise",
       "text": "Conecte repositórios da instância GitHub Enterprise da sua organização. Gerencie conteúdo junto do código, da infraestrutura e das políticas de acesso que você já usa."
     },
     {
       "title": "Gestão de equipes",
       "text": "Organize as pessoas em equipes e gerencie o acesso compartilhado. Adicione colegas aos projetos e mantenha a lista de membros atualizada."
-    },
-    {
-      "title": "Integrações de build e deploy",
-      "text": "Conecte Cloudflare, Netlify, Next.js e outros sistemas. Acompanhe o build e os resultados do deploy durante a edição."
     }
   ],
   "faqs": [
