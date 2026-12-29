@@ -50,6 +50,7 @@
         "Médias dans Git",
         "Historique des versions",
         "Ouvrir les pages enregistrées",
+        "Menu de modification sur votre site",
         "Quotas pour l’API, MCP et la configuration par IA",
         "Collaboration de base"
       ],
@@ -61,7 +62,6 @@
         "Tout le contenu de Free",
         "Aperçu du site en direct",
         "État du déploiement",
-        "Menu de modification sur votre site",
         "Rôles personnalisés",
         "Permissions par branche",
         "Permissions par collection, fichier et média",

@@ -26,7 +26,7 @@ const siteFeatures = [
   ['Open saved pages', 'Included'],
   ['Live website preview', 'Not included'],
   ['Deployment status', 'Not included'],
-  ['Edit menu on your website', 'Not included'],
+  ['Admin menu on your website', 'Included'],
 ];
 for (const [feature, free] of siteFeatures) {
   const row = [...pricingPage.querySelectorAll('tbody tr')].find(item => item.querySelector('th')?.textContent.trim() === feature);
@@ -57,6 +57,16 @@ assert.match(free, /<a href="https:\/\/(?:staging-app\.pages-cms\.workers\.dev|a
 assert.match(free, /<section class="text-inherit"><p>Only available on <a [^>]*>hosted Pages CMS<\/a>\.<\/p><\/section>/);
 
 const index = JSON.parse(readFileSync('dist/docs/search-index.json', 'utf8'));
+for (const slug of ['admin-menu', 'website-preview', 'deployment-status']) {
+  const path = '/docs/guides/' + slug;
+  const markdown = readFileSync('dist' + path + '.md', 'utf8');
+  const pro = slug !== 'admin-menu';
+  assert.equal(readDocMetadata(markdown).plan === 'pro', pro, slug);
+  const notice = pro ? 'Only available with a Pro subscription on hosted Pages CMS.' : 'Only available on hosted Pages CMS.';
+  assert.ok(markdown.includes(notice), slug);
+  assert.ok(readFileSync('dist' + path + '/index.html', 'utf8').replace(/<[^>]*>/g, '').includes(notice), slug);
+  assert.ok(index.documents.some(p => p.path === path + '/'), slug);
+}
 const searchPaid = index.documents.find(p => p.path === '/docs/guides/cloud-storage/');
 assert.doesNotMatch(searchPaid.body, /Only available with a Pro subscription/);
 assert.doesNotMatch(index.documents.find(p => p.path === '/docs/configuration/media/').body, /Only available with a Pro subscription/);
