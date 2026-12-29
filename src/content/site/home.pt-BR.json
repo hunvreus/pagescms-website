@@ -10,7 +10,7 @@
   "editorTitle": "Um editor feito para o seu conteúdo.",
   "teamTitle": "Convide sua equipe e defina o que cada pessoa pode fazer.",
   "repositoryIntro": "Sua equipe ganha formulários, texto rico e uma biblioteca de mídia. O Markdown, o processo de build e o histórico continuam no repositório.",
-  "editorText": "Escreva com campos estruturados, texto rico e blocos reutilizáveis. Escolha uma imagem e salve tudo direto no repositório.",
+  "editorText": "Escreva com campos estruturados, texto rico e blocos reutilizáveis. Abra páginas vinculadas pelo menu de administração do seu site, mesmo no Hosted Free.",
   "teamText": "Convide colaboradores por e-mail. Com as funções Pro, controle o acesso a conteúdo, mídia, branches e ações.",
   "stars": "Desenvolvedores destas empresas deram uma estrela no GitHub",
   "profile": "{name} — perfil de desenvolvimento",
@@ -75,6 +75,8 @@
       "cta": "Conhecer a colaboração"
     }
   },
+  "livePreview": "Veja as alterações no site enquanto digita, antes de salvar ou publicar.",
+  "deploymentStatus": "Consulte o GitHub Deployments no editor para saber se as alterações estão no ar, pendentes ou se houve uma falha.",
   "roadmap": [
     {
       "title": "GitLab e Forgejo",
@@ -130,14 +132,5 @@
   "languageSuggestion": "Esta página também está disponível em português.",
   "languageSuggestionDismiss": "Dispensar",
   "languageSuggestionLink": "Ver em português",
-  "copyManually": "Copie o prompt e cole no Codex ou Claude Code com o repositório aberto.",
-  "website": {
-    "label": "Site",
-    "preview": "Veja as mudanças no site antes de salvar. Experimente editar o título ou escolher outra capa.",
-    "previewLink": "Configurar a prévia",
-    "menu": "Adicione #admin ao URL da página e escolha “Edit this page” para abrir a entrada no Pages CMS.",
-    "menuLink": "Configurar o menu",
-    "status": "Veja se o GitHub indica que suas alterações já foram publicadas, ainda estão em andamento ou falharam.",
-    "statusLink": "Conectar GitHub Deployments"
-  }
+  "copyManually": "Copie o prompt e cole no Codex ou Claude Code com o repositório aberto."
 }

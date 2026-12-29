@@ -10,7 +10,7 @@
   "editorTitle": "Un éditeur conçu pour vos contenus.",
   "teamTitle": "Invitez votre équipe et définissez ses droits.",
   "repositoryIntro": "Votre équipe dispose de formulaires, de texte enrichi et d’une médiathèque. Votre dépôt conserve son Markdown, sa compilation et son historique.",
-  "editorText": "Rédigez avec des champs structurés, du texte enrichi et des blocs réutilisables. Choisissez une image et enregistrez le tout dans le dépôt.",
+  "editorText": "Rédigez avec des champs structurés, du texte enrichi et des blocs réutilisables. Ouvrez les pages associées depuis le menu d’administration de votre site, même avec Hosted Free.",
   "teamText": "Invitez vos collègues par e-mail. Avec les rôles Pro, gérez leur accès aux contenus, médias, branches et actions.",
   "stars": "Des développeurs de ces entreprises nous ont attribué une étoile",
   "profile": "{name} — profil du développeur",
@@ -75,6 +75,8 @@
       "cta": "Découvrir la collaboration"
     }
   },
+  "livePreview": "Visualisez vos modifications sur votre site à mesure que vous écrivez, avant d’enregistrer ou de publier.",
+  "deploymentStatus": "Consultez GitHub Deployments dans l’éditeur pour savoir si le déploiement est terminé, en attente ou en échec.",
   "roadmap": [
     {
       "title": "GitLab et Forgejo",
@@ -130,14 +132,5 @@
   "languageSuggestion": "Cette page est aussi disponible en français.",
   "languageSuggestionDismiss": "Ignorer",
   "languageSuggestionLink": "Voir en français",
-  "copyManually": "Copiez le prompt et collez-le dans Codex ou Claude Code après avoir ouvert votre dépôt.",
-  "website": {
-    "label": "Site web",
-    "preview": "Visualisez vos changements avant d’enregistrer. Essayez de modifier le titre ou de choisir une autre couverture.",
-    "previewLink": "Configurer l’aperçu",
-    "menu": "Ajoutez #admin à l’URL d’une page et choisissez « Edit this page » pour ouvrir l’entrée dans Pages CMS.",
-    "menuLink": "Configurer le menu",
-    "status": "Vérifiez si GitHub signale que le déploiement de vos modifications est terminé, en cours ou en échec.",
-    "statusLink": "Connecter GitHub Deployments"
-  }
+  "copyManually": "Copiez le prompt et collez-le dans Codex ou Claude Code après avoir ouvert votre dépôt."
 }

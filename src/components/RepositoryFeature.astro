@@ -1,16 +1,19 @@
 ---
 import { siteCopy } from '../lib/site-copy';
-import WebsiteFeatures from './WebsiteFeatures.astro';
 import AudienceSection from './AudienceSection.astro';
 import FeatureGrid from './FeatureGrid.astro';
 
-const { home, shared, locale } = siteCopy(Astro.url.pathname);
+const { home, shared, locale, pricing } = siteCopy(Astro.url.pathname);
 // Framework pages exist in English only.
 const frameworkLinks: Record<string, { href: string; label: string }> = locale === 'en' ? { stack: { href: '/frameworks/', label: 'Explore frameworks' } } : {};
 const features = Object.entries(home.features).map(([preview, copy]) => ({
   ...copy, preview, badge: preview === 'storage' ? 'Pro' : undefined, link: frameworkLinks[preview],
 }));
-const roadmap = home.roadmap;
+const details = [
+  { title: pricing.features.livePreview, text: home.livePreview, badge: 'Pro' },
+  { title: pricing.features.deployments, text: home.deploymentStatus, badge: 'Pro' },
+  ...home.roadmap.map(card => ({ ...card, badge: shared.soon })),
+];
 
 ---
 <FeatureGrid
@@ -22,9 +25,6 @@ const roadmap = home.roadmap;
     { title: home.teamTitle, text: home.teamText, preview: 'collaborators' },
   ]}
   small={features}
-  soon={roadmap}
-  soonLabel={shared.soon}
->
-  <WebsiteFeatures slot="featured" />
-</FeatureGrid>
+  details={details}
+/>
 <AudienceSection />

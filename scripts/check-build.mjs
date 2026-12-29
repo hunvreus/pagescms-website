@@ -495,18 +495,11 @@ for (const page of translatedPages) {
     if (section === 'home') {
       const page = new JSDOM(html).window.document;
       const { features } = JSON.parse(readFileSync(`src/content/site/pricing${suffix}.json`, 'utf8'));
-      for (const [title, plan, guide] of [
-        [features.livePreview, 'Pro', 'website-preview'],
-        [features.editMenu, 'Free', 'admin-menu'],
-        [features.deployments, 'Pro', 'deployment-status'],
-      ]) {
-        const card = page.querySelector(`main a[href="/docs/guides/${guide}/"]`)?.closest('article');
-        assert.equal(card?.querySelector('h3')?.textContent, title, path);
-        assert.equal(card.querySelector('.badge')?.textContent, plan, path);
-        assert.ok(!copy.roadmap.some(item => item.title === title), title);
+      const cards = [...page.querySelectorAll('main article')];
+      for (const title of [features.livePreview, features.deployments]) {
+        const matching = cards.filter(card => card.querySelector('h3')?.textContent === title);
+        assert.deepEqual(matching.map(card => card.querySelector('.badge')?.textContent), ['Pro'], path);
       }
-      assert.ok(page.querySelector('[data-live-preview] input[data-title]'), path);
-      assert.ok(page.querySelector('[data-demo-sidebar="' + copy.website.label + '"]'), path);
       page.defaultView.close();
     }
     const title = section === 'home' ? copy.title : copy.title + ' | Pages CMS';

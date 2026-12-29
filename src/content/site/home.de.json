@@ -10,7 +10,7 @@
   "editorTitle": "Ein Editor für deine Inhalte.",
   "teamTitle": "Lade dein Team ein und lege seine Rechte fest.",
   "repositoryIntro": "Dein Team bekommt Formulare, Rich Text und eine Mediathek. Markdown, Build und Verlauf bleiben in deinem Repository.",
-  "editorText": "Strukturierte Felder, Rich Text und wiederverwendbare Inhaltsblöcke. Schreib einen Text, wähle ein Bild und speichere direkt im Repository.",
+  "editorText": "Schreibe mit strukturierten Feldern, Rich Text und wiederverwendbaren Blöcken. Öffne verknüpfte Seiten direkt über das Admin-Menü deiner Website, auch mit Hosted Free.",
   "teamText": "Lade Mitwirkende per E-Mail ein. Mit Pro-Rollen steuerst du den Zugriff auf Inhalte, Medien, Branches und Aktionen.",
   "stars": "GitHub-Sterne von Entwicklern bei",
   "profile": "{name} – Entwicklerprofil",
@@ -75,6 +75,8 @@
       "cta": "Zusammenarbeit entdecken"
     }
   },
+  "livePreview": "Sieh beim Schreiben direkt auf deiner Website, wie deine Änderungen aussehen, bevor du speicherst oder veröffentlichst.",
+  "deploymentStatus": "Prüfe im Editor über GitHub Deployments, ob deine Änderungen live sind, noch ausstehen oder fehlgeschlagen sind.",
   "roadmap": [
     {
       "title": "GitLab und Forgejo",
@@ -130,14 +132,5 @@
   "languageSuggestion": "Diese Seite ist auch auf Deutsch verfügbar.",
   "languageSuggestionDismiss": "Ausblenden",
   "languageSuggestionLink": "Auf Deutsch ansehen",
-  "copyManually": "Kopiere den Prompt und füge ihn bei geöffnetem Repository in Codex oder Claude Code ein.",
-  "website": {
-    "label": "Website",
-    "preview": "Sieh dir Änderungen vor dem Speichern auf deiner Website an. Ändere hier den Titel oder wähle ein anderes Titelbild.",
-    "previewLink": "Live-Vorschau einrichten",
-    "menu": "Hänge #admin an die Seiten-URL an und wähle „Edit this page“, um den passenden Eintrag in Pages CMS zu öffnen.",
-    "menuLink": "Menü einrichten",
-    "status": "Sieh nach, ob GitHub deine Änderungen als veröffentlicht, in Bearbeitung oder fehlgeschlagen meldet.",
-    "statusLink": "GitHub Deployments verbinden"
-  }
+  "copyManually": "Kopiere den Prompt und füge ihn bei geöffnetem Repository in Codex oder Claude Code ein."
 }

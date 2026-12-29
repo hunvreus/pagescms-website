@@ -16,11 +16,9 @@ interface Props {
   intro?: string;
   large?: FeatureCard[];
   small?: FeatureCard[];
-  /** Text-only cards, labelled with `soonLabel`. */
-  soon?: FeatureCard[];
-  soonLabel?: string;
+  details?: (FeatureCard & { badge: string })[];
 }
-const { id, heading, intro, large = [], small = [], soon = [], soonLabel = 'Soon' } = Astro.props;
+const { id, heading, intro, large = [], small = [], details = [] } = Astro.props;
 
 // Borders between cells: 2 large cards per row from sm, then small cards 2 per row (sm) or 3 per row (lg).
 const dividers = (index: number) => [
@@ -47,7 +45,6 @@ const badge = (text: string) => text === 'Pro' ? 'badge border-transparent bg-ri
   <h2 id={id} class="mx-auto max-w-3xl text-center text-3xl font-medium leading-tight tracking-tight sm:text-4xl">{heading}</h2>
   {intro && <p class="mx-auto mt-5 max-w-xl text-center text-base leading-relaxed text-muted-foreground">{intro}</p>}
   <div class="mt-12 overflow-hidden rounded-xl border bg-background sm:mt-16"><div class="grid sm:grid-cols-2 sm:[--feature-inset:2rem] lg:grid-cols-6">
-    <slot name="featured" />
     {[...large, ...small].map((card, index) => {
       const lead = index < large.length;
       return (
@@ -67,7 +64,7 @@ const badge = (text: string) => text === 'Pro' ? 'badge border-transparent bg-ri
         </article>
       );
     })}
-    {soon.map((card, index) => <article class:list={['min-w-0 border-t p-6 sm:p-8 lg:col-span-3', index % 2 === 1 && 'sm:border-l']}><div class="flex items-center gap-2"><h3 class="font-medium">{card.title}</h3><span class="badge" data-variant="secondary">{soonLabel}</span></div><p class="mt-3 text-sm leading-relaxed text-muted-foreground">{card.text}</p></article>)}
+    {details.map((card, index) => <article class:list={['min-w-0 p-6 sm:p-8 sm:last:col-span-2 lg:col-span-2 lg:last:col-span-2', dividers(index + large.length + small.length)]}><div class="flex items-center gap-2"><h3 class="font-medium">{card.title}</h3><span class={badge(card.badge)} data-variant={card.badge === 'Pro' ? undefined : 'secondary'}>{card.badge}</span></div><p class="mt-3 text-sm leading-relaxed text-muted-foreground">{card.text}</p></article>)}
   </div></div>
   <slot />
 </section>

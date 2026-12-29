@@ -10,7 +10,7 @@
   "editorTitle": "An editor built around your content.",
   "teamTitle": "Bring your team. Choose what they can do.",
   "repositoryIntro": "Your team gets forms, rich text and a media library. Your repo keeps its Markdown, its build and its history.",
-  "editorText": "Structured fields, rich text, and reusable content blocks. Write, pick an image, and save it straight to your repository.",
+  "editorText": "Write with structured fields, rich text and reusable blocks. Open any mapped page in the editor from your site’s admin menu, even on Hosted Free.",
   "teamText": "Invite people by email. Use Pro roles to control access to content, media, branches, and actions.",
   "stars": "Starred by developers at",
   "profile": "{name} — developer profile",
@@ -74,6 +74,8 @@
       "cta": "Hand off a client site"
     }
   },
+  "livePreview": "See your edits on your site as you type, before you save or publish.",
+  "deploymentStatus": "Check GitHub Deployments from the editor to see whether your changes are live, pending or failed.",
   "roadmap": [
     {
       "title": "GitLab & Forgejo",
@@ -129,14 +131,5 @@
   "languageSuggestion": "This page is also available in English.",
   "languageSuggestionDismiss": "Dismiss",
   "languageSuggestionLink": "View in English",
-  "copyManually": "Copy the prompt below and paste it into Codex or Claude Code with your repository open.",
-  "website": {
-    "label": "Website",
-    "preview": "See changes on your site before you save. Try editing the title or choosing a different cover below.",
-    "previewLink": "Set up live preview",
-    "menu": "Add #admin to a page URL, then choose Edit this page to open the matching entry in Pages CMS.",
-    "menuLink": "Set up the menu",
-    "status": "See when GitHub reports that your changes are live, still deploying or failed.",
-    "statusLink": "Connect GitHub Deployments"
-  }
+  "copyManually": "Copy the prompt below and paste it into Codex or Claude Code with your repository open."
 }

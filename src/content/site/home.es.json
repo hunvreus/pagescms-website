@@ -10,7 +10,7 @@
   "editorTitle": "Un editor adaptado a tu contenido.",
   "teamTitle": "Invita a tu equipo y decide qué puede hacer.",
   "repositoryIntro": "Tu equipo dispone de formularios, texto enriquecido y una biblioteca multimedia. Tu repositorio conserva su Markdown, su proceso de compilación y su historial.",
-  "editorText": "Escribe con campos estructurados, texto enriquecido y bloques reutilizables. Elige una imagen y guarda directamente en el repositorio.",
+  "editorText": "Escribe con campos estructurados, texto enriquecido y bloques reutilizables. Abre las páginas vinculadas desde el menú de administración de tu sitio, incluso con Hosted Free.",
   "teamText": "Invita a tus colaboradores por correo. Usa los roles Pro para gestionar el acceso a contenidos, archivos multimedia, ramas y acciones.",
   "stars": "Desarrolladores de estas empresas nos han dado una estrella",
   "profile": "{name}: perfil de desarrollo",
@@ -75,6 +75,8 @@
       "cta": "Descubrir la colaboración"
     }
   },
+  "livePreview": "Ve los cambios en tu sitio mientras escribes, antes de guardar o publicar.",
+  "deploymentStatus": "Consulta GitHub Deployments desde el editor para ver si tus cambios ya están publicados, siguen pendientes o han fallado.",
   "roadmap": [
     {
       "title": "GitLab y Forgejo",
@@ -130,14 +132,5 @@
   "languageSuggestion": "Esta página también está disponible en español.",
   "languageSuggestionDismiss": "Descartar",
   "languageSuggestionLink": "Ver en español",
-  "copyManually": "Copia el prompt y pégalo en Codex o Claude Code con tu repositorio abierto.",
-  "website": {
-    "label": "Sitio web",
-    "preview": "Ve los cambios en tu sitio antes de guardar. Prueba a editar el título o elegir otra portada.",
-    "previewLink": "Configurar la vista previa",
-    "menu": "Añade #admin a la URL de una página y elige «Edit this page» para abrir la entrada en Pages CMS.",
-    "menuLink": "Configurar el menú",
-    "status": "Consulta si GitHub indica que tus cambios ya están publicados, siguen en proceso o han fallado.",
-    "statusLink": "Conectar GitHub Deployments"
-  }
+  "copyManually": "Copia el prompt y pégalo en Codex o Claude Code con tu repositorio abierto."
 }
