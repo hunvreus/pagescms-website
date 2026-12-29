@@ -261,7 +261,13 @@
           "slug": "guides/cloud-storage"
         },
         {
+          "slug": "guides/admin-menu"
+        },
+        {
           "slug": "guides/website-preview"
+        },
+        {
+          "slug": "guides/deployment-status"
         }
       ]
     },
