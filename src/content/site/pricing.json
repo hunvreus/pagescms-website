@@ -11,7 +11,7 @@
     "integrations": "REST API & MCP",
     "ai": "AI configuration generations",
     "savedPages": "Open saved pages",
-    "livePreview": "Live website preview",
+    "livePreview": "Live preview",
     "deployments": "Deployment status",
     "editMenu": "Admin menu on your website"
   },
@@ -60,7 +60,7 @@
       "cta": "Get Pro",
       "items": [
         "Everything in Free",
-        "Live website preview",
+        "Live preview",
         "Deployment status",
         "Custom collaborator roles",
         "Branch permissions",

@@ -11,7 +11,7 @@
     "integrations": "API REST et MCP",
     "ai": "Générations de configuration par IA",
     "savedPages": "Ouvrir les pages enregistrées",
-    "livePreview": "Aperçu du site en direct",
+    "livePreview": "Aperçu en direct",
     "deployments": "État du déploiement",
     "editMenu": "Menu de modification sur votre site"
   },
@@ -60,7 +60,7 @@
       "cta": "Choisir Pro",
       "items": [
         "Tout le contenu de Free",
-        "Aperçu du site en direct",
+        "Aperçu en direct",
         "État du déploiement",
         "Rôles personnalisés",
         "Permissions par branche",

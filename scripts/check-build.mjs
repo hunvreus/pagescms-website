@@ -24,7 +24,7 @@ for (const [path, source] of [...core.files, ...hosted.files]) {
 const pricingPage = new JSDOM(readFileSync('dist/pricing/index.html', 'utf8')).window.document;
 const siteFeatures = [
   ['Open saved pages', 'Included'],
-  ['Live website preview', 'Not included'],
+  ['Live preview', 'Not included'],
   ['Deployment status', 'Not included'],
   ['Admin menu on your website', 'Included'],
 ];
