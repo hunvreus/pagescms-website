@@ -48,7 +48,7 @@ After building, run `npx --yes wrangler@4.171.0 dev --local --config wrangler.pr
 
 Staging runs as the [beta Preview](https://beta-website.pages-cms.workers.dev) of the `website` Worker. Run `npm run build:staging` to build and verify the site from the checked-in reference archive, then `npm run deploy:preview` to publish it. Its app links point to the [staging app](https://staging-app.pages-cms.workers.dev).
 
-GitHub Actions validates branches and pull requests. A successful push to `main` updates staging. Check the preview and copy the full commit SHA from the successful run.
+GitHub Actions validates pull requests and pushes to `main`. New commits cancel outdated checks on the same pull request. To check a branch before opening a pull request, run `gh workflow run validate.yml --ref BRANCH`. A successful push to `main` updates staging. Check the preview and copy the full commit SHA from the successful run.
 
 With production approval, open **Actions → Deploy to production → Run workflow**, select `main` and enter that SHA. From the repository, the equivalent command is `gh workflow run deploy.yml --ref main -f sha=FULL_COMMIT_SHA`. The workflow checks the staging result, rebuilds that revision for production and checks the live endpoint. If verification fails after upload, inspect the active version in Cloudflare before retrying or rolling back.
 
